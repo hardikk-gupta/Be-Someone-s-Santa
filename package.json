@@ -1,0 +1,15 @@
+{
+  "name": "be-someones-santa",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "bash scripts/build.sh",
+    "validate": "node scripts/validate-artifact.mjs",
+    "dev": "node scripts/dev.mjs",
+    "test": "node scripts/test.mjs"
+  },
+  "dependencies": {
+    "esbuild": "^0.25.12",
+    "three": "^0.180.0"
+  }
+}

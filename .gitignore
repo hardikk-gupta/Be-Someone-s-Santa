@@ -1,0 +1,12 @@
+dist/
+site.tar.gz
+
+node_modules/
+
+# Build output and local database
+worker/index.js
+.wrangler/
+.env
+.env.*
+*.sqlite
+*.db

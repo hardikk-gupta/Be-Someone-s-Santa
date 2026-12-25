@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<base href="/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Be Someone's Santa</title>
+<meta property="og:image" content="thumb.jpg">
+<meta property="og:title" content="Someone left you a gift">
+<meta name="description" content="Santa brings you a gift. Unwrap it, send one to someone else, and hang your ornament on a shared Christmas tree.">
+<meta name="theme-color" content="#0f1b31">
+<link rel="stylesheet" href="vendor/fonts/fonts.css">
+<link rel="stylesheet" href="styles.css">
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/addons/"}}</script>
+</head>
+<body data-stage="arrival">
+<canvas id="stage" tabindex="-1" aria-hidden="true"></canvas>
+<canvas id="powder" aria-hidden="true"></canvas>
+<div id="flat" hidden></div>
+
+<header>
+  <strong>Be Someone's Santa</strong>
+  <nav aria-label="Go to">
+    <button id="goCard" class="quiet" hidden>My card</button>
+    <button id="goTree" class="quiet">The tree</button>
+  </nav>
+</header>
+
+<div id="tag" hidden role="status">
+  <b id="tagName"></b>
+  <span id="tagMeta"></span>
+  <span id="tagTools"><button id="tagReport" class="link">Report name</button><button id="tagRemove" class="link" hidden>Remove</button></span>
+</div>
+
+<main id="dock">
+  <section data-for="arrival">
+    <h1 id="arriveTitle">Someone's here for you.</h1>
+    <button id="skip" class="ghost">Skip to gift</button>
+  </section>
+
+  <section data-for="gift" hidden>
+    <h1 tabindex="-1">A little something for you.</h1>
+    <p id="giftLine">Tap the box, pull the ribbon, or use the button.</p>
+    <button id="unwrap" class="main">Unwrap your gift</button>
+  </section>
+
+  <section data-for="card" hidden>
+    <div class="tools">
+      <button id="flip" class="chip">Turn it over</button>
+      <button id="copyMsg" class="chip">Copy message</button>
+      <button id="replay" class="chip">Unwrap again</button>
+    </div>
+    <div class="pair">
+      <button id="toMake" class="main">Be someone's Santa</button>
+      <button id="toOrnament" class="ghost">Next: decorate the Christmas tree</button>
+    </div>
+    <p class="help" id="cardHelp">Make someone’s day. Personalize their fortune and send them a gift.</p>
+    <button id="backToLink" class="ghost" hidden>Back to your gift link</button>
+    <article id="cardText" class="sr" tabindex="-1"></article>
+  </section>
+
+  <section data-for="make" hidden>
+    <form id="makeForm" novalidate>
+      <div class="form-heading">
+        <div class="eyebrow">A GIFT FROM YOU</div>
+        <h1 tabindex="-1">Be someone's Santa.</h1>
+        <p class="help">Make it theirs. Watch your card update as you go.</p>
+      </div>
+      <div class="field"><label for="mTo">Recipient <small>Optional</small></label>
+        <input id="mTo" maxlength="32" autocomplete="off" placeholder="Their name"></div>
+      <fieldset class="field"><legend>Card design</legend><div id="mStyles" class="opts"></div></fieldset>
+      <div class="field"><label for="mFortunes">Their fortune</label>
+        <div class="select-wrap"><select id="mFortunes" aria-describedby="fortuneHelp"></select></div>
+        <p id="fortuneHelp" class="sr">The full selected fortune is printed on the card.</p>
+      </div>
+      <div class="field"><label for="mWish">Personal note <small id="mCount">Optional, up to 180 characters</small></label>
+        <textarea id="mWish" maxlength="180" rows="2" placeholder="Something only you would say"></textarea>
+      </div>
+      <label class="check secret-toggle" for="mAnon"><span><strong>Secret Santa</strong><small>Keep your name a surprise</small></span><input type="checkbox" id="mAnon" checked></label>
+      <div id="mFromRow" class="field" hidden><label for="mFrom">Your name</label><input id="mFrom" maxlength="32" autocomplete="off" placeholder="Your name"></div>
+      <p class="err" id="makeErr" role="alert"></p>
+      <div class="form-actions"><div class="pair">
+        <button class="main" id="wrap">Wrap gift</button>
+        <button type="button" class="ghost" id="mFlip">Turn card over</button>
+      </div><button type="button" class="back-link" data-go="card">Back to my card</button></div>
+    </form>
+  </section>
+
+  <section data-for="shared" hidden>
+    <h1 tabindex="-1">Your gift is ready.</h1>
+    <p id="sharedLine"></p>
+    <label class="sr" for="giftLink">Gift link</label>
+    <input id="giftLink" readonly>
+    <div class="pair">
+      <button id="copyLink" class="main">Copy gift link</button>
+      <button id="shareLink" class="ghost" hidden>Share gift</button>
+      <button id="preview" class="ghost">Open it the way they will</button>
+    </div>
+    <p class="help" id="shareNote">Anyone with the link can open this card, so send it only to them.</p>
+    <button class="ghost" id="sharedNext">Next: decorate the Christmas tree</button>
+    <div class="tools"><button class="link" data-go="make">Change this gift</button><button class="link" id="another">Make another</button><button class="link" data-go="card">Back to my card</button></div>
+  </section>
+
+  <section data-for="ornament" hidden>
+    <form id="ornForm" novalidate>
+      <div class="form-heading"><div class="eyebrow">A PLACE ON THE TREE</div><h1 tabindex="-1">Make your ornament.</h1><p class="help">A little piece of Christmas that stays.</p></div>
+      <fieldset><legend>Shape</legend><div id="oShapes" class="opts"></div></fieldset>
+      <fieldset><legend>Colour</legend><div id="oColors" class="opts swatches"></div></fieldset>
+      <fieldset><legend>Finish</legend><div id="oFinishes" class="opts"></div></fieldset>
+      <label for="oName">Name on the tag</label>
+      <input id="oName" maxlength="24" autocomplete="off" placeholder="First name, nickname or initials" aria-describedby="oWarn">
+      <p class="help" id="oWarn">Everyone who opens the tree can read this name.</p>
+      <p class="err" id="ornErr" role="alert"></p>
+      <div class="form-actions"><div class="pair">
+        <button class="main" id="pickBranch">Choose a branch</button>
+        <button type="button" class="ghost" id="hangAuto">Hang it for me</button>
+      </div><button type="button" class="back-link" id="ornBack">Not now</button></div>
+    </form>
+  </section>
+
+  <section data-for="place" hidden>
+    <h1 tabindex="-1">Hang it on the tree.</h1>
+    <p id="placeLine" role="status">Tap a glowing point, or drag the ornament onto one. Drag the tree to see the other side.</p>
+    <div class="pair"><button class="main" id="hangAuto2">Hang it on a free branch</button><button class="ghost" data-go="ornament">Change ornament</button></div>
+  </section>
+
+  <section data-for="tree" hidden>
+    <h1 tabindex="-1" id="treeTitle" class="sr">The Christmas tree</h1>
+    <p id="treeLine" class="sr" role="status">Finding the ornaments…</p>
+    <p id="treeNote" role="alert" hidden></p>
+    <div class="tools peek" id="orbitTools" role="group" aria-label="Move around the tree">
+      <button class="chip" data-orbit="left" aria-label="Turn the view left">Left</button>
+      <button class="chip" data-orbit="right" aria-label="Turn the view right">Right</button>
+      <button class="chip" data-orbit="in">Closer</button>
+      <button class="chip" data-orbit="out">Further</button>
+      <button class="chip" data-orbit="reset">Reset view</button>
+    </div>
+    <details id="names" class="peek"><summary>Names on the tree</summary><ul id="nameList"></ul></details>
+    <div class="pair" id="treeActs"><button class="main" id="treeMake">Make your ornament</button><button class="ghost" id="treeSanta">Be someone's Santa</button></div>
+  </section>
+</main>
+
+<div id="live" class="sr" aria-live="polite"></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

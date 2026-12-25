@@ -1,0 +1,10 @@
+CREATE TABLE IF NOT EXISTS ornaments (
+ id TEXT PRIMARY KEY,
+ request_id TEXT NOT NULL UNIQUE,
+ name TEXT NOT NULL,
+ shape TEXT NOT NULL,
+ color TEXT NOT NULL,
+ finish TEXT NOT NULL,
+ slot INTEGER NOT NULL UNIQUE CHECK(slot>=0 AND slot<120),
+ created_at INTEGER NOT NULL
+);

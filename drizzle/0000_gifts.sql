@@ -1,0 +1,11 @@
+CREATE TABLE IF NOT EXISTS gifts (
+ id TEXT PRIMARY KEY,
+ token TEXT NOT NULL UNIQUE,
+ request_id TEXT NOT NULL UNIQUE,
+ name TEXT NOT NULL,
+ fortune TEXT NOT NULL,
+ wish TEXT NOT NULL,
+ sender TEXT NOT NULL,
+ anonymous INTEGER NOT NULL CHECK(anonymous IN (0,1)),
+ created_at INTEGER NOT NULL
+);
