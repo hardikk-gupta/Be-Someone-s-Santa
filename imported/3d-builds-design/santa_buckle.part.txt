@@ -1,0 +1,16 @@
+partdown 3
+part "Santa belt buckle" {
+  material "360 brass"
+  color "#d9a83c"
+  made by cast then grind
+  or made by machine
+
+  // A big square gold buckle with a prong.
+  sketch buckle_plan on xz(377 mm) { frame_shape = rect(118 mm, 96 mm, center: [0, 760 mm], corner: 16 mm) - rect(82 mm, 60 mm, center: [0, 760 mm], corner: 8 mm) }
+  buckle = extrude(buckle_plan, 16 mm)
+  soft_rims = fillet(edges(buckle.front), 5 mm)
+  prong = tube(along: [[-49 mm, -386 mm, 760 mm], [38 mm, -389 mm, 760 mm]], d: 10 mm)
+
+  // Every piece of Santa shares one origin, on the ground under the middle of his seat.
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

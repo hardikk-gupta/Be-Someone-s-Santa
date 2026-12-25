@@ -1,0 +1,15 @@
+partdown 3
+part "Gold bell ornaments" {
+  material "360 brass"
+  color "#d9992f"
+  made by cast then grind
+  or made by spin
+
+  // A flared bell with a clapper below its rim.
+  let spots = [[2244.2 mm, 112.8 mm, 306.3 mm], [-1338.8 mm, 1657.2 mm, 799.3 mm], [-387.2 mm, -1747.2 mm, 1066.4 mm], [1783 mm, -743.5 mm, 1295.8 mm], [-1683.7 mm, -78.7 mm, 1786.1 mm], [1257.9 mm, -649.9 mm, 1997.4 mm], [1233.2 mm, 899.7 mm, 2232.5 mm], [-1226.8 mm, 634.4 mm, 2655.5 mm], [626 mm, -976.7 mm, 2828.7 mm], [907.3 mm, -574.3 mm, 3207.5 mm], [-185 mm, -1090.1 mm, 3438.9 mm], [964.3 mm, -328.7 mm, 3787.1 mm], [-703.9 mm, 534.2 mm, 4129.3 mm], [591.3 mm, -448.7 mm, 4240.1 mm], [448 mm, -645.4 mm, 4441.6 mm], [-656.4 mm, 42.9 mm, 4742.8 mm]]
+  sketch bell_plan on xz(-112.8 mm) { half = path([2244.2 mm, 306.3 mm], line([2258.2 mm, 306.3 mm]), spline([[2278.2 mm, 290.3 mm], [2284.2 mm, 248.3 mm], [2308.2 mm, 202.3 mm]]), line([2306.2 mm, 194.3 mm]), line([2259.2 mm, 202.3 mm]), line([2259.2 mm, 182.3 mm]), line([2244.2 mm, 174.3 mm])) }
+  bell = revolve(bell_plan, axis: y, at: 2244.2 mm)
+  bells = repeat(bell, at: spots)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

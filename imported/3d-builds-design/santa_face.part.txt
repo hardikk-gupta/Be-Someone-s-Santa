@@ -1,0 +1,33 @@
+partdown 3
+part "Santa face" {
+  material "Painted resin" (density: 1200 kg/m3)
+  color "#f3c4a6"
+  made by "3D sculpting" then coat
+  or made by cast then coat
+
+  // Skull, jaw, round cheeks, nose and ears melt into one skin.
+  let eye = [47 mm, -118.7 mm, 13.4 mm]
+  skin = sculpt([
+    ball([0, 5.6 mm, 24.6 mm], d: [228.5 mm, 259.8 mm, 273.3 mm]),
+    ball([0, -38.1 mm, -38.1 mm], d: [206.1 mm, 199.4 mm, 208.3 mm], blend: 44.8 mm),
+    limb([[0, 24.6 mm, -89.6 mm], [0, 29.1 mm, -168 mm]], d: [156.8 mm, 156.8 mm], blend: 33.6 mm),
+    ball([59.4 mm, -96.3 mm, -32.5 mm], d: [96.3 mm, 85.1 mm, 76.2 mm], pair: true, blend: 29.1 mm),
+    ball([0, -87.4 mm, 67.2 mm], d: [156.8 mm, 67.2 mm, 44.8 mm], blend: 44.8 mm),
+    raise(ball(eye, d: [44.8 mm, 67.2 mm, 33.6 mm], pair: true), by: -7.8 mm, blend: 24.6 mm),
+    ball(eye, d: [54.9 mm, 52.6 mm, 52.6 mm], pair: true, blend: 11.2 mm),
+    limb([[0, -121 mm, 35.8 mm], [0, -141.1 mm, 11.2 mm], [0, -157.9 mm, -9 mm]], d: [22.4 mm, 28 mm, 37 mm], blend: 17.9 mm),
+    ball([0, -164.6 mm, -13.4 mm], d: [48.2 mm, 45.9 mm, 43.7 mm], blend: 10.1 mm),
+    ball([19 mm, -151.2 mm, -19 mm], d: [25.8 mm, 31.4 mm, 23.5 mm], pair: true, blend: 9 mm),
+    ball([117.6 mm, 20.2 mm, 0], d: [31.4 mm, 56 mm, 78.4 mm], pair: true, blend: 9 mm),
+    raise(ball([127.7 mm, 13.4 mm, 2.2 mm], d: [24.6 mm, 24.6 mm, 44.8 mm], pair: true), by: -6.7 mm, blend: 11.2 mm),
+    // Soft smile folds from the nose to the corners of the mouth.
+    raise(limb([[33.6 mm, -143.4 mm, -22.4 mm], [51.5 mm, -132.2 mm, -47 mm], [61.6 mm, -114.2 mm, -67.2 mm]], d: [2.2 mm, 3.4 mm, 2.2 mm], pair: true), by: -4.5 mm, blend: 17.9 mm),
+    // The open, laughing mouth.
+    cut(limb([[-44.8 mm, -125.4 mm, -62.7 mm], [0, -143.4 mm, -78.4 mm], [44.8 mm, -125.4 mm, -62.7 mm]], d: [[9 mm, 67.2 mm, 6.7 mm], [33.6 mm, 78.4 mm, 33.6 mm], [9 mm, 67.2 mm, 6.7 mm]]), blend: 4.5 mm),
+    // Smiling eyes: the lids open in an upward arch, and the cheeks push the lower lid up.
+    cut(limb([[24.6 mm, -143.4 mm, 7.8 mm], [47 mm, -150.1 mm, 20.2 mm], [69.4 mm, -143.4 mm, 9 mm]], d: [[7.8 mm, 33.6 mm, 4.5 mm], [20.2 mm, 33.6 mm, 20.7 mm], [7.8 mm, 33.6 mm, 4.5 mm]], pair: true), blend: 1.1 mm),
+    cut(ball(eye, d: 47 mm, pair: true), blend: 0)
+  ], blend: 22.4 mm, detail: 1.8 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

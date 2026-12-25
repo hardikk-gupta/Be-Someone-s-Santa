@@ -1,0 +1,29 @@
+partdown 3
+part "Santa right glove" {
+  material "Leather" (density: 900 kg/m3)
+  color "#2a211e"
+  made by cut then sew
+  or made by "3D sculpting" then coat
+
+  // An open hand, palm to the front, fingers spread in a cheerful wave.
+  glove = sculpt([
+    limb([[-470 mm, -148 mm, 1156 mm], [-478 mm, -158 mm, 1196 mm]], d: [84 mm, 78 mm]),
+    ball([-486 mm, -168 mm, 1238 mm], d: [112 mm, 56 mm, 116 mm], turn: [6 deg, -8 deg, 0]),
+    limb([[-522 mm, -170 mm, 1276 mm], [-542 mm, -174 mm, 1316 mm], [-554 mm, -180 mm, 1346 mm]], d: [31 mm, 30 mm, 26 mm]),
+    limb([[-500 mm, -172 mm, 1286 mm], [-508 mm, -176 mm, 1334 mm], [-512 mm, -183 mm, 1368 mm]], d: [32 mm, 31 mm, 27 mm]),
+    limb([[-474 mm, -172 mm, 1286 mm], [-470 mm, -176 mm, 1334 mm], [-466 mm, -183 mm, 1366 mm]], d: [32 mm, 31 mm, 27 mm]),
+    limb([[-450 mm, -170 mm, 1276 mm], [-436 mm, -174 mm, 1318 mm], [-424 mm, -180 mm, 1346 mm]], d: [31 mm, 30 mm, 26 mm]),
+    limb([[-452 mm, -176 mm, 1214 mm], [-418 mm, -184 mm, 1234 mm], [-396 mm, -192 mm, 1266 mm]], d: [42 mm, 36 mm, 29 mm]),
+    // Stitched points on the back and a crease across the palm.
+    raise(limb([[-530 mm, -202 mm, 1246 mm], [-486 mm, -208 mm, 1236 mm], [-446 mm, -202 mm, 1254 mm]], d: [3 mm, 4 mm, 3 mm]), by: -4 mm, blend: 10 mm)
+  ], blend: 11 mm, detail: 2 mm)
+  fit_right_cuff = cut(import: "santa_right_cuff.part")
+  fit_right_forearm = cut(import: "santa_right_forearm.part")
+
+  // Every piece of Santa shares one origin, on the ground under the middle of his seat.
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+  // The shoulder axis, facing the front.
+  frame shoulder = place(origin: [-205 mm, 16 mm, 1050 mm], z: [0, -1, 0], x: [1, 0, 0])
+  // The elbow axis: his forearm sways about it when he waves.
+  frame elbow = place(origin: [-392 mm, -66 mm, 930 mm], z: [0, -1, 0], x: [1, 0, 0])
+}

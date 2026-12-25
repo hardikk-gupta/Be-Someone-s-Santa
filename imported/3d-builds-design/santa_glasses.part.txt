@@ -1,0 +1,20 @@
+partdown 3
+part "Santa gold glasses" {
+  material "360 brass"
+  color "#d6a53a"
+  made by bend then braze
+  or made by cast
+
+  param lens_r = 33.6 mm in 26..36 mm "Lens radius"
+  param wire = 3.6 mm in 2..5 mm "Wire thickness"
+  // Two round rims, wrapped a little around the face.
+  right_rim = tube(along: spline(plot(a, from: 0, to: 360, count: 17, at: [51.5 mm + lens_r * cos(a * 1 deg), -166.9 mm + 5.6 mm * cos(a * 1 deg), 10.1 mm + lens_r * sin(a * 1 deg)])), d: wire)
+  left_rim = tube(along: spline(plot(a, from: 0, to: 360, count: 17, at: [-51.5 mm - lens_r * cos(a * 1 deg), -166.9 mm + 5.6 mm * cos(a * 1 deg), 10.1 mm + lens_r * sin(a * 1 deg)])), d: wire)
+  // The bridge arches over the nose.
+  bridge = tube(along: spline([[-19.5 mm, -172 mm, 20.2 mm], [0, -175.8 mm, 25.8 mm], [19.5 mm, -172 mm, 20.2 mm]]), d: wire)
+  // Temples run back over the ears.
+  right_temple = tube(along: spline([[84.7 mm, -161.3 mm, 14.6 mm], [114.2 mm, -103 mm, 26.9 mm], [125.4 mm, -49.3 mm, 33.6 mm], [128.8 mm, -17.9 mm, 37 mm]]), d: wire)
+  left_temple = tube(along: spline([[-84.7 mm, -161.3 mm, 14.6 mm], [-114.2 mm, -103 mm, 26.9 mm], [-125.4 mm, -49.3 mm, 33.6 mm], [-128.8 mm, -17.9 mm, 37 mm]]), d: wire)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

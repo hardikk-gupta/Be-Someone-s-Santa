@@ -1,0 +1,15 @@
+partdown 3
+part "Frosted blue baubles" {
+  material "Glass" (density: 2400 kg/m3)
+  color "#a9cfe8"
+  made by "Glass blowing" then coat
+  or made by mold then coat
+
+  // The first bauble hangs from a bough tip, and the others follow from the list.
+  let spots = [[-389.4 mm, -2213 mm, 232.3 mm], [1739.5 mm, -732.6 mm, 514 mm], [-409.3 mm, 1742.1 mm, 992.4 mm], [-1121.7 mm, -1572.8 mm, 1221.8 mm], [1620.4 mm, 87.1 mm, 1464 mm], [-1191.8 mm, -764.4 mm, 1923.4 mm], [162.5 mm, -1517.8 mm, 2158.5 mm], [-755.7 mm, 1035.9 mm, 2349.9 mm], [-1158.9 mm, -53.8 mm, 2754.7 mm], [-1277.3 mm, 52 mm, 2973.2 mm], [185 mm, 1090.1 mm, 3364.9 mm], [915.7 mm, -155.4 mm, 3503.5 mm], [-512.9 mm, -685 mm, 3840.8 mm], [-742.1 mm, 15.5 mm, 4166.1 mm], [-741.8 mm, 258.8 mm, 4367.6 mm], [623.1 mm, -217.4 mm, 4466.1 mm]]
+  sketch bauble_plan on xz(2213 mm) { half = path([-389.4 mm, 158.3 mm], arc([-389.4 mm, 306.3 mm], through: [-315.4 mm, 232.3 mm])) }
+  bauble = revolve(bauble_plan, axis: y, at: -389.4 mm)
+  baubles = repeat(bauble, at: spots)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,13 @@
+partdown 3
+part "Santa eyes" {
+  material "Painted resin" (density: 1200 kg/m3)
+  color "#fbfaf6"
+  made by "3D sculpting" then coat
+  or made by cast then coat
+
+  // Two round eyeballs behind the lids.
+  let eye = [47 mm, -118.7 mm, 13.4 mm]
+  eyes = sculpt([ball(eye, d: 47 mm, pair: true), cut(ball([45.9 mm, -136.9 mm, 16.2 mm], d: [24.6 mm, 12.3 mm, 24.6 mm], pair: true))], blend: 0, detail: 0.9 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

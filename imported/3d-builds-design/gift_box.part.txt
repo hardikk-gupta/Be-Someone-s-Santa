@@ -1,0 +1,20 @@
+partdown 3
+part "Gift box" {
+  material "Card" (density: 700 kg/m3)
+  color "#f4ead3"
+  made by papercraft
+  or made by cut then fold
+
+  param size = 352 mm in 250..450 mm "Box width"
+  param height = 330 mm in 200..450 mm "Box height"
+  // A square cream box, hollow inside, with softly rounded edges.
+  sketch plan on xy { outline = rect(size, size, corner: 7 mm) }
+  box = extrude(plan, height)
+  foot_edge = fillet(edges(box.bottom, box.sides), 4 mm)
+  inside = shell(open: box.top, wall: 6 mm)
+
+  // Everything in the gift shares one origin, on the ground under its middle.
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+  // The hinge runs along the back edge, where the lid's rim ends.
+  frame hinge = place(origin: [0, 184 mm, 292 mm], z: [-1, 0, 0], x: [0, 1, 0])
+}

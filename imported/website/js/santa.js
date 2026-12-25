@@ -26,8 +26,8 @@ function lap(px, py, pz, w, out, trim) {
 const JOINTS = ['body', 'chest', 'head', 'armL', 'foreL', 'handL', 'armR', 'foreR', 'handR', 'legL', 'shinL', 'footL', 'legR', 'shinR', 'footR'];
 
 export class Santa {
-  constructor(root) {
-    this.root = root; root.rotation.order = 'YXZ'; this.j = Object.fromEntries([...JOINTS, 'eyeL', 'eyeR', 'lidL', 'lidR'].map(n => [n, root.getObjectByName(n)]));
+  constructor(root, eyes) {
+    this.root = root; root.rotation.order = 'YXZ'; this.j = Object.fromEntries([...JOINTS, 'eyeL', 'eyeR', 'lidL', 'lidR'].map(n => [n, eyes?.[n] ?? root.getObjectByName(n)]));
     const j = this.j; this.at = Object.fromEntries(JOINTS.map(n => [n, j[n].position.clone()])); root.position.set(0, 0, 0); j.armL.rotation.z = SPREAD; j.armR.rotation.z = -SPREAD; root.updateMatrixWorld(true);
     const bones = JOINTS.map(n => j[n]), inv = bones.map(b => b.matrixWorld.clone().invert()), list = []; root.traverse(o => { if (o.isMesh && /^(coat|trouser|skirt|hem|hemFur|boot)Skin/.test(o.name)) list.push(o); });
     for (const o of list) {
@@ -40,7 +40,7 @@ export class Santa {
       const drape = rule === RULES.skirt; if (drape) { const mo = new Float32Array(n * 3), d = V(); for (let i = 0; i < n; i++) { let w = 0; rule(pos[i * 3], pos[i * 3 + 1], pos[i * 3 + 2], (name, k) => { if (name !== 'body') w += k; }); lap(pos[i * 3], pos[i * 3 + 1], pos[i * 3 + 2], w, d, /^hem/.test(o.name)); d.toArray(mo, i * 3); } g.morphAttributes.position = [new T.BufferAttribute(mo, 3)]; g.morphTargetsRelative = true; }
       const m = new T.SkinnedMesh(g, o.material); if (drape) (this.drapes ??= []).push(m); m.name = o.name; m.frustumCulled = false; m.castShadow = o.castShadow; m.receiveShadow = true; o.parent.remove(o); root.add(m); m.updateMatrixWorld(true); m.bind(new T.Skeleton(bones, inv));
     }
-    j.head.scale.setScalar(1.13); this.hips = { L: j.legL.position.clone(), R: j.legR.position.clone() }; this.blinkAt = 1; this.time = 0;
+    this.hips = { L: j.legL.position.clone(), R: j.legR.position.clone() }; this.blinkAt = 1; this.time = 0;
   }
 
   /** Two-bone reach: point the pair at a world target, bending toward the pole. fold is +1 for knees, -1 for elbows. */
@@ -53,17 +53,17 @@ export class Santa {
   // ---- The scene, planned once the sleigh's landing place is known ----
   /** at: final sleigh matrix. gift, seat: where they end up. */
   plan(at, gift, seat) {
-    const W = (x, y, z) => V(x, y, z).applyMatrix4(at), yaw0 = Math.atan2(...(d => [d.x, d.z])(V(0, 0, 1).transformDirection(at))), P = V(gift.x - .60, 0, gift.z - .06), out = yaw0 + Math.PI / 2, E = W(.98, 0, .06).setY(0);
+    const W = (x, y, z) => V(x, y, z).applyMatrix4(at), yaw0 = Math.atan2(...(d => [d.x, d.z])(V(0, 0, 1).transformDirection(at))), P = V(gift.x - .60, 0, gift.z - .06), out = yaw0 + Math.PI / 2, E = W(.98, 0, -.04).setY(0);
     this.gift = gift; this.seat = seat; const Q = V(seat.x - .02, 0, seat.z + .40);
     // time, place, heading, hip height, lean
     const K = this.keys = [
-      [2.15, W(0, 0, -.30), yaw0, 1.00, .06], [2.42, W(.02, 0, -.10), yaw0 + .10, 1.13, .52], [2.72, W(.06, 0, .10), yaw0 + .75, 1.345, .10], [3.00, W(.40, 0, .10), out - .15, 1.17, .10], [3.24, W(.76, 0, .08), out, .905, .10],
+      [2.15, W(0, 0, -.60), yaw0, .90, .06], [2.42, W(.02, 0, -.42), yaw0 + .10, 1.05, .52], [2.72, W(.06, 0, -.20), yaw0 + .75, 1.285, .10], [3.00, W(.40, 0, -.14), out - .15, 1.14, .10], [3.24, W(.76, 0, -.08), out, .905, .10],
       [3.55, E.clone().lerp(P, .20), out + .28, .895, .05], [3.95, E.clone().lerp(P, .68), 1.25, .895, .04], [4.28, P, 1.40, .895, .06],
       [4.62, P, 1.48, .56, .86], [4.80, P, 1.48, .56, .88], [5.15, P.clone().add(V(-.02, 0, -.06)), 1.55, .895, .08],
-      [5.50, V(gift.x - .50, 0, gift.z - .46), 2.30, .895, .04], [5.90, V(gift.x - .02, 0, gift.z - .74), 1.62, .895, .04], [6.35, V(gift.x + .62, 0, gift.z - .66), 1.25, .895, .04], [6.80, Q.clone().add(V(-.22, 0, -.02)), 1.12, .895, .04], [7.15, Q, .45, .895, .04], [7.45, Q, -.16, .895, .05],
+      [5.50, V(gift.x - .50, 0, gift.z - .46), 2.30, .895, .04], [5.90, V(gift.x - .02, 0, gift.z - .74), 1.62, .895, .04], [6.35, V(gift.x + .62, 0, gift.z - .60), 1.25, .895, .04], [6.80, Q.clone().add(V(-.22, 0, .05)), 1.12, .895, .04], [7.15, Q, .45, .895, .04], [7.45, Q, -.16, .895, .05],
       [7.78, Q.clone().add(V(0, 0, -.16)), -.18, .72, .48], [8.15, V(seat.x, 0, seat.z + .09), -.18, .565, .10]];
     this.end = 8.3; const f = this.feet = { L: [], R: [] }, put = (s, t0, t1, p, yaw, lift = .1) => f[s].push({ t0, t1, p, yaw, lift });
-    put('L', -1, 0, W(.13, .47, .24), yaw0); put('R', -1, 0, W(-.13, .47, .24), yaw0); put('R', 2.56, 2.76, W(.02, .47, -.02), yaw0 + .7, .05); put('L', 2.74, 3.08, W(.80, 0, .20).setY(0), out, .34); put('R', 3.04, 3.42, W(1.00, 0, -.06).setY(0), out + .15, .42);
+    put('L', -1, 0, W(.13, .41, -.16), yaw0); put('R', -1, 0, W(-.13, .41, -.16), yaw0); put('R', 2.56, 2.76, W(.02, .41, -.26), yaw0 + .7, .05); put('L', 2.74, 3.08, W(.80, 0, .05).setY(0), out, .34); put('R', 3.04, 3.42, W(1.00, 0, -.18).setY(0), out + .15, .42);
     let side = 'L'; const step = (t, d, look) => { const t1 = t + d, r = this._root(Math.min(8.2, t1 + look)), o = V(side === 'L' ? .105 : -.105, 0, .02).applyAxisAngle(UP, r.yaw); put(side, t, t1, r.p.clone().setY(0).add(o), r.yaw + (side === 'L' ? .1 : -.1)); side = side === 'L' ? 'R' : 'L'; };
     for (const t of [3.40, 3.70, 4.00]) step(t, .31, .17); step(4.22, .24, .3); for (const t of [5.08, 5.39, 5.70, 6.01, 6.32, 6.63]) step(t, .32, .17); step(6.94, .26, .25); step(7.18, .24, .3); step(7.38, .2, .1);
   }
@@ -82,7 +82,7 @@ export class Santa {
   pose(t, ride, o = {}) {
     const { root, j, at } = this, time = this.time, aboard = t < 2.15, r = this._root(t), seated = ease(t, 7.6, 8.15); let L, R;
     j.body.scale.setScalar(1);
-    if (aboard) { root.position.set(0, 0, 0); root.rotation.set(0, 0, 0); root.quaternion.setFromRotationMatrix(ride); root.position.copy(V(0, 0, -.30).applyMatrix4(ride)); L = { p: V(.13, .47, .24).applyMatrix4(ride), pitch: 0 }; R = { p: V(-.13, .47, .24).applyMatrix4(ride), pitch: 0 }; r.hip = 1.00; r.lean = .06 + .02 * Math.sin(time * 7); }
+    if (aboard) { root.position.set(0, 0, 0); root.rotation.set(0, 0, 0); root.quaternion.setFromRotationMatrix(ride); root.position.copy(V(0, 0, -.60).applyMatrix4(ride)); L = { p: V(.13, .41, -.16).applyMatrix4(ride), pitch: 0 }; R = { p: V(-.13, .41, -.16).applyMatrix4(ride), pitch: 0 }; r.hip = .90; r.lean = .06 + .02 * Math.sin(time * 7); }
     else { root.position.copy(r.p); root.rotation.set(0, r.yaw, 0); L = this._foot('L', t); R = this._foot('R', t); }
     // Weight shifts onto the planted boot; hips dip between steps, shoulders turn against them
     const walk = Math.min(1, ease(t, 3.2, 3.5) * (1 - ease(t, 4.2, 4.4)) + ease(t, 5.0, 5.3) * (1 - ease(t, 7.2, 7.5))), sway = ((L.air || 0) - (R.air || 0)) * walk, bob = Math.max(L.air || 0, R.air || 0) * walk, breath = Math.sin(time * 1.6), joy = o.joy || 0, ho = joy * Math.sin(time * 22) * .008;
@@ -114,7 +114,7 @@ export class Santa {
   }
   /** Where the gift is while he has it: lap, chest, then down onto the snow. */
   _box(t, ride, r) {
-    const q = this.root.quaternion.clone(), S = .18; if (t < 2.15) return { p: V(0, 1.24, .17).applyMatrix4(ride), q: q.clone().multiply(QTR), hands: q };
+    const q = this.root.quaternion.clone(), S = .18; if (t < 2.15) return { p: V(0, 1.13, -.13).applyMatrix4(ride), q: q.clone().multiply(QTR), hands: q };
     const chest = this.j.body.getWorldPosition(V()).add(V(0, lerp(.27, .22, ease(t, 2.4, 2.8)), lerp(.48, .455, ease(t, 2.4, 2.8))).applyQuaternion(q)), k = ease(t, 4.20, 4.72); const p = chest.lerp(this.gift.clone().setY(S), k); p.y = Math.max(S, p.y); return { p, q: q.clone().multiply(QTR).slerp(new T.Quaternion().setFromAxisAngle(UP, -.32), k), hands: q };
   }
   seated(t) { return t >= this.end; }

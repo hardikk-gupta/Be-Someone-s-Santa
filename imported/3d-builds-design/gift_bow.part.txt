@@ -1,0 +1,36 @@
+partdown 3
+part "Gift bow" {
+  material "Satin" (density: 900 kg/m3)
+  color "#d11823"
+  made by cut then sew
+  or made by fold
+
+  // The band over the lid, and a full bow: six soft loops, two tails and a knot.
+  let petal = formula(len, rise, w, a, is: group([
+    limb([[0, 0, 352 mm], [0.45 * len, 0, 352 mm + 0.95 * rise], [0.9 * len, 0, 352 mm + rise], [len, 0, 352 mm + 0.55 * rise], [0.72 * len, 0, 352 mm + 0.12 * rise], [0, 0, 350 mm]], d: [[9 mm, 0.5 * w, 9 mm], [8 mm, w, 8 mm], [8 mm, 1.1 * w, 8 mm], [8 mm, 1.1 * w, 8 mm], [8 mm, w, 8 mm], [9 mm, 0.5 * w, 9 mm]])
+  ], turn: [0, 0, a]))
+  bow = sculpt([
+    slab(rect(371 mm, 54 mm, corner: 1 mm), 6 mm, on: xy, round: 1 mm, at: [0, 0, 344 mm]),
+    slab(rect(54 mm, 371 mm, corner: 1 mm), 6 mm, on: xy, round: 1 mm, at: [0, 0, 344 mm]),
+    petal(150 mm, 74 mm, 62 mm, 22 deg),
+    petal(150 mm, 74 mm, 62 mm, 202 deg),
+    petal(142 mm, 70 mm, 58 mm, 84 deg),
+    petal(142 mm, 70 mm, 58 mm, 264 deg),
+    petal(142 mm, 70 mm, 58 mm, 142 deg),
+    petal(142 mm, 70 mm, 58 mm, 322 deg),
+    petal(94 mm, 98 mm, 50 mm, 52 deg),
+    petal(94 mm, 98 mm, 50 mm, 232 deg),
+    petal(94 mm, 98 mm, 50 mm, 172 deg),
+    petal(94 mm, 98 mm, 50 mm, 292 deg),
+    ball([0, 0, 378 mm], d: [50 mm, 50 mm, 44 mm]),
+    limb([[0, -10 mm, 356 mm], [-50 mm, -70 mm, 356 mm], [-78 mm, -140 mm, 352 mm], [-104 mm, -174 mm, 353 mm]], d: [[30 mm, 14 mm, 8 mm], [44 mm, 20 mm, 7 mm], [48 mm, 22 mm, 7 mm], [48 mm, 24 mm, 7 mm]]),
+    limb([[0, -10 mm, 356 mm], [56 mm, -66 mm, 356 mm], [84 mm, -136 mm, 352 mm], [118 mm, -170 mm, 353 mm]], d: [[30 mm, 14 mm, 8 mm], [44 mm, 20 mm, 7 mm], [48 mm, 22 mm, 7 mm], [48 mm, 24 mm, 7 mm]])
+  ], blend: 3 mm, detail: 2 mm)
+  // The bands lie on the lid and fold down over its rim.
+  sketch rim_plan on xy(292 mm) { rim = rect(374 mm, 54 mm) + rect(54 mm, 374 mm) - rect(368 mm, 368 mm, corner: 9 mm) }
+  rim = extrude(rim_plan, 53 mm)
+  rest = cut(import: "gift_lid.part")
+
+  // Everything in the gift shares one origin, on the ground under its middle.
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

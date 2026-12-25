@@ -1,0 +1,23 @@
+partdown 3
+part "Santa left glove" {
+  material "Leather" (density: 900 kg/m3)
+  color "#2a211e"
+  made by cut then sew
+  or made by "3D sculpting" then coat
+
+  // His left hand rests easily on the knee.
+  glove = sculpt([
+    limb([[254 mm, -340 mm, 694 mm], [244 mm, -356 mm, 688 mm]], d: [80 mm, 78 mm]),
+    ball([232 mm, -384 mm, 676 mm], d: [100 mm, 104 mm, 56 mm], turn: [14 deg, 0, 0]),
+    limb([[268 mm, -418 mm, 672 mm], [270 mm, -458 mm, 660 mm], [268 mm, -488 mm, 634 mm]], d: [31 mm, 30 mm, 26 mm]),
+    limb([[242 mm, -424 mm, 672 mm], [242 mm, -472 mm, 660 mm], [240 mm, -506 mm, 632 mm]], d: [32 mm, 31 mm, 27 mm]),
+    limb([[215 mm, -422 mm, 672 mm], [212 mm, -470 mm, 660 mm], [210 mm, -502 mm, 632 mm]], d: [32 mm, 31 mm, 27 mm]),
+    limb([[192 mm, -412 mm, 670 mm], [186 mm, -450 mm, 658 mm], [182 mm, -478 mm, 634 mm]], d: [29 mm, 27 mm, 23 mm]),
+    limb([[206 mm, -362 mm, 676 mm], [172 mm, -388 mm, 668 mm], [158 mm, -418 mm, 652 mm]], d: [40 mm, 35 mm, 28 mm])
+  ], blend: 12 mm, detail: 2 mm)
+  fit_coat_fur = cut(import: "santa_coat_fur.part")
+  fit_trousers = cut(import: "santa_trousers.part")
+
+  // Every piece of Santa shares one origin, on the ground under the middle of his seat.
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

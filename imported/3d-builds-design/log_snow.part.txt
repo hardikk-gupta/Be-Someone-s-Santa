@@ -1,0 +1,21 @@
+partdown 3
+part "Log seat snow" {
+  material "Snow" (density: 200 kg/m3)
+  color "#f7faff"
+  made by "Falling as snow"
+
+  // Snow lies along the top, pressed flat where he sits.
+  snow = sculpt([
+    limb([[-420 mm, 10 mm, 392 mm], [-180 mm, 0, 384 mm], [180 mm, 6 mm, 386 mm], [420 mm, 14 mm, 398 mm]], d: [[150 mm, 300 mm, 120 mm], [200 mm, 330 mm, 116 mm], [200 mm, 330 mm, 116 mm], [150 mm, 290 mm, 124 mm]]),
+    ball([-452 mm, -60 mm, 398 mm], d: [110 mm, 150 mm, 90 mm]),
+    ball([448 mm, -50 mm, 400 mm], d: [120 mm, 170 mm, 96 mm]),
+    raise(ball([0, 0, 400 mm], d: [1100 mm, 500 mm, 300 mm]), by: 5 mm, rough: 50 mm)
+  ], blend: 40 mm, detail: 6 mm)
+  // Pressed flat under his coat.
+  sketch seat_plan on xy(560 mm) { seat = rect(724 mm, 700 mm, corner: 60 mm) }
+  pressed = cut(seat_plan, depth: 120 mm)
+  bark = cut(import: "log_bark.part")
+  ends = cut(import: "log_ends.part")
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

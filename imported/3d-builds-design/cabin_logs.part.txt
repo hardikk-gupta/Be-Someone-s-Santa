@@ -1,0 +1,30 @@
+partdown 3
+part "Cabin log walls" {
+  material "Pine" (density: 480 kg/m3)
+  color "#8a5a36"
+  made by saw then "Hand notching"
+  or made by cnc_router
+
+  param log_d = 214 mm in 190..240 mm "Log thickness"
+  // Front and back walls: round logs stacked up into the gable, each shorter than the last.
+  let pitch = 200 mm
+  sketch front_logs on yz(0 mm) { logs = repeat(circle(d: log_d, center: [-1700 mm, 0]), at: row(from: [0, 100 mm], to: [0, 2100 mm], count: 11)) + repeat(circle(d: log_d, center: [1700 mm, 0]), at: row(from: [0, 100 mm], to: [0, 2100 mm], count: 11)) }
+  long_walls = extrude(front_logs, 4520 mm, both: true)
+  // Side walls sit half a log higher, and cross at the corners.
+  sketch side_logs on xz(0 mm) { logs = repeat(circle(d: log_d, center: [-2000 mm, 0]), at: row(from: [0, 200 mm], to: [0, 2000 mm], count: 10)) + repeat(circle(d: log_d, center: [2000 mm, 0]), at: row(from: [0, 200 mm], to: [0, 2000 mm], count: 10)) }
+  cross_walls = extrude(side_logs, 3920 mm, both: true)
+  // The gable logs, trimmed to the slope of the roof.
+  sketch gable_logs on yz(0 mm) { logs = repeat(circle(d: log_d, center: [-1700 mm, 0]), at: row(from: [0, 2300 mm], to: [0, 3700 mm], count: 8)) + repeat(circle(d: log_d, center: [1700 mm, 0]), at: row(from: [0, 2300 mm], to: [0, 3700 mm], count: 8)) }
+  gables = extrude(gable_logs, 4200 mm, both: true)
+  sketch slope_plan on xz { under_roof = polygon([[-2700 mm, -50 mm], [2700 mm, -50 mm], [2700 mm, 1584 mm], [0, 3906 mm], [-2700 mm, 1584 mm]]) }
+  slope = cut(slope_plan, outside: true)
+  // Openings for the door, two front windows, one side window and a round attic light.
+  sketch front_openings on xz(2100 mm) { holes = rect(900 mm, 2000 mm, center: [0, 950 mm]) + rect(720 mm, 760 mm, center: [-1230 mm, 1290 mm]) + rect(720 mm, 760 mm, center: [1230 mm, 1290 mm]) + circle(d: 560 mm, center: [0, 2830 mm]) }
+  openings = cut(front_openings, depth: 700 mm)
+  sketch side_openings on yz(-1800 mm) { side_window = rect(900 mm, 760 mm, center: [0, 1290 mm]) }
+  side_opening = cut(side_openings, depth: 700 mm)
+  floor = cut(below: xy(0 mm))
+
+  // Every piece of the cabin shares one origin, on the ground under its middle, with the front toward -Y.
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,18 @@
+partdown 3
+part "Sleigh pole" {
+  material "Birch" (density: 670 kg/m3)
+  color "#7a4b2a"
+  made by turn then coat
+  or made by "steam bending"
+
+  // One pole runs forward between the reindeer to a cross bar.
+  pole = tube(along: spline([[0, -1270 mm, 480 mm], [0, -1600 mm, 520 mm], [0, -2000 mm, 660 mm], [0, -2090 mm, 700 mm]]), d: 52 mm)
+  bar = tube(along: [[-760 mm, -2070 mm, 700 mm], [760 mm, -2070 mm, 700 mm]], d: 46 mm)
+  nose = cut(import: "sleigh_runners.part")
+
+  // Everything on the sleigh shares one origin, on the ground under its middle, with the front toward -Y.
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+  // Where the two reindeer stand.
+  frame right_deer = place(origin: [490 mm, -2900 mm, 0], z: [0, 0, 1])
+  frame left_deer = place(origin: [-490 mm, -2810 mm, 0], z: [0, 0, 1])
+}

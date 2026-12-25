@@ -1,0 +1,21 @@
+partdown 3
+part "Santa right forearm sleeve" {
+  material "Wool" (density: 300 kg/m3)
+  color "#c4161f"
+  made by cut then sew
+  or made by "3D sculpting" then coat
+
+  // The raised forearm.
+  forearm = sculpt([
+    limb([[-392 mm, -66 mm, 930 mm], [-436 mm, -104 mm, 1040 mm], [-466 mm, -142 mm, 1140 mm]], d: [149 mm, 136 mm, 120 mm]),
+    raise(limb([[-480 mm, -160 mm, 1010 mm], [-430 mm, -174 mm, 1004 mm], [-384 mm, -150 mm, 1020 mm]], d: [4 mm, 8 mm, 4 mm]), by: -8 mm, blend: 22 mm),
+    raise(limb([[-490 mm, -170 mm, 1064 mm], [-444 mm, -186 mm, 1052 mm], [-400 mm, -160 mm, 1070 mm]], d: [4 mm, 8 mm, 4 mm]), by: 6 mm, blend: 20 mm)
+  ], blend: 20 mm, detail: 3 mm)
+
+  // Every piece of Santa shares one origin, on the ground under the middle of his seat.
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+  // The shoulder axis, facing the front.
+  frame shoulder = place(origin: [-205 mm, 16 mm, 1050 mm], z: [0, -1, 0], x: [1, 0, 0])
+  // The elbow axis: his forearm sways about it when he waves.
+  frame elbow = place(origin: [-392 mm, -66 mm, 930 mm], z: [0, -1, 0], x: [1, 0, 0])
+}

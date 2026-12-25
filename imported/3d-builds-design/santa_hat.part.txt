@@ -1,0 +1,27 @@
+partdown 3
+part "Santa red hat" {
+  material "Wool" (density: 300 kg/m3)
+  color "#c4161f"
+  made by "3D sculpting" then coat
+  or made by cast then coat
+
+  // A soft pointed hat that folds over and droops to his left.
+  hat = sculpt([
+    ball([0, 9 mm, 103 mm], d: [253.1 mm, 280 mm, 145.6 mm]),
+    limb([[0, 11.2 mm, 123.2 mm], [4.5 mm, 22.4 mm, 199.4 mm], [38.1 mm, 44.8 mm, 266.6 mm], [100.8 mm, 62.7 mm, 286.7 mm], [159 mm, 67.2 mm, 235.2 mm], [181.4 mm, 62.7 mm, 163.5 mm]], d: [239.7 mm, 208.3 mm, 154.6 mm, 107.5 mm, 69.4 mm, 38.1 mm]),
+    // Soft folds where the cloth bends.
+    raise(limb([[-89.6 mm, -51.5 mm, 208.3 mm], [-11.2 mm, -73.9 mm, 228.5 mm], [73.9 mm, -17.9 mm, 237.4 mm]], d: [3.4 mm, 6.7 mm, 3.4 mm]), by: -7.8 mm, blend: 29.1 mm),
+    raise(limb([[-116.5 mm, -44.8 mm, 156.8 mm], [-33.6 mm, -107.5 mm, 174.7 mm], [78.4 mm, -82.9 mm, 185.9 mm]], d: [3.4 mm, 6.7 mm, 3.4 mm]), by: 5.6 mm, blend: 38.1 mm),
+    raise(limb([[-67.2 mm, 100.8 mm, 197.1 mm], [11.2 mm, 123.2 mm, 219.5 mm], [78.4 mm, 112 mm, 230.7 mm]], d: [3.4 mm, 6.7 mm, 3.4 mm]), by: -7.8 mm, blend: 29.1 mm),
+    raise(limb([[98.6 mm, 15.7 mm, 253.1 mm], [125.4 mm, 44.8 mm, 224 mm], [116.5 mm, 89.6 mm, 221.8 mm]], d: [3.4 mm, 5.6 mm, 3.4 mm]), by: -6.7 mm, blend: 20.2 mm),
+    raise(limb([[136.6 mm, 29.1 mm, 275.5 mm], [163.5 mm, 51.5 mm, 248.6 mm], [168 mm, 96.3 mm, 224 mm]], d: [3.4 mm, 5.6 mm, 3.4 mm]), by: 4.5 mm, blend: 17.9 mm),
+    // It sits over the hair, and is hollow.
+    cut(ball([0, 5.6 mm, 24.6 mm], d: [237.4 mm, 268.8 mm, 282.2 mm]), blend: 0),
+    cut(ball([0, -87.4 mm, 67.2 mm], d: [212.8 mm, 107.5 mm, 89.6 mm]), blend: 0)
+  ], blend: 38.1 mm, detail: 2.7 mm)
+  sit = cut(below: xy(73.9 mm))
+  fit_band = cut(import: "santa_hat_fur.part")
+  fit_pompom = cut(import: "santa_pompom.part")
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

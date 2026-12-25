@@ -1,0 +1,1780 @@
+{
+ "title": "Try it",
+ "show": "world",
+ "format": "4.156",
+ "physics": 8,
+ "result": "illustrated",
+ "about": "The flight, snowfall and floating bauble are illustrated. The slide, wave and lid use the model's joints.",
+ "place": {
+  "like": "snow",
+  "sky": "dusk"
+ },
+ "floor": {
+  "material": "snow"
+ },
+ "scaleProp": false,
+ "design": {
+  "fixed": true,
+  "flexible": [
+   "gift_tag",
+   "santa_right_sleeve"
+  ],
+  "loose": [
+   "gift_lid"
+  ],
+  "hollow": [
+   "gift_box",
+   "gift_lid"
+  ],
+  "standIns": {
+   "drifts": [],
+   "mountain": [],
+   "mountain_snow": [],
+   "tree_boughs": [],
+   "tree_snow": [],
+   "tree_trunk": [],
+   "tree_lights_one": [],
+   "tree_lights_two": [],
+   "tree_lights_three": [],
+   "tree_star": [],
+   "tree_red_baubles": [],
+   "tree_gold_baubles": [],
+   "tree_blue_baubles": [],
+   "tree_gold_stars": [],
+   "tree_gold_bells": [],
+   "tree_caps_one": [],
+   "tree_caps_two": [],
+   "tree_name_slips": [],
+   "log_ends": [],
+   "log_snow": [],
+   "santa_coat": [],
+   "santa_coat_fur": [],
+   "santa_trousers": [],
+   "santa_boots": [],
+   "santa_soles": [],
+   "santa_boot_fur": [],
+   "santa_left_glove": [],
+   "santa_belt": [],
+   "santa_buckle": [],
+   "santa_face": [],
+   "santa_eyes": [],
+   "santa_irises": [],
+   "santa_pupils": [],
+   "santa_glints": [],
+   "santa_blush": [],
+   "santa_mouth": [],
+   "santa_teeth": [],
+   "santa_lips": [],
+   "santa_glasses": [],
+   "santa_beard": [],
+   "santa_moustache": [],
+   "santa_brows": [],
+   "santa_hair": [],
+   "santa_hat_fur": [],
+   "santa_hat": [],
+   "santa_pompom": [],
+   "santa_right_sleeve": [],
+   "santa_right_forearm": [],
+   "santa_right_cuff": [],
+   "santa_right_glove": [],
+   "gift_tag": [],
+   "gift_bow": [],
+   "lantern_glass": [],
+   "lantern_flame": [],
+   "sleigh_body": [],
+   "sleigh_trim": [],
+   "sleigh_runners": [],
+   "sleigh_seat": [],
+   "sleigh_sack": [],
+   "sleigh_rope": [],
+   "sleigh_blue_present": [],
+   "sleigh_blue_ribbon": [],
+   "sleigh_green_present": [],
+   "sleigh_green_ribbon": [],
+   "sleigh_gold_present": [],
+   "sleigh_gold_ribbon": [],
+   "sleigh_pole": [],
+   "sleigh_traces": [],
+   "sleigh_right_reindeer_coat": [],
+   "sleigh_right_reindeer_mane": [],
+   "sleigh_right_reindeer_antlers": [],
+   "sleigh_right_reindeer_hooves": [],
+   "sleigh_right_reindeer_eyes": [],
+   "sleigh_right_reindeer_glints": [],
+   "sleigh_right_reindeer_harness": [],
+   "sleigh_right_reindeer_bells": [],
+   "sleigh_left_reindeer_coat": [],
+   "sleigh_left_reindeer_mane": [],
+   "sleigh_left_reindeer_antlers": [],
+   "sleigh_left_reindeer_hooves": [],
+   "sleigh_left_reindeer_eyes": [],
+   "sleigh_left_reindeer_glints": [],
+   "sleigh_left_reindeer_harness": [],
+   "sleigh_left_reindeer_bells": [],
+   "cabin_logs": [],
+   "cabin_trim": [],
+   "cabin_windows": [],
+   "cabin_door": [],
+   "cabin_handle": [],
+   "cabin_roof": [],
+   "cabin_roof_snow": [],
+   "cabin_icicles": [],
+   "cabin_chimney": [],
+   "cabin_chimney_snow": [],
+   "cabin_wreath": [],
+   "cabin_wreath_bow": [],
+   "cabin_step": [],
+   "tall_spruce_1_boughs": [],
+   "tall_spruce_1_snow": [],
+   "tall_spruce_1_trunk": [],
+   "tall_spruce_2_boughs": [],
+   "tall_spruce_2_snow": [],
+   "tall_spruce_2_trunk": [],
+   "broad_spruce_1_boughs": [],
+   "broad_spruce_1_snow": [],
+   "broad_spruce_1_trunk": [],
+   "broad_spruce_2_boughs": [],
+   "broad_spruce_2_snow": [],
+   "broad_spruce_2_trunk": [],
+   "broad_spruce_3_boughs": [],
+   "broad_spruce_3_snow": [],
+   "broad_spruce_3_trunk": [],
+   "young_spruce_1_boughs": [],
+   "young_spruce_1_snow": [],
+   "young_spruce_1_trunk": [],
+   "young_spruce_2_boughs": [],
+   "young_spruce_2_snow": [],
+   "young_spruce_2_trunk": [],
+   "young_spruce_3_boughs": [],
+   "young_spruce_3_snow": [],
+   "young_spruce_3_trunk": []
+  },
+  "finish": {
+   "cabin_windows": "glow",
+   "lantern_flame": "glow",
+   "tree_lights_one": "glow",
+   "tree_lights_two": "glow",
+   "tree_lights_three": "glow"
+  }
+ },
+ "props": {
+  "bauble": {
+   "at": [
+    "50 mm",
+    "-3780 mm",
+    "190 mm"
+   ],
+   "scale": 0.02,
+   "shapes": [
+    {
+     "ball": "230 mm",
+     "color": "#c3142a",
+     "finish": "gloss",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "62 mm",
+      "34 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "124 mm"
+     ],
+     "color": "#e8b84a",
+     "finish": "metal",
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "-18 mm",
+       0,
+       "140 mm"
+      ],
+      [
+       "-14 mm",
+       0,
+       "172 mm"
+      ],
+      [
+       "14 mm",
+       0,
+       "172 mm"
+      ],
+      [
+       "18 mm",
+       0,
+       "140 mm"
+      ]
+     ],
+     "d": "7 mm",
+     "color": "#e8b84a",
+     "finish": "metal",
+     "ghost": true
+    }
+   ]
+  },
+  "sparkle": {
+   "at": [
+    "50 mm",
+    "-3780 mm",
+    "250 mm"
+   ],
+   "opacity": 0,
+   "shapes": [
+    {
+     "tube": [
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       "0.7 m"
+      ],
+      [
+       0,
+       0,
+       "1.7 m"
+      ]
+     ],
+     "d": [
+      "0.24 m",
+      "0.6 m",
+      "1.0 m"
+     ],
+     "flow": "0.5 m/s",
+     "color": "#ffd98a",
+     "opacity": 0.9,
+     "grain": "14 mm",
+     "finish": "glow"
+    }
+   ]
+  },
+  "snowfall": {
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "tube": [
+      [
+       "-6 m",
+       "-4.5 m",
+       "7 m"
+      ],
+      [
+       "-5.65 m",
+       "-4.5 m",
+       "4.34 m"
+      ],
+      [
+       "-6.21 m",
+       "-4.5 m",
+       "2.1 m"
+      ],
+      [
+       "-5.825 m",
+       "-4.5 m",
+       0
+      ]
+     ],
+     "d": "5 m",
+     "flow": "0.85 m/s",
+     "color": "#ffffff",
+     "opacity": 0.75,
+     "grain": "30 mm",
+     "finish": "matte",
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "-1.5 m",
+       "-5.5 m",
+       "6.5 m"
+      ],
+      [
+       "-1.85 m",
+       "-5.5 m",
+       "4.03 m"
+      ],
+      [
+       "-1.29 m",
+       "-5.5 m",
+       "1.95 m"
+      ],
+      [
+       "-1.675 m",
+       "-5.5 m",
+       0
+      ]
+     ],
+     "d": "5 m",
+     "flow": "1 m/s",
+     "color": "#ffffff",
+     "opacity": 0.75,
+     "grain": "38 mm",
+     "finish": "matte",
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "3.2 m",
+       "-4.8 m",
+       "7 m"
+      ],
+      [
+       "3.5500000000000003 m",
+       "-4.8 m",
+       "4.34 m"
+      ],
+      [
+       "2.99 m",
+       "-4.8 m",
+       "2.1 m"
+      ],
+      [
+       "3.375 m",
+       "-4.8 m",
+       0
+      ]
+     ],
+     "d": "5 m",
+     "flow": "0.75 m/s",
+     "color": "#ffffff",
+     "opacity": 0.75,
+     "grain": "26 mm",
+     "finish": "matte",
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "-4 m",
+       "-1 m",
+       "8.5 m"
+      ],
+      [
+       "-4.35 m",
+       "-1 m",
+       "5.27 m"
+      ],
+      [
+       "-3.79 m",
+       "-1 m",
+       "2.55 m"
+      ],
+      [
+       "-4.175 m",
+       "-1 m",
+       0
+      ]
+     ],
+     "d": "6 m",
+     "flow": "0.85 m/s",
+     "color": "#ffffff",
+     "opacity": 0.75,
+     "grain": "30 mm",
+     "finish": "matte",
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "1.5 m",
+       "-2.2 m",
+       "8.5 m"
+      ],
+      [
+       "1.85 m",
+       "-2.2 m",
+       "5.27 m"
+      ],
+      [
+       "1.29 m",
+       "-2.2 m",
+       "2.55 m"
+      ],
+      [
+       "1.675 m",
+       "-2.2 m",
+       0
+      ]
+     ],
+     "d": "6 m",
+     "flow": "1 m/s",
+     "color": "#ffffff",
+     "opacity": 0.75,
+     "grain": "38 mm",
+     "finish": "matte",
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "6 m",
+       "-1 m",
+       "8 m"
+      ],
+      [
+       "5.65 m",
+       "-1 m",
+       "4.96 m"
+      ],
+      [
+       "6.21 m",
+       "-1 m",
+       "2.4 m"
+      ],
+      [
+       "5.825 m",
+       "-1 m",
+       0
+      ]
+     ],
+     "d": "6 m",
+     "flow": "0.75 m/s",
+     "color": "#ffffff",
+     "opacity": 0.75,
+     "grain": "26 mm",
+     "finish": "matte",
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "-7 m",
+       "4 m",
+       "9 m"
+      ],
+      [
+       "-6.65 m",
+       "4 m",
+       "5.58 m"
+      ],
+      [
+       "-7.21 m",
+       "4 m",
+       "2.6999999999999997 m"
+      ],
+      [
+       "-6.825 m",
+       "4 m",
+       0
+      ]
+     ],
+     "d": "7 m",
+     "flow": "0.85 m/s",
+     "color": "#ffffff",
+     "opacity": 0.75,
+     "grain": "30 mm",
+     "finish": "matte",
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       0,
+       "4 m",
+       "9.5 m"
+      ],
+      [
+       "-0.35 m",
+       "4 m",
+       "5.89 m"
+      ],
+      [
+       "0.21 m",
+       "4 m",
+       "2.85 m"
+      ],
+      [
+       "-0.175 m",
+       "4 m",
+       0
+      ]
+     ],
+     "d": "7 m",
+     "flow": "1 m/s",
+     "color": "#ffffff",
+     "opacity": 0.75,
+     "grain": "38 mm",
+     "finish": "matte",
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "7 m",
+       "4 m",
+       "9 m"
+      ],
+      [
+       "7.35 m",
+       "4 m",
+       "5.58 m"
+      ],
+      [
+       "6.79 m",
+       "4 m",
+       "2.6999999999999997 m"
+      ],
+      [
+       "7.175 m",
+       "4 m",
+       0
+      ]
+     ],
+     "d": "7 m",
+     "flow": "0.75 m/s",
+     "color": "#ffffff",
+     "opacity": 0.75,
+     "grain": "26 mm",
+     "finish": "matte",
+     "ghost": true
+    }
+   ]
+  },
+  "smoke": {
+   "at": [
+    "(cabin_chimney.xmin + cabin_chimney.xmax) / 2",
+    "(cabin_chimney.ymin + cabin_chimney.ymax) / 2",
+    "cabin_chimney.zmax"
+   ],
+   "shapes": [
+    {
+     "tube": [
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       "0.25 m",
+       0,
+       "0.9 m"
+      ],
+      [
+       "0.9 m",
+       "0.1 m",
+       "2.0 m"
+      ],
+      [
+       "1.9 m",
+       "0.2 m",
+       "2.9 m"
+      ]
+     ],
+     "d": [
+      "0.28 m",
+      "0.5 m",
+      "0.9 m",
+      "1.3 m"
+     ],
+     "flow": "0.5 m/s",
+     "color": "#b9c4d8",
+     "opacity": 0.3,
+     "ghost": true
+    }
+   ]
+  },
+  "trail": {
+   "on": "sleigh_body",
+   "at": [
+    0,
+    "1.2 m",
+    "0.35 m"
+   ],
+   "shapes": [
+    {
+     "tube": [
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       "1.2 m",
+       "-0.1 m"
+      ],
+      [
+       0,
+       "3.2 m",
+       "-0.1 m"
+      ]
+     ],
+     "d": [
+      "0.5 m",
+      "0.8 m",
+      "0.3 m"
+     ],
+     "flow": "1.6 m/s",
+     "color": "#ffd98a",
+     "opacity": 0.8,
+     "grain": "16 mm",
+     "finish": "glow",
+     "ghost": true
+    }
+   ]
+  }
+ },
+ "sounds": {
+  "bells": [
+   {
+    "wave": "sine",
+    "t": [
+     "0.0 s",
+     "0.21 s",
+     "0.42 s",
+     "0.63 s",
+     "0.84 s",
+     "1.05 s",
+     "1.26 s",
+     "1.47 s",
+     "1.68 s",
+     "1.89 s",
+     "2.1 s",
+     "2.31 s",
+     "2.52 s",
+     "2.73 s",
+     "2.94 s",
+     "3.15 s",
+     "3.36 s",
+     "3.57 s",
+     "3.78 s",
+     "3.99 s",
+     "4.2 s",
+     "4.41 s"
+    ],
+    "for": "0.16 s",
+    "frequency": "3.1 kHz",
+    "level": [
+     0.07,
+     0.02,
+     0
+    ]
+   },
+   {
+    "wave": "sine",
+    "t": [
+     "0.0 s",
+     "0.42 s",
+     "0.84 s",
+     "1.26 s",
+     "1.68 s",
+     "2.1 s",
+     "2.52 s",
+     "2.94 s",
+     "3.36 s",
+     "3.78 s",
+     "4.2 s"
+    ],
+    "for": "0.2 s",
+    "frequency": "4.3 kHz",
+    "level": [
+     0.04,
+     0
+    ]
+   }
+  ],
+  "chime": [
+   {
+    "wave": "sine",
+    "t": [
+     "0 s"
+    ],
+    "for": "1.1 s",
+    "frequency": "784 Hz",
+    "level": [
+     0.13,
+     0.04,
+     0
+    ]
+   },
+   {
+    "wave": "sine",
+    "t": [
+     "0.18 s"
+    ],
+    "for": "1.1 s",
+    "frequency": "988 Hz",
+    "level": [
+     0.13,
+     0.04,
+     0
+    ]
+   },
+   {
+    "wave": "sine",
+    "t": [
+     "0.36 s"
+    ],
+    "for": "1.1 s",
+    "frequency": "1175 Hz",
+    "level": [
+     0.13,
+     0.04,
+     0
+    ]
+   },
+   {
+    "wave": "sine",
+    "t": [
+     "0.54 s"
+    ],
+    "for": "1.1 s",
+    "frequency": "1568 Hz",
+    "level": [
+     0.13,
+     0.04,
+     0
+    ]
+   },
+   {
+    "wave": "sine",
+    "t": [
+     "0.9 s"
+    ],
+    "for": "1.1 s",
+    "frequency": "1976 Hz",
+    "level": [
+     0.13,
+     0.04,
+     0
+    ]
+   }
+  ]
+ },
+ "camera": {
+  "from": [
+   "5 deg",
+   "7 deg"
+  ],
+  "at": [
+   "-0.8 m",
+   "-1 m",
+   "2.75 m"
+  ],
+  "span": "14.4 m"
+ },
+ "scenes": [
+  {
+   "title": "Christmas Eve",
+   "duration": "17 s",
+   "expect": [
+    "joint of sleigh_glide over 400 mm",
+    "gift_lid on ground"
+   ],
+   "steps": [
+    {
+     "t": 0,
+     "for": "0.01 s",
+     "change": "sleigh_body",
+     "shift": [
+      "0.398 m",
+      "7.444 m",
+      "4.9 m"
+     ]
+    },
+    {
+     "t": 0,
+     "for": "0.01 s",
+     "change": "sleigh_trim",
+     "shift": [
+      "0.398 m",
+      "7.444 m",
+      "4.9 m"
+     ]
+    },
+    {
+     "t": 0,
+     "for": "0.01 s",
+     "change": "sleigh_runners",
+     "shift": [
+      "0.398 m",
+      "7.444 m",
+      "4.9 m"
+     ]
+    },
+    {
+     "t": 0,
+     "for": "0.01 s",
+     "change": "sleigh_seat",
+     "shift": [
+      "0.398 m",
+      "7.444 m",
+      "4.9 m"
+     ]
+    },
+    {
+     "t": 0,
+     "for": "0.01 s",
+     "change": "sleigh_sack",
+     "shift": [
+      "0.398 m",
+      "7.444 m",
+      "4.9 m"
+     ]
+    },
+    {
+     "t": 0,
+     "for": "0.01 s",
+     "change": "sleigh_rope",
+     "shift": [
+      "0.398 m",
+      "7.444 m",
+      "4.9 m"
+     ]
+    },
+    {
+     "t": 0,
+     "for": "0.01 s",
+     "change": "sleigh_blue_present",
+     "shift": [
+      "0.398 m",
+      "7.444 m",
+      "4.9 m"
+     ]
+    },
+    {
+     "t": 0,
+     "for": "0.01 s",
+     "change": "sleigh_blue_ribbon",
+     "shift": [
+      "0.398 m",
+      "7.444 m",
+      "4.9 m"
+     ]
+    },
+    {
+     "t": 0,
+     "for": "0.01 s",
+     "change": "sleigh_green_present",
+     "shift": [
+      "0.398 m",
+      "7.444 m",
+      "4.9 m"
+     ]
+    },
+    {
+     "t": 0,
+     "for": "0.01 s",
+     "change": "sleigh_green_ribbon",
+     "shift": [
+      "0.398 m",
+      "7.444 m",
+      "4.9 m"
+     ]
+    },
+    {
+     "t": 0,
+     "for": "0.01 s",
+     "change": "sleigh_gold_present",
+     "shift": [
+      "0.398 m",
+      "7.444 m",
+      "4.9 m"
+     ]
+    },
+    {
+     "t": 0,
+     "for": "0.01 s",
+     "change": "sleigh_gold_ribbon",
+     "shift": [
+      "0.398 m",
+      "7.444 m",
+      "4.9 m"
+     ]
+    },
+    {
+     "t": 0,
+     "for": "0.01 s",
+     "change": "sleigh_pole",
+     "shift": [
+      "0.398 m",
+      "7.444 m",
+      "4.9 m"
+     ]
+    },
+    {
+     "t": 0,
+     "for": "0.01 s",
+     "change": "sleigh_traces",
+     "shift": [
+      "0.398 m",
+      "7.444 m",
+      "4.9 m"
+     ]
+    },
+    {
+     "t": 0,
+     "for": "0.01 s",
+     "change": "sleigh_right_reindeer_coat",
+     "shift": [
+      "0.398 m",
+      "7.444 m",
+      "4.9 m"
+     ]
+    },
+    {
+     "t": 0,
+     "for": "0.01 s",
+     "change": "sleigh_right_reindeer_mane",
+     "shift": [
+      "0.398 m",
+      "7.444 m",
+      "4.9 m"
+     ]
+    },
+    {
+     "t": 0,
+     "for": "0.01 s",
+     "change": "sleigh_right_reindeer_antlers",
+     "shift": [
+      "0.398 m",
+      "7.444 m",
+      "4.9 m"
+     ]
+    },
+    {
+     "t": 0,
+     "for": "0.01 s",
+     "change": "sleigh_right_reindeer_hooves",
+     "shift": [
+      "0.398 m",
+      "7.444 m",
+      "4.9 m"
+     ]
+    },
+    {
+     "t": 0,
+     "for": "0.01 s",
+     "change": "sleigh_right_reindeer_eyes",
+     "shift": [
+      "0.398 m",
+      "7.444 m",
+      "4.9 m"
+     ]
+    },
+    {
+     "t": 0,
+     "for": "0.01 s",
+     "change": "sleigh_right_reindeer_glints",
+     "shift": [
+      "0.398 m",
+      "7.444 m",
+      "4.9 m"
+     ]
+    },
+    {
+     "t": 0,
+     "for": "0.01 s",
+     "change": "sleigh_right_reindeer_harness",
+     "shift": [
+      "0.398 m",
+      "7.444 m",
+      "4.9 m"
+     ]
+    },
+    {
+     "t": 0,
+     "for": "0.01 s",
+     "change": "sleigh_right_reindeer_bells",
+     "shift": [
+      "0.398 m",
+      "7.444 m",
+      "4.9 m"
+     ]
+    },
+    {
+     "t": 0,
+     "for": "0.01 s",
+     "change": "sleigh_left_reindeer_coat",
+     "shift": [
+      "0.398 m",
+      "7.444 m",
+      "4.9 m"
+     ]
+    },
+    {
+     "t": 0,
+     "for": "0.01 s",
+     "change": "sleigh_left_reindeer_mane",
+     "shift": [
+      "0.398 m",
+      "7.444 m",
+      "4.9 m"
+     ]
+    },
+    {
+     "t": 0,
+     "for": "0.01 s",
+     "change": "sleigh_left_reindeer_antlers",
+     "shift": [
+      "0.398 m",
+      "7.444 m",
+      "4.9 m"
+     ]
+    },
+    {
+     "t": 0,
+     "for": "0.01 s",
+     "change": "sleigh_left_reindeer_hooves",
+     "shift": [
+      "0.398 m",
+      "7.444 m",
+      "4.9 m"
+     ]
+    },
+    {
+     "t": 0,
+     "for": "0.01 s",
+     "change": "sleigh_left_reindeer_eyes",
+     "shift": [
+      "0.398 m",
+      "7.444 m",
+      "4.9 m"
+     ]
+    },
+    {
+     "t": 0,
+     "for": "0.01 s",
+     "change": "sleigh_left_reindeer_glints",
+     "shift": [
+      "0.398 m",
+      "7.444 m",
+      "4.9 m"
+     ]
+    },
+    {
+     "t": 0,
+     "for": "0.01 s",
+     "change": "sleigh_left_reindeer_harness",
+     "shift": [
+      "0.398 m",
+      "7.444 m",
+      "4.9 m"
+     ]
+    },
+    {
+     "t": 0,
+     "for": "0.01 s",
+     "change": "sleigh_left_reindeer_bells",
+     "shift": [
+      "0.398 m",
+      "7.444 m",
+      "4.9 m"
+     ]
+    },
+    {
+     "t": "0.6 s",
+     "for": "3.0 s",
+     "change": "sleigh_body",
+     "shift": [
+      "2.195 m",
+      "2.659 m",
+      "1.6 m"
+     ],
+     "button": "Land the sleigh"
+    },
+    {
+     "t": "0.6 s",
+     "for": "3.0 s",
+     "change": "sleigh_trim",
+     "shift": [
+      "2.195 m",
+      "2.659 m",
+      "1.6 m"
+     ]
+    },
+    {
+     "t": "0.6 s",
+     "for": "3.0 s",
+     "change": "sleigh_runners",
+     "shift": [
+      "2.195 m",
+      "2.659 m",
+      "1.6 m"
+     ]
+    },
+    {
+     "t": "0.6 s",
+     "for": "3.0 s",
+     "change": "sleigh_seat",
+     "shift": [
+      "2.195 m",
+      "2.659 m",
+      "1.6 m"
+     ]
+    },
+    {
+     "t": "0.6 s",
+     "for": "3.0 s",
+     "change": "sleigh_sack",
+     "shift": [
+      "2.195 m",
+      "2.659 m",
+      "1.6 m"
+     ]
+    },
+    {
+     "t": "0.6 s",
+     "for": "3.0 s",
+     "change": "sleigh_rope",
+     "shift": [
+      "2.195 m",
+      "2.659 m",
+      "1.6 m"
+     ]
+    },
+    {
+     "t": "0.6 s",
+     "for": "3.0 s",
+     "change": "sleigh_blue_present",
+     "shift": [
+      "2.195 m",
+      "2.659 m",
+      "1.6 m"
+     ]
+    },
+    {
+     "t": "0.6 s",
+     "for": "3.0 s",
+     "change": "sleigh_blue_ribbon",
+     "shift": [
+      "2.195 m",
+      "2.659 m",
+      "1.6 m"
+     ]
+    },
+    {
+     "t": "0.6 s",
+     "for": "3.0 s",
+     "change": "sleigh_green_present",
+     "shift": [
+      "2.195 m",
+      "2.659 m",
+      "1.6 m"
+     ]
+    },
+    {
+     "t": "0.6 s",
+     "for": "3.0 s",
+     "change": "sleigh_green_ribbon",
+     "shift": [
+      "2.195 m",
+      "2.659 m",
+      "1.6 m"
+     ]
+    },
+    {
+     "t": "0.6 s",
+     "for": "3.0 s",
+     "change": "sleigh_gold_present",
+     "shift": [
+      "2.195 m",
+      "2.659 m",
+      "1.6 m"
+     ]
+    },
+    {
+     "t": "0.6 s",
+     "for": "3.0 s",
+     "change": "sleigh_gold_ribbon",
+     "shift": [
+      "2.195 m",
+      "2.659 m",
+      "1.6 m"
+     ]
+    },
+    {
+     "t": "0.6 s",
+     "for": "3.0 s",
+     "change": "sleigh_pole",
+     "shift": [
+      "2.195 m",
+      "2.659 m",
+      "1.6 m"
+     ]
+    },
+    {
+     "t": "0.6 s",
+     "for": "3.0 s",
+     "change": "sleigh_traces",
+     "shift": [
+      "2.195 m",
+      "2.659 m",
+      "1.6 m"
+     ]
+    },
+    {
+     "t": "0.6 s",
+     "for": "3.0 s",
+     "change": "sleigh_right_reindeer_coat",
+     "shift": [
+      "2.195 m",
+      "2.659 m",
+      "1.6 m"
+     ]
+    },
+    {
+     "t": "0.6 s",
+     "for": "3.0 s",
+     "change": "sleigh_right_reindeer_mane",
+     "shift": [
+      "2.195 m",
+      "2.659 m",
+      "1.6 m"
+     ]
+    },
+    {
+     "t": "0.6 s",
+     "for": "3.0 s",
+     "change": "sleigh_right_reindeer_antlers",
+     "shift": [
+      "2.195 m",
+      "2.659 m",
+      "1.6 m"
+     ]
+    },
+    {
+     "t": "0.6 s",
+     "for": "3.0 s",
+     "change": "sleigh_right_reindeer_hooves",
+     "shift": [
+      "2.195 m",
+      "2.659 m",
+      "1.6 m"
+     ]
+    },
+    {
+     "t": "0.6 s",
+     "for": "3.0 s",
+     "change": "sleigh_right_reindeer_eyes",
+     "shift": [
+      "2.195 m",
+      "2.659 m",
+      "1.6 m"
+     ]
+    },
+    {
+     "t": "0.6 s",
+     "for": "3.0 s",
+     "change": "sleigh_right_reindeer_glints",
+     "shift": [
+      "2.195 m",
+      "2.659 m",
+      "1.6 m"
+     ]
+    },
+    {
+     "t": "0.6 s",
+     "for": "3.0 s",
+     "change": "sleigh_right_reindeer_harness",
+     "shift": [
+      "2.195 m",
+      "2.659 m",
+      "1.6 m"
+     ]
+    },
+    {
+     "t": "0.6 s",
+     "for": "3.0 s",
+     "change": "sleigh_right_reindeer_bells",
+     "shift": [
+      "2.195 m",
+      "2.659 m",
+      "1.6 m"
+     ]
+    },
+    {
+     "t": "0.6 s",
+     "for": "3.0 s",
+     "change": "sleigh_left_reindeer_coat",
+     "shift": [
+      "2.195 m",
+      "2.659 m",
+      "1.6 m"
+     ]
+    },
+    {
+     "t": "0.6 s",
+     "for": "3.0 s",
+     "change": "sleigh_left_reindeer_mane",
+     "shift": [
+      "2.195 m",
+      "2.659 m",
+      "1.6 m"
+     ]
+    },
+    {
+     "t": "0.6 s",
+     "for": "3.0 s",
+     "change": "sleigh_left_reindeer_antlers",
+     "shift": [
+      "2.195 m",
+      "2.659 m",
+      "1.6 m"
+     ]
+    },
+    {
+     "t": "0.6 s",
+     "for": "3.0 s",
+     "change": "sleigh_left_reindeer_hooves",
+     "shift": [
+      "2.195 m",
+      "2.659 m",
+      "1.6 m"
+     ]
+    },
+    {
+     "t": "0.6 s",
+     "for": "3.0 s",
+     "change": "sleigh_left_reindeer_eyes",
+     "shift": [
+      "2.195 m",
+      "2.659 m",
+      "1.6 m"
+     ]
+    },
+    {
+     "t": "0.6 s",
+     "for": "3.0 s",
+     "change": "sleigh_left_reindeer_glints",
+     "shift": [
+      "2.195 m",
+      "2.659 m",
+      "1.6 m"
+     ]
+    },
+    {
+     "t": "0.6 s",
+     "for": "3.0 s",
+     "change": "sleigh_left_reindeer_harness",
+     "shift": [
+      "2.195 m",
+      "2.659 m",
+      "1.6 m"
+     ]
+    },
+    {
+     "t": "0.6 s",
+     "for": "3.0 s",
+     "change": "sleigh_left_reindeer_bells",
+     "shift": [
+      "2.195 m",
+      "2.659 m",
+      "1.6 m"
+     ]
+    },
+    {
+     "t": "2.0 s",
+     "for": "3.4 s",
+     "change": "sleigh_body",
+     "shift": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": "2.0 s",
+     "for": "3.4 s",
+     "change": "sleigh_trim",
+     "shift": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": "2.0 s",
+     "for": "3.4 s",
+     "change": "sleigh_runners",
+     "shift": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": "2.0 s",
+     "for": "3.4 s",
+     "change": "sleigh_seat",
+     "shift": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": "2.0 s",
+     "for": "3.4 s",
+     "change": "sleigh_sack",
+     "shift": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": "2.0 s",
+     "for": "3.4 s",
+     "change": "sleigh_rope",
+     "shift": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": "2.0 s",
+     "for": "3.4 s",
+     "change": "sleigh_blue_present",
+     "shift": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": "2.0 s",
+     "for": "3.4 s",
+     "change": "sleigh_blue_ribbon",
+     "shift": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": "2.0 s",
+     "for": "3.4 s",
+     "change": "sleigh_green_present",
+     "shift": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": "2.0 s",
+     "for": "3.4 s",
+     "change": "sleigh_green_ribbon",
+     "shift": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": "2.0 s",
+     "for": "3.4 s",
+     "change": "sleigh_gold_present",
+     "shift": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": "2.0 s",
+     "for": "3.4 s",
+     "change": "sleigh_gold_ribbon",
+     "shift": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": "2.0 s",
+     "for": "3.4 s",
+     "change": "sleigh_pole",
+     "shift": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": "2.0 s",
+     "for": "3.4 s",
+     "change": "sleigh_traces",
+     "shift": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": "2.0 s",
+     "for": "3.4 s",
+     "change": "sleigh_right_reindeer_coat",
+     "shift": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": "2.0 s",
+     "for": "3.4 s",
+     "change": "sleigh_right_reindeer_mane",
+     "shift": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": "2.0 s",
+     "for": "3.4 s",
+     "change": "sleigh_right_reindeer_antlers",
+     "shift": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": "2.0 s",
+     "for": "3.4 s",
+     "change": "sleigh_right_reindeer_hooves",
+     "shift": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": "2.0 s",
+     "for": "3.4 s",
+     "change": "sleigh_right_reindeer_eyes",
+     "shift": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": "2.0 s",
+     "for": "3.4 s",
+     "change": "sleigh_right_reindeer_glints",
+     "shift": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": "2.0 s",
+     "for": "3.4 s",
+     "change": "sleigh_right_reindeer_harness",
+     "shift": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": "2.0 s",
+     "for": "3.4 s",
+     "change": "sleigh_right_reindeer_bells",
+     "shift": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": "2.0 s",
+     "for": "3.4 s",
+     "change": "sleigh_left_reindeer_coat",
+     "shift": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": "2.0 s",
+     "for": "3.4 s",
+     "change": "sleigh_left_reindeer_mane",
+     "shift": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": "2.0 s",
+     "for": "3.4 s",
+     "change": "sleigh_left_reindeer_antlers",
+     "shift": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": "2.0 s",
+     "for": "3.4 s",
+     "change": "sleigh_left_reindeer_hooves",
+     "shift": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": "2.0 s",
+     "for": "3.4 s",
+     "change": "sleigh_left_reindeer_eyes",
+     "shift": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": "2.0 s",
+     "for": "3.4 s",
+     "change": "sleigh_left_reindeer_glints",
+     "shift": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": "2.0 s",
+     "for": "3.4 s",
+     "change": "sleigh_left_reindeer_harness",
+     "shift": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": "2.0 s",
+     "for": "3.4 s",
+     "change": "sleigh_left_reindeer_bells",
+     "shift": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": "4.5 s",
+     "for": "1.6 s",
+     "drive": "sleigh_glide",
+     "to": "450 mm",
+     "most": "20 kN"
+    },
+    {
+     "t": "0.7 s",
+     "sound": "bells"
+    },
+    {
+     "t": "7 s",
+     "for": "0.5 s",
+     "drive": "arm_lift",
+     "to": "-13 deg",
+     "most": "200 N·m",
+     "hold": "999 s",
+     "button": "Say hello"
+    },
+    {
+     "t": "7.1 s",
+     "for": "0.1 s",
+     "set": "hello",
+     "to": 1
+    },
+    {
+     "t": "10.4 s",
+     "for": "0.1 s",
+     "set": "hello",
+     "to": 0
+    },
+    {
+     "t": "4.3 s",
+     "for": "0.1 s",
+     "change": "trail",
+     "opacity": 0
+    },
+    {
+     "t": "12 s",
+     "for": "1.8 s",
+     "carry": "gift_lid",
+     "to": [
+      "gift_box",
+      "-440 mm",
+      "60 mm",
+      "-250 mm"
+     ],
+     "lift": "320 mm",
+     "hand": false,
+     "button": "Open the gift"
+    },
+    {
+     "t": "12.6 s",
+     "sound": "chime"
+    },
+    {
+     "t": "12.5 s",
+     "for": "0.8 s",
+     "change": "sparkle",
+     "opacity": 0.9
+    },
+    {
+     "t": "12.7 s",
+     "for": "2.4 s",
+     "change": "bauble",
+     "scale": 1,
+     "shift": [
+      0,
+      0,
+      "0.85 m"
+     ]
+    }
+   ]
+  }
+ ],
+ "electronics": {
+  "loop": {
+   "hi": "smooth(hello, 0.15 s)"
+  },
+  "outputs": [
+   {
+    "motor": "wave",
+    "to": "21 deg * hi * sin(360 deg * held(hello) / 0.9 s)",
+    "speed": "260 deg/s",
+    "most": "60 N·m"
+   },
+   {
+    "change": "tree_lights_one",
+    "glow": "0.62 + 0.38 * sin(360 deg * (time / 3.6 s + 0/3))"
+   },
+   {
+    "change": "tree_lights_two",
+    "glow": "0.62 + 0.38 * sin(360 deg * (time / 3.6 s + 1/3))"
+   },
+   {
+    "change": "tree_lights_three",
+    "glow": "0.62 + 0.38 * sin(360 deg * (time / 3.6 s + 2/3))"
+   }
+  ]
+ }
+}

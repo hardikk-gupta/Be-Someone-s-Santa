@@ -1,0 +1,15 @@
+partdown 3
+part "Cabin door handle" {
+  material "360 brass"
+  color "#d6a53a"
+  made by forge
+  or made by cast
+
+  // A brass pull handle and two long hinges.
+  handle = tube(along: [[340 mm, -1766 mm, 860 mm], [340 mm, -1815 mm, 880 mm], [340 mm, -1815 mm, 1060 mm], [340 mm, -1766 mm, 1080 mm]], d: 24 mm, bend: 20 mm)
+  sketch hinge_plan on xz(1784 mm) { hinges = slot(from: [-396 mm, 260 mm], to: [-40 mm, 260 mm], width: 44 mm, end_width: 18 mm) + slot(from: [-396 mm, 1700 mm], to: [-40 mm, 1700 mm], width: 44 mm, end_width: 18 mm) }
+  hinges = extrude(hinge_plan, 8 mm)
+
+  // Every piece of the cabin shares one origin, on the ground under its middle, with the front toward -Y.
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

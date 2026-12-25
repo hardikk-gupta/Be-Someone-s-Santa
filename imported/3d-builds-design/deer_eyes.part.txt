@@ -1,0 +1,17 @@
+partdown 3
+part "Reindeer eyes and nose" {
+  material "Painted resin" (density: 1200 kg/m3)
+  color "#1c1614"
+  made by "3D sculpting" then coat
+
+  // Big dark friendly eyes and a soft dark nose.
+  eyes = sculpt([
+    ball([66 mm, -836 mm, 1416 mm], d: [34 mm, 46 mm, 42 mm], pair: true),
+    ball([0, -1006 mm, 1306 mm], d: [70 mm, 48 mm, 50 mm]),
+    cut(ball([80 mm, -849 mm, 1425 mm], d: 10 mm, pair: true))
+  ], blend: 0, detail: 2 mm)
+  fit_coat = cut(import: "deer_coat.part")
+
+  // Every piece of the reindeer shares one origin, on the ground under its middle, facing -Y.
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

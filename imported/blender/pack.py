@@ -9,9 +9,8 @@ def blur(x, r):
 import sys
 s, d = [x.rstrip('/') + '/' for x in sys.argv[1:3]]  # renders folder, website/tex folder
 for n in ('bough_bare', 'bough_snow', 'bough_normal', 'fir0', 'fir1', 'fir2', 'cabin', 'mountain'):
-    f = next((s+n+e for e in ('.png', '.webp') if os.path.exists(s+n+e)), None)  # a fresh .png render wins over the stored lossless .webp
-    if not f: continue
-    im = Image.open(f).convert('RGBA'); a = np.asarray(im).astype('f')/255; rgb, al = a[..., :3], a[..., 3:]; acc = rgb*al; w = al.copy(); out = rgb.copy()
+    if not os.path.exists(s+n+'.png'): continue
+    im = Image.open(s+n+'.png').convert('RGBA'); a = np.asarray(im).astype('f')/255; rgb, al = a[..., :3], a[..., 3:]; acc = rgb*al; w = al.copy(); out = rgb.copy()
     fill = np.zeros_like(rgb); done = al > .5
     cur = np.where(done, rgb, 0); mask = done.astype('f')
     for rad in (2, 5, 12, 30, 80):

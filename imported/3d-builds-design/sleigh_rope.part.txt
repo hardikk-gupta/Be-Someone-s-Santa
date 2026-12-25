@@ -1,0 +1,18 @@
+partdown 3
+part "Sack rope" {
+  material "Hemp" (density: 900 kg/m3)
+  color "#d8bd84"
+  made by "Rope laying" then cut
+
+  // A rope tied twice round the neck, with two loose ends.
+  rope = sculpt([
+    limb(plot(a, from: 0, to: 720, count: 33, at: [82 mm * cos(a * 1 deg), -50 mm + 80 mm * sin(a * 1 deg), 1068 mm + a * 0.036 mm]), d: 24 mm),
+    ball([0, -138 mm, 1082 mm], d: [54 mm, 44 mm, 44 mm]),
+    limb([[0, -142 mm, 1078 mm], [36 mm, -162 mm, 1030 mm], [62 mm, -198 mm, 950 mm]], d: [22 mm, 22 mm, 26 mm]),
+    limb([[0, -142 mm, 1078 mm], [-30 mm, -166 mm, 1034 mm], [-40 mm, -210 mm, 976 mm]], d: [22 mm, 22 mm, 26 mm])
+  ], blend: 6 mm, detail: 2.4 mm)
+  fit_sack = cut(import: "sleigh_sack.part")
+
+  // Everything on the sleigh shares one origin, on the ground under its middle, with the front toward -Y.
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

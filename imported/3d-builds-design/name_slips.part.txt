@@ -1,0 +1,15 @@
+partdown 3
+part "Name slips" {
+  material "Cotton paper" (density: 700 kg/m3)
+  color "#fbf1d9"
+  made by papercraft
+  or made by laser
+
+  // A cream slip for the giver's name hangs on every bauble that faces the front.
+  let spots = [[-371.4 mm, -2294 mm, 214.6 mm], [1505.4 mm, -1771.2 mm, 207.1 mm], [-1119.3 mm, -1608.9 mm, 502.5 mm], [1721.5 mm, -813.6 mm, 496.3 mm], [-1335.7 mm, -1761 mm, 700.1 mm], [469.2 mm, -2150 mm, 713.8 mm], [-1625.4 mm, -873.7 mm, 967.2 mm], [1106.6 mm, -1468 mm, 980.9 mm], [-1103.7 mm, -1653.8 mm, 1204 mm], [548.3 mm, -1944.6 mm, 1196.6 mm], [-1404.1 mm, -868.5 mm, 1438.8 mm], [-293.7 mm, -1675.1 mm, 1452.4 mm], [-755.7 mm, -1573.5 mm, 1700.5 mm], [892 mm, -1505.8 mm, 1686.9 mm], [-1173.8 mm, -845.4 mm, 1905.6 mm], [48.1 mm, -1501.3 mm, 1898.2 mm], [144.5 mm, -1598.8 mm, 2140.7 mm], [1413.7 mm, -705.1 mm, 2133.3 mm], [-537.2 mm, -1259.4 mm, 2324.7 mm], [737.7 mm, -1111.9 mm, 2338.3 mm], [-1180.8 mm, -821.3 mm, 2570 mm], [46 mm, -1466.6 mm, 2556.3 mm], [1208.8 mm, -710.4 mm, 2570 mm], [-514.9 mm, -1117.5 mm, 2729.5 mm], [611.6 mm, -1219.2 mm, 2948 mm], [-701.7 mm, -1167.1 mm, 2948 mm], [-933 mm, -574.6 mm, 3121.9 mm], [833.5 mm, -781.3 mm, 3353.3 mm], [-610.4 mm, -791.3 mm, 3492 mm], [-32.7 mm, -1094.7 mm, 3701.6 mm], [-530.9 mm, -766 mm, 3823.1 mm], [511 mm, -786.5 mm, 3815.6 mm], [-743.6 mm, -580.4 mm, 4043.8 mm], [273.5 mm, -932.9 mm, 4030.1 mm], [-226 mm, -788 mm, 4140.9 mm], [-457.3 mm, -712.5 mm, 4342.4 mm]]
+  sketch slip_plan on xz(2294 mm) { slip = polygon([[-417.4 mm, 182.6 mm], [-325.4 mm, 182.6 mm], [-325.4 mm, 234.6 mm], [-341.4 mm, 248.6 mm], [-401.4 mm, 248.6 mm], [-417.4 mm, 234.6 mm]], corner: 4 mm) - circle(d: 9 mm, center: [-371.4 mm, 237.6 mm]) }
+  slip = extrude(slip_plan, 3 mm)
+  slips = repeat(slip, at: spots)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

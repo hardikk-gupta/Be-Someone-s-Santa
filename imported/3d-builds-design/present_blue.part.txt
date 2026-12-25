@@ -1,0 +1,12 @@
+partdown 3
+part "Blue present" {
+  material "Card" (density: 700 kg/m3)
+  color "#2f5f8f"
+  made by papercraft
+
+  // A wrapped present.
+  sketch plan on xy(368 mm) { outline = turn(rect(220 mm, 190 mm, corner: 5 mm), 7 deg) }
+  present = extrude(plan, 200 mm)
+
+  frame base = place(origin: [-215 mm, 498 mm, 0], z: [0, 0, 1])
+}

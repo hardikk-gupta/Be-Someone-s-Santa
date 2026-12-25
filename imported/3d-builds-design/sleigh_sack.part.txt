@@ -1,0 +1,39 @@
+partdown 3
+part "Toy sack" {
+  material "Burlap" (density: 500 kg/m3)
+  color "#8d5f38"
+  made by cut then sew
+
+  // A bulging sack of toys, tied at the neck, lumpy with presents.
+  sack = sculpt([
+    limb([[0, -50 mm, 600 mm], [0, -50 mm, 740 mm], [0, -50 mm, 860 mm]], d: [[690 mm, 640 mm, 470 mm], [660 mm, 610 mm, 460 mm], [480 mm, 440 mm, 380 mm]]),
+    limb([[0, -50 mm, 960 mm], [0, -50 mm, 1080 mm], [0, -50 mm, 1110 mm]], d: [280 mm, 150 mm, 140 mm], blend: 90 mm),
+    limb([[0, -50 mm, 1130 mm], [0, -50 mm, 1200 mm]], d: [[150 mm, 146 mm, 60 mm], [280 mm, 270 mm, 60 mm]], blend: 30 mm),
+    ball([190 mm, -210 mm, 700 mm], d: [230 mm, 200 mm, 230 mm]),
+    ball([-200 mm, -180 mm, 640 mm], d: [240 mm, 220 mm, 220 mm]),
+    ball([-60 mm, -260 mm, 800 mm], d: [220 mm, 170 mm, 200 mm]),
+    raise([
+      limb([[270 mm, -50 mm, 800 mm], [170 mm, -50 mm, 960 mm], [82 mm, -50 mm, 1066 mm], [80 mm, -50 mm, 1110 mm], [135 mm, -50 mm, 1190 mm]], d: [14 mm, 20 mm, 17 mm, 15 mm, 18 mm]),
+      limb([[239.6 mm, 65.2 mm, 800 mm], [150.9 mm, 23.7 mm, 960 mm], [72.8 mm, -13.1 mm, 1066 mm], [71 mm, -14 mm, 1110 mm], [119.8 mm, 9.9 mm, 1190 mm]], d: [14 mm, 20 mm, 17 mm, 15 mm, 18 mm]),
+      limb([[206.8 mm, 110.7 mm, 800 mm], [130.2 mm, 52.9 mm, 960 mm], [62.8 mm, 1.4 mm, 1066 mm], [61.3 mm, 0.1 mm, 1110 mm], [103.4 mm, 33.6 mm, 1190 mm]], d: [14 mm, 20 mm, 17 mm, 15 mm, 18 mm]),
+      limb([[102.9 mm, 181.1 mm, 800 mm], [64.8 mm, 97.9 mm, 960 mm], [31.3 mm, 24 mm, 1066 mm], [30.5 mm, 22.1 mm, 1110 mm], [51.5 mm, 70.2 mm, 1190 mm]], d: [14 mm, 20 mm, 17 mm, 15 mm, 18 mm]),
+      limb([[-23 mm, 199.1 mm, 800 mm], [-14.5 mm, 109.4 mm, 960 mm], [-7 mm, 29.7 mm, 1066 mm], [-6.8 mm, 27.7 mm, 1110 mm], [-11.5 mm, 79.5 mm, 1190 mm]], d: [14 mm, 20 mm, 17 mm, 15 mm, 18 mm]),
+      limb([[-81 mm, 188.5 mm, 800 mm], [-51 mm, 102.6 mm, 960 mm], [-24.6 mm, 26.3 mm, 1066 mm], [-24 mm, 24.4 mm, 1110 mm], [-40.5 mm, 74 mm, 1190 mm]], d: [14 mm, 20 mm, 17 mm, 15 mm, 18 mm]),
+      limb([[-191.6 mm, 126.2 mm, 800 mm], [-120.6 mm, 62.8 mm, 960 mm], [-58.2 mm, 6.4 mm, 1066 mm], [-56.8 mm, 5 mm, 1110 mm], [-95.8 mm, 41.6 mm, 1190 mm]], d: [14 mm, 20 mm, 17 mm, 15 mm, 18 mm]),
+      limb([[-257.3 mm, 25.8 mm, 800 mm], [-162 mm, -1.5 mm, 960 mm], [-78.1 mm, -25.7 mm, 1066 mm], [-76.2 mm, -26.3 mm, 1110 mm], [-128.6 mm, -10.6 mm, 1190 mm]], d: [14 mm, 20 mm, 17 mm, 15 mm, 18 mm]),
+      limb([[-268.9 mm, -27.8 mm, 800 mm], [-169.3 mm, -35.8 mm, 960 mm], [-81.7 mm, -42.9 mm, 1066 mm], [-79.7 mm, -43.1 mm, 1110 mm], [-134.5 mm, -38.5 mm, 1190 mm]], d: [14 mm, 20 mm, 17 mm, 15 mm, 18 mm]),
+      limb([[-248.9 mm, -146.8 mm, 800 mm], [-156.7 mm, -112 mm, 960 mm], [-75.6 mm, -81 mm, 1066 mm], [-73.8 mm, -80.2 mm, 1110 mm], [-124.5 mm, -100.4 mm, 1190 mm]], d: [14 mm, 20 mm, 17 mm, 15 mm, 18 mm]),
+      limb([[-174.3 mm, -240.9 mm, 800 mm], [-109.7 mm, -172.2 mm, 960 mm], [-52.9 mm, -111.1 mm, 1066 mm], [-51.6 mm, -109.6 mm, 1110 mm], [-87.1 mm, -149.3 mm, 1190 mm]], d: [14 mm, 20 mm, 17 mm, 15 mm, 18 mm]),
+      limb([[-125.2 mm, -271.5 mm, 800 mm], [-78.8 mm, -191.8 mm, 960 mm], [-38 mm, -120.9 mm, 1066 mm], [-37.1 mm, -119.1 mm, 1110 mm], [-62.6 mm, -165.2 mm, 1190 mm]], d: [14 mm, 20 mm, 17 mm, 15 mm, 18 mm]),
+      limb([[1.8 mm, -300 mm, 800 mm], [1.1 mm, -210 mm, 960 mm], [0.6 mm, -130 mm, 1066 mm], [0.5 mm, -128 mm, 1110 mm], [0.9 mm, -180 mm, 1190 mm]], d: [14 mm, 20 mm, 17 mm, 15 mm, 18 mm]),
+      limb([[123.6 mm, -272.3 mm, 800 mm], [77.8 mm, -192.3 mm, 960 mm], [37.5 mm, -121.1 mm, 1066 mm], [36.6 mm, -119.3 mm, 1110 mm], [61.8 mm, -165.6 mm, 1190 mm]], d: [14 mm, 20 mm, 17 mm, 15 mm, 18 mm]),
+      limb([[172.9 mm, -242 mm, 800 mm], [108.9 mm, -172.9 mm, 960 mm], [52.5 mm, -111.4 mm, 1066 mm], [51.2 mm, -109.9 mm, 1110 mm], [86.5 mm, -149.8 mm, 1190 mm]], d: [14 mm, 20 mm, 17 mm, 15 mm, 18 mm]),
+      limb([[250.3 mm, -143.7 mm, 800 mm], [157.6 mm, -110 mm, 960 mm], [76 mm, -80 mm, 1066 mm], [74.2 mm, -79.2 mm, 1110 mm], [125.2 mm, -98.7 mm, 1190 mm]], d: [14 mm, 20 mm, 17 mm, 15 mm, 18 mm])
+    ], by: 8 mm, blend: 20 mm)
+  ], blend: 60 mm, detail: 5 mm)
+  floor = cut(below: xy(365 mm))
+  fit_body = cut(import: "sleigh_body.part")
+
+  // Everything on the sleigh shares one origin, on the ground under its middle, with the front toward -Y.
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

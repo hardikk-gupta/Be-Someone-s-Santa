@@ -1,0 +1,17 @@
+partdown 3
+part "Sleigh velvet seat" {
+  material "Velvet" (density: 400 kg/m3)
+  color "#1f5a45"
+  made by cut then sew
+
+  // A plump seat and a buttoned back in green velvet.
+  cushions = sculpt([
+    slab(rect(830 mm, 380 mm, corner: 40 mm), 130 mm, on: xy, round: 60 mm, at: [0, 560 mm, 625 mm]),
+    slab(rect(830 mm, 360 mm, corner: 40 mm), 110 mm, on: xz, round: 50 mm, turn: [-15 deg, 0, 0], at: [0, 800 mm, 830 mm]),
+    raise(ball([[-270 mm, 772.2 mm, 770 mm], [-90 mm, 772.2 mm, 770 mm], [90 mm, 772.2 mm, 770 mm], [270 mm, 772.2 mm, 770 mm], [-180 mm, 811.8 mm, 880 mm], [0, 811.8 mm, 880 mm], [180 mm, 811.8 mm, 880 mm]], d: [16 mm, 120 mm, 16 mm]), by: -14 mm, blend: 60 mm)
+  ], blend: 10 mm, detail: 4.5 mm)
+  fit_body = cut(import: "sleigh_body.part")
+
+  // Everything on the sleigh shares one origin, on the ground under its middle, with the front toward -Y.
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

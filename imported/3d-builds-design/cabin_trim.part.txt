@@ -1,0 +1,24 @@
+partdown 3
+part "Cabin window and door frames" {
+  material "Pine" (density: 480 kg/m3)
+  color "#e9dcc2"
+  made by saw then glue then coat
+  or made by cnc_router then coat
+
+  // Pale frames and glazing bars stand proud of the logs.
+  sketch front_frames on xz(1650 mm) {
+    door_frame = rect(1080 mm, 1995 mm, center: [0, 997.5 mm]) - rect(880 mm, 1890 mm, center: [0, 945 mm])
+    left_window = rect(860 mm, 900 mm, center: [-1230 mm, 1290 mm], corner: 8 mm) - repeat(rect(312 mm, 330 mm), at: grid(center: [-1230 mm, 1290 mm], count: [2, 2], step: [348 mm, 366 mm]))
+    right_window = rect(860 mm, 900 mm, center: [1230 mm, 1290 mm], corner: 8 mm) - repeat(rect(312 mm, 330 mm), at: grid(center: [1230 mm, 1290 mm], count: [2, 2], step: [348 mm, 366 mm]))
+    attic = circle(d: 680 mm, center: [0, 2830 mm]) - circle(d: 520 mm, center: [0, 2830 mm]) + rect(36 mm, 540 mm, center: [0, 2830 mm]) + rect(540 mm, 36 mm, center: [0, 2830 mm])
+  }
+  frames = extrude(front_frames, 190 mm)
+  sketch sill_plan on xz(1650 mm) { sill = rect(980 mm, 60 mm, center: [-1230 mm, 830 mm]) + rect(980 mm, 60 mm, center: [1230 mm, 830 mm]) }
+  sills = extrude(sill_plan, 260 mm)
+  sketch side_plan on yz(-1950 mm) { side_window = rect(1040 mm, 900 mm, center: [0, 1290 mm], corner: 8 mm) - repeat(rect(400 mm, 330 mm), at: grid(center: [0, 1290 mm], count: [2, 2], step: [436 mm, 366 mm])) }
+  side_frame = extrude(side_plan, 190 mm, down: true)
+  fit_logs = cut(import: "cabin_logs.part")
+
+  // Every piece of the cabin shares one origin, on the ground under its middle, with the front toward -Y.
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,17 @@
+partdown 3
+part "Cabin red door" {
+  material "Pine" (density: 480 kg/m3)
+  color "#a8171f"
+  made by saw then glue then coat
+
+  // A plank door with two ledges.
+  sketch door_plan on xz(1700 mm) { door = rect(872 mm, 1880 mm, center: [0, 942 mm]) }
+  door = extrude(door_plan, 60 mm)
+  sketch groove_plan on door.front { grooves = repeat(rect(8 mm, 1900 mm), at: row(from: [-291 mm, 942 mm], to: [291 mm, 942 mm], count: 5)) }
+  grooves = cut(groove_plan, depth: 8 mm)
+  sketch ledge_plan on xz(1760 mm) { ledges = rect(800 mm, 130 mm, center: [0, 260 mm], corner: 6 mm) + rect(800 mm, 130 mm, center: [0, 1700 mm], corner: 6 mm) }
+  ledges = extrude(ledge_plan, 24 mm)
+
+  // Every piece of the cabin shares one origin, on the ground under its middle, with the front toward -Y.
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

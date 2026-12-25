@@ -1,0 +1,44 @@
+partdown 3
+part "Santa red coat" {
+  material "Wool" (density: 300 kg/m3)
+  color "#c4161f"
+  made by cut then sew
+  or made by "3D sculpting" then coat
+
+  // Round belly, chest, shoulders, the resting left arm and the skirt across his lap: one soft coat.
+  coat = sculpt([
+    ball([0, -66 mm, 746 mm], d: [566 mm, 540 mm, 500 mm]),
+    ball([0, 26 mm, 640 mm], d: [500 mm, 400 mm, 330 mm]),
+    ball([0, 6 mm, 950 mm], d: [470 mm, 360 mm, 360 mm], blend: 70 mm),
+    limb([[-178 mm, 18 mm, 1050 mm], [0, 24 mm, 1072 mm], [205 mm, 16 mm, 1050 mm]], d: [176 mm, 200 mm, 178 mm], blend: 60 mm),
+    // The skirt drapes over his thighs and down to the seat.
+    limb([[0, -30 mm, 600 mm], [0, -150 mm, 600 mm], [0, -238 mm, 604 mm]], d: [[540 mm, 380 mm, 300 mm], [580 mm, 260 mm, 262 mm], [566 mm, 200 mm, 224 mm]], blend: 40 mm),
+    // The front panel hangs between his knees.
+    limb([[0, -120 mm, 640 mm], [0, -250 mm, 610 mm]], d: [[190 mm, 200 mm, 240 mm], [170 mm, 196 mm, 180 mm]], blend: 50 mm),
+    // His left arm, resting on the knee.
+    limb([[205 mm, 16 mm, 1046 mm], [300 mm, -8 mm, 930 mm], [346 mm, -56 mm, 806 mm]], d: [176 mm, 154 mm, 140 mm], blend: 22 mm),
+    limb([[346 mm, -60 mm, 800 mm], [322 mm, -176 mm, 742 mm], [276 mm, -272 mm, 712 mm]], d: [138 mm, 130 mm, 112 mm], blend: 22 mm),
+    // Folds: inside the elbow, at the armpit, and over the belly beside the belt.
+    raise(limb([[270 mm, -70 mm, 820 mm], [326 mm, -128 mm, 838 mm], [400 mm, -110 mm, 840 mm]], d: [4 mm, 10 mm, 4 mm]), by: -11 mm, blend: 24 mm),
+    raise(limb([[290 mm, -110 mm, 776 mm], [340 mm, -150 mm, 812 mm], [400 mm, -136 mm, 800 mm]], d: [4 mm, 8 mm, 4 mm]), by: 7 mm, blend: 20 mm),
+    raise(limb([[390 mm, 0, 900 mm], [360 mm, -72 mm, 890 mm], [280 mm, -90 mm, 900 mm]], d: [4 mm, 9 mm, 4 mm]), by: -8 mm, blend: 24 mm),
+    raise(limb([[150 mm, -150 mm, 1010 mm], [215 mm, -110 mm, 960 mm], [240 mm, -60 mm, 900 mm]], d: [4 mm, 10 mm, 4 mm]), by: -10 mm, blend: 28 mm),
+    raise(limb([[-150 mm, -150 mm, 1010 mm], [-215 mm, -110 mm, 960 mm], [-240 mm, -60 mm, 900 mm]], d: [4 mm, 10 mm, 4 mm]), by: -10 mm, blend: 28 mm),
+    raise(limb([[120 mm, -330 mm, 800 mm], [190 mm, -270 mm, 830 mm], [250 mm, -170 mm, 840 mm]], d: [3 mm, 8 mm, 3 mm]), by: -5 mm, blend: 26 mm),
+    raise(limb([[-120 mm, -330 mm, 790 mm], [-190 mm, -270 mm, 816 mm], [-250 mm, -170 mm, 830 mm]], d: [3 mm, 8 mm, 3 mm]), by: -5 mm, blend: 26 mm),
+    raise(limb([[150 mm, -330 mm, 640 mm], [200 mm, -240 mm, 690 mm], [240 mm, -120 mm, 690 mm]], d: [3 mm, 8 mm, 3 mm]), by: 6 mm, blend: 24 mm),
+    raise(limb([[-150 mm, -330 mm, 640 mm], [-200 mm, -240 mm, 690 mm], [-240 mm, -120 mm, 690 mm]], d: [3 mm, 8 mm, 3 mm]), by: 6 mm, blend: 24 mm),
+    // Room for his neck, and the socket that his waving arm turns in.
+    cut(limb([[0, 30 mm, 1080 mm], [0, 22 mm, 1300 mm]], d: 186 mm), blend: 6 mm),
+    cut(limb([[-205 mm, 16 mm, 1050 mm], [-300 mm, -20 mm, 976 mm], [-392 mm, -66 mm, 930 mm]], d: [182 mm, 160 mm, 150 mm]), blend: 6 mm)
+  ], blend: 40 mm, detail: 4.5 mm)
+  seat = cut(below: xy(442 mm))
+  fit_trousers = cut(import: "santa_trousers.part")
+
+  // Every piece of Santa shares one origin, on the ground under the middle of his seat.
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+  // The shoulder: his arm lifts about this axis, seen from the front.
+  frame shoulder = place(origin: [-205 mm, 16 mm, 1050 mm], z: [0, -1, 0], x: [1, 0, 0])
+  // The neck carries the head, turned a little to his right and tipped.
+  frame neck = place(origin: [0, -20 mm, 1386 mm], z: [-0.05, -0.05, 1], x: [1, 0.13, 0.05])
+}

@@ -1,0 +1,15 @@
+partdown 3
+part "Red baubles" {
+  material "Glass" (density: 2400 kg/m3)
+  color "#b3121d"
+  made by "Glass blowing" then coat
+  or made by mold then coat
+
+  // The first bauble hangs from a bough tip, and the others follow from the list.
+  let spots = [[1311 mm, 1824.9 mm, 226.3 mm], [1487.4 mm, -1684.2 mm, 226.3 mm], [-1885.1 mm, -94.7 mm, 508 mm], [1913.6 mm, 936.5 mm, 719.3 mm], [-1317.7 mm, -1674 mm, 719.3 mm], [-1607.4 mm, -786.7 mm, 986.4 mm], [1789.5 mm, 11.3 mm, 986.4 mm], [530.3 mm, -1857.6 mm, 1215.8 mm], [-1422.1 mm, -781.5 mm, 1458 mm], [942.2 mm, 1321.1 mm, 1458 mm], [910 mm, -1418.8 mm, 1706.1 mm], [66.1 mm, -1414.3 mm, 1917.4 mm], [-1257.9 mm, 649.9 mm, 1917.4 mm], [1395.7 mm, -618.1 mm, 2152.5 mm], [-519.2 mm, -1172.4 mm, 2343.9 mm], [1162.8 mm, 745.3 mm, 2575.5 mm], [64 mm, -1379.6 mm, 2575.5 mm], [-532.9 mm, -1030.5 mm, 2748.7 mm], [593.6 mm, -1132.2 mm, 2967.2 mm], [-683.7 mm, -1080.1 mm, 2967.2 mm], [-907.3 mm, 574.3 mm, 3127.5 mm], [-1036.5 mm, -384.8 mm, 3358.9 mm], [-915.7 mm, 155.4 mm, 3497.5 mm], [592.4 mm, 715.3 mm, 3497.5 mm], [-973.4 mm, -300.8 mm, 3707.1 mm], [493 mm, -699.5 mm, 3834.8 mm], [255.5 mm, -845.9 mm, 4049.3 mm], [-244 mm, -701 mm, 4160.1 mm], [-214.6 mm, 710.6 mm, 4160.1 mm], [-475.3 mm, -625.5 mm, 4361.6 mm], [-376.3 mm, 542.1 mm, 4460.1 mm], [-162 mm, 637.5 mm, 4662.8 mm], [505.8 mm, -420.5 mm, 4662.8 mm]]
+  sketch bauble_plan on xz(-1824.9 mm) { half = path([1311 mm, 146.3 mm], arc([1311 mm, 306.3 mm], through: [1391 mm, 226.3 mm])) }
+  bauble = revolve(bauble_plan, axis: y, at: 1311 mm)
+  baubles = repeat(bauble, at: spots)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

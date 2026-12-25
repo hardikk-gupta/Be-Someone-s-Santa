@@ -1,0 +1,18 @@
+partdown 3
+part "Chimney snow" {
+  material "Snow" (density: 200 kg/m3)
+  color "#f7faff"
+  made by "Falling as snow"
+
+  // A ring of snow on the chimney top.
+  snow = sculpt([
+    limb([[1050 mm, 600 mm, 4850 mm], [1650 mm, 600 mm, 4850 mm]], d: [240 mm, 250 mm]),
+    limb([[1650 mm, 600 mm, 4850 mm], [1650 mm, 1200 mm, 4850 mm]], d: [250 mm, 240 mm]),
+    limb([[1650 mm, 1200 mm, 4850 mm], [1050 mm, 1200 mm, 4850 mm]], d: [240 mm, 250 mm]),
+    limb([[1050 mm, 1200 mm, 4850 mm], [1050 mm, 600 mm, 4850 mm]], d: [250 mm, 240 mm])
+  ], blend: 80 mm, detail: 12 mm)
+  fit_chimney = cut(import: "cabin_chimney.part")
+
+  // Every piece of the cabin shares one origin, on the ground under its middle, with the front toward -Y.
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

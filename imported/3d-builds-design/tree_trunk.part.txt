@@ -1,0 +1,17 @@
+partdown 3
+part "Christmas tree trunk" {
+  material "Spruce" (density: 450 kg/m3)
+  color "#5a4030"
+  made by "Growing on a tree farm"
+  or made by mold then glue
+
+  // The trunk flares into its roots.
+  trunk = sculpt([
+    limb([[0, 0, -76.2 mm], [0, 0, 190.5 mm], [0, 0, 1016 mm]], d: [476.2 mm, 298.4 mm, 266.7 mm]),
+    limb([[0, 0, 190.5 mm], [285.8 mm, 0, -76.2 mm]], d: [190.5 mm, 76.2 mm], spin: 6),
+    raise(ball([0, 0, 444.5 mm], d: [1270 mm, 1270 mm, 1905 mm]), by: 7.6 mm, rough: 50.8 mm)
+  ], blend: 76.2 mm, detail: 14 mm)
+  ground = cut(below: xy(0 mm))
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

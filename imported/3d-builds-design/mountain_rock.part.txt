@@ -1,0 +1,14 @@
+partdown 3
+part "Mountain rock" {
+  material "Granite" (density: 2700 kg/m3)
+  color "#6d83a3"
+  made by "3D sculpting" then coat
+  or made by cast
+
+  // rough: a stage-set range along the back edge, 6.7 m high, not a full-size mountain.
+  // why: ridges and gullies were carved by simulated rain, so they come in as a mesh.
+  rock = import("mountain_rock.stl")
+  fit_ground = cut(import: "snow_ground.part")
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

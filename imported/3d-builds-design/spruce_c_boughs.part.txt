@@ -1,0 +1,13 @@
+partdown 3
+part "Young spruce boughs" {
+  material "Spruce" (density: 450 kg/m3)
+  color "#30624a"
+  made by "Growing on a tree farm"
+  or made by mold then glue
+
+  param size: ratio = 0.47 in 0.3..1.2 "Size against the tall spruce"
+  // The tall spruce at a smaller size.
+  copy = import("spruce_a_boughs.part", scale: size)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,55 @@
+partdown 3
+part "Reindeer white mane and tail" {
+  material "Fur" (density: 400 kg/m3)
+  color "#efe4cf"
+  made by "3D sculpting" then coat
+  or made by cut then sew
+
+  // A shaggy pale mane down the throat and chest, and a short white tail.
+  mane = sculpt([
+    limb([[0, -540 mm, 880 mm], [0, -590 mm, 1010 mm], [0, -690 mm, 1200 mm], [0, -738 mm, 1310 mm]], d: [[190 mm, 90 mm, 200 mm], [200 mm, 130 mm, 180 mm], [140 mm, 90 mm, 160 mm], 80 mm]),
+    group([
+      limb([[-110 mm, -515 mm, 888.9 mm], [-115 mm, -536.6 mm, 814.6 mm], [-120 mm, -551 mm, 723.9 mm]], d: [32.2 mm, 46 mm, 5 mm]),
+      limb([[-66 mm, -559.8 mm, 879.2 mm], [-69 mm, -576.7 mm, 804.9 mm], [-72 mm, -587.9 mm, 714.2 mm]], d: [32.2 mm, 46 mm, 5 mm]),
+      limb([[-22 mm, -582.2 mm, 875.2 mm], [-23 mm, -602.6 mm, 800.9 mm], [-24 mm, -616.2 mm, 710.2 mm]], d: [32.2 mm, 46 mm, 5 mm]),
+      limb([[22 mm, -582.2 mm, 901.9 mm], [23 mm, -606.6 mm, 827.7 mm], [24 mm, -622.9 mm, 736.9 mm]], d: [32.2 mm, 46 mm, 5 mm]),
+      limb([[66 mm, -559.8 mm, 891.6 mm], [69 mm, -579.1 mm, 817.4 mm], [72 mm, -591.9 mm, 726.6 mm]], d: [32.2 mm, 46 mm, 5 mm]),
+      limb([[110 mm, -515 mm, 876.2 mm], [115 mm, -536.6 mm, 802 mm], [120 mm, -550.9 mm, 711.2 mm]], d: [32.2 mm, 46 mm, 5 mm]),
+      limb([[-100.8 mm, -550 mm, 982.1 mm], [-105.8 mm, -570.9 mm, 911.9 mm], [-110.8 mm, -584.8 mm, 826.1 mm]], d: [30.5 mm, 43.6 mm, 5 mm]),
+      limb([[-60.5 mm, -594.8 mm, 982.8 mm], [-63.5 mm, -618.5 mm, 912.6 mm], [-66.5 mm, -634.3 mm, 826.8 mm]], d: [30.5 mm, 43.6 mm, 5 mm]),
+      limb([[-20.2 mm, -617.2 mm, 968.1 mm], [-21.2 mm, -641.3 mm, 897.9 mm], [-22.2 mm, -657.4 mm, 812.1 mm]], d: [30.5 mm, 43.6 mm, 5 mm]),
+      limb([[20.2 mm, -617.2 mm, 976.2 mm], [21.2 mm, -633.5 mm, 906 mm], [22.2 mm, -644.4 mm, 820.2 mm]], d: [30.5 mm, 43.6 mm, 5 mm]),
+      limb([[60.5 mm, -594.8 mm, 978.7 mm], [63.5 mm, -612.6 mm, 908.5 mm], [66.5 mm, -624.4 mm, 822.7 mm]], d: [30.5 mm, 43.6 mm, 5 mm]),
+      limb([[100.8 mm, -550 mm, 972.5 mm], [105.8 mm, -568 mm, 902.3 mm], [110.8 mm, -580.1 mm, 816.5 mm]], d: [30.5 mm, 43.6 mm, 5 mm]),
+      limb([[-91.6 mm, -585 mm, 1050.1 mm], [-96.6 mm, -607.4 mm, 983.9 mm], [-101.6 mm, -622.3 mm, 903.1 mm]], d: [28.8 mm, 41.2 mm, 5 mm]),
+      limb([[-55 mm, -629.8 mm, 1067.2 mm], [-58 mm, -648 mm, 1001.1 mm], [-61 mm, -660.2 mm, 920.2 mm]], d: [28.8 mm, 41.2 mm, 5 mm]),
+      limb([[-18.3 mm, -652.2 mm, 1059.7 mm], [-19.3 mm, -676.6 mm, 993.5 mm], [-20.3 mm, -692.8 mm, 912.7 mm]], d: [28.8 mm, 41.2 mm, 5 mm]),
+      limb([[18.3 mm, -652.2 mm, 1055 mm], [19.3 mm, -675.4 mm, 988.9 mm], [20.3 mm, -690.8 mm, 908 mm]], d: [28.8 mm, 41.2 mm, 5 mm]),
+      limb([[55 mm, -629.8 mm, 1055.4 mm], [58 mm, -647.2 mm, 989.3 mm], [61 mm, -658.8 mm, 908.4 mm]], d: [28.8 mm, 41.2 mm, 5 mm]),
+      limb([[91.6 mm, -585 mm, 1053 mm], [96.6 mm, -601.7 mm, 986.8 mm], [101.6 mm, -612.8 mm, 906 mm]], d: [28.8 mm, 41.2 mm, 5 mm]),
+      limb([[-82.4 mm, -620 mm, 1159.4 mm], [-87.4 mm, -644.7 mm, 1097.3 mm], [-92.4 mm, -661.1 mm, 1021.4 mm]], d: [27.2 mm, 38.8 mm, 5 mm]),
+      limb([[-49.4 mm, -664.8 mm, 1144.4 mm], [-52.4 mm, -685.3 mm, 1082.3 mm], [-55.4 mm, -698.9 mm, 1006.4 mm]], d: [27.2 mm, 38.8 mm, 5 mm]),
+      limb([[-16.5 mm, -687.2 mm, 1133.7 mm], [-17.5 mm, -708.3 mm, 1071.6 mm], [-18.5 mm, -722.4 mm, 995.7 mm]], d: [27.2 mm, 38.8 mm, 5 mm]),
+      limb([[16.5 mm, -687.2 mm, 1160.2 mm], [17.5 mm, -711.3 mm, 1098.1 mm], [18.5 mm, -727.4 mm, 1022.2 mm]], d: [27.2 mm, 38.8 mm, 5 mm]),
+      limb([[49.4 mm, -664.8 mm, 1150.9 mm], [52.4 mm, -688.8 mm, 1088.8 mm], [55.4 mm, -704.9 mm, 1012.9 mm]], d: [27.2 mm, 38.8 mm, 5 mm]),
+      limb([[82.4 mm, -620 mm, 1150.4 mm], [87.4 mm, -636.6 mm, 1088.3 mm], [92.4 mm, -647.7 mm, 1012.4 mm]], d: [27.2 mm, 38.8 mm, 5 mm]),
+      limb([[-73.2 mm, -655 mm, 1225.1 mm], [-78.2 mm, -680.1 mm, 1167 mm], [-83.2 mm, -696.9 mm, 1096.1 mm]], d: [25.5 mm, 36.4 mm, 5 mm]),
+      limb([[-43.9 mm, -699.8 mm, 1221.5 mm], [-46.9 mm, -719.8 mm, 1163.5 mm], [-49.9 mm, -733.2 mm, 1092.5 mm]], d: [25.5 mm, 36.4 mm, 5 mm]),
+      limb([[-14.6 mm, -722.2 mm, 1219.5 mm], [-15.6 mm, -746.6 mm, 1161.5 mm], [-16.6 mm, -762.8 mm, 1090.5 mm]], d: [25.5 mm, 36.4 mm, 5 mm]),
+      limb([[14.6 mm, -722.2 mm, 1233.9 mm], [15.6 mm, -738.6 mm, 1175.9 mm], [16.6 mm, -749.5 mm, 1104.9 mm]], d: [25.5 mm, 36.4 mm, 5 mm]),
+      limb([[43.9 mm, -699.8 mm, 1231.6 mm], [46.9 mm, -721.2 mm, 1173.6 mm], [49.9 mm, -735.4 mm, 1102.6 mm]], d: [25.5 mm, 36.4 mm, 5 mm]),
+      limb([[73.2 mm, -655 mm, 1238.2 mm], [78.2 mm, -679.3 mm, 1180.1 mm], [83.2 mm, -695.5 mm, 1109.2 mm]], d: [25.5 mm, 36.4 mm, 5 mm]),
+      limb([[-64 mm, -690 mm, 1322.4 mm], [-69 mm, -713.5 mm, 1268.4 mm], [-74 mm, -729.2 mm, 1202.4 mm]], d: [23.8 mm, 34 mm, 5 mm]),
+      limb([[-38.4 mm, -734.8 mm, 1323.3 mm], [-41.4 mm, -750.8 mm, 1269.3 mm], [-44.4 mm, -761.5 mm, 1203.3 mm]], d: [23.8 mm, 34 mm, 5 mm]),
+      limb([[-12.8 mm, -757.2 mm, 1306.6 mm], [-13.8 mm, -777.1 mm, 1252.6 mm], [-14.8 mm, -790.3 mm, 1186.6 mm]], d: [23.8 mm, 34 mm, 5 mm]),
+      limb([[12.8 mm, -757.2 mm, 1323.2 mm], [13.8 mm, -781 mm, 1269.2 mm], [14.8 mm, -796.8 mm, 1203.2 mm]], d: [23.8 mm, 34 mm, 5 mm]),
+      limb([[38.4 mm, -734.8 mm, 1313 mm], [41.4 mm, -750.4 mm, 1259 mm], [44.4 mm, -760.9 mm, 1193 mm]], d: [23.8 mm, 34 mm, 5 mm]),
+      limb([[64 mm, -690 mm, 1334.9 mm], [69 mm, -714 mm, 1280.9 mm], [74 mm, -730.1 mm, 1214.9 mm]], d: [23.8 mm, 34 mm, 5 mm])
+    ], blend: 4 mm),
+    limb([[0, 630 mm, 1020 mm], [0, 700 mm, 985 mm], [0, 728 mm, 900 mm]], d: [80 mm, 92 mm, 26 mm])
+  ], blend: 16 mm, detail: 4 mm)
+  fit_coat = cut(import: "deer_coat.part")
+
+  // Every piece of the reindeer shares one origin, on the ground under its middle, facing -Y.
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

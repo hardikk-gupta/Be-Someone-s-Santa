@@ -1,0 +1,18 @@
+partdown 3
+part "Santa belt" {
+  material "Leather" (density: 900 kg/m3)
+  color "#2b1d16"
+  made by cut then sew
+  or made by "3D sculpting" then coat
+
+  param belt_h = 64 mm in 40..90 mm "Belt width"
+  // A wide leather belt round the belly.
+  sketch belt_plan on xy(728 mm) { belt = spline([[293.1 mm, -56.0 mm], [282.8 mm, 8.5 mm], [257.8 mm, 68.1 mm], [220.3 mm, 119.7 mm], [173.2 mm, 161.2 mm], [119.2 mm, 191.5 mm], [60.7 mm, 209.9 mm], [0.0 mm, 216.1 mm], [-60.7 mm, 209.9 mm], [-119.2 mm, 191.5 mm], [-173.2 mm, 161.2 mm], [-220.3 mm, 119.7 mm], [-257.8 mm, 68.1 mm], [-282.8 mm, 8.5 mm], [-293.1 mm, -56.0 mm], [-287.5 mm, -121.6 mm], [-266.1 mm, -184.1 mm], [-230.4 mm, -239.7 mm], [-183.0 mm, -285.4 mm], [-126.8 mm, -319.2 mm], [-64.8 mm, -339.9 mm], [-0.0 mm, -346.8 mm], [64.8 mm, -339.9 mm], [126.8 mm, -319.2 mm], [183.0 mm, -285.4 mm], [230.4 mm, -239.7 mm], [266.1 mm, -184.1 mm], [287.5 mm, -121.6 mm]]) - ellipse(440 mm, 420 mm, center: [0, -56 mm]) }
+  belt = extrude(belt_plan, belt_h)
+  soft_edges = fillet(edges(belt.top) + edges(belt.bottom), 4 mm)
+  fit_coat = cut(import: "santa_coat.part")
+  fit_coat_fur = cut(import: "santa_coat_fur.part")
+
+  // Every piece of Santa shares one origin, on the ground under the middle of his seat.
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

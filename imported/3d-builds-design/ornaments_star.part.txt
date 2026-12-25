@@ -1,0 +1,16 @@
+partdown 3
+part "Gold star ornaments" {
+  material "360 brass"
+  color "#f0c04e"
+  made by cast then coat
+  or made by stamp
+
+  // A faceted five-pointed star, thick in the middle and sharp at the rim.
+  let spots = [[-1973 mm, -1075.3 mm, 220.3 mm], [511.8 mm, -1816.7 mm, 502 mm], [1925.3 mm, -912.2 mm, 713.3 mm], [-1929 mm, -103.7 mm, 1209.8 mm], [1078.4 mm, -1212.5 mm, 1452 mm], [773.7 mm, 1497.5 mm, 1700.1 mm], [-1233.2 mm, -899.7 mm, 2146.5 mm], [1274.9 mm, 136.5 mm, 2337.9 mm], [-626 mm, 976.7 mm, 2742.7 mm], [683.7 mm, 1080.1 mm, 2961.2 mm], [-43.7 mm, -1072.9 mm, 3121.5 mm], [323.2 mm, -870.7 mm, 3491.5 mm], [12.3 mm, 855.7 mm, 3828.8 mm], [290.5 mm, 834.5 mm, 4043.3 mm], [16.9 mm, 785.5 mm, 4355.6 mm], [-14.2 mm, -659.8 mm, 4454.1 mm]]
+  sketch middle on xz(1075.3 mm) { outline = polygon([[-1973 mm, 312.3 mm], [-1949.5 mm, 252.7 mm], [-1885.5 mm, 248.7 mm], [-1934.9 mm, 208 mm], [-1918.9 mm, 145.9 mm], [-1973 mm, 180.3 mm], [-2027.1 mm, 145.9 mm], [-2011 mm, 208 mm], [-2060.5 mm, 248.7 mm], [-1996.5 mm, 252.7 mm]]) }
+  front_half = extrude(middle, 21 mm, draft: 50 deg)
+  back_half = extrude(middle, 21 mm, draft: 50 deg, down: true)
+  star = repeat(front_half + back_half, at: spots)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

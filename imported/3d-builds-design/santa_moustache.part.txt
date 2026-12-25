@@ -1,0 +1,31 @@
+partdown 3
+part "Santa moustache" {
+  material "Wool" (density: 300 kg/m3)
+  color "#fdfcf8"
+  made by "3D sculpting" then coat
+  or made by cast then coat
+
+  // A thick moustache in combed strands, swept up at the tips by his smile.
+  moustache = sculpt([
+    limb([[3.4 mm, -163.5 mm, -41.4 mm], [26.9 mm, -165.8 mm, -48.2 mm], [53.8 mm, -150.1 mm, -54.9 mm], [78.4 mm, -127.7 mm, -49.3 mm], [96.3 mm, -109.8 mm, -31.4 mm]], d: [15.7 mm, 25.8 mm, 24.6 mm, 16.8 mm, 4.5 mm], pair: true),
+    group([
+      limb([[2.2 mm, -165.8 mm, -35.6 mm], [24.6 mm, -174.5 mm, -37.2 mm], [51.5 mm, -159.8 mm, -43.9 mm], [77.3 mm, -138.3 mm, -42.1 mm], [98.6 mm, -119.8 mm, -24.9 mm], [110.9 mm, -105.3 mm, 0]], d: [6.7 mm, 9.5 mm, 9.5 mm, 9 mm, 6.7 mm, 2.8 mm]),
+      limb([[2.2 mm, -168 mm, -37.5 mm], [24.6 mm, -178.1 mm, -42 mm], [51.5 mm, -163 mm, -48.7 mm], [77.3 mm, -140.6 mm, -45.4 mm], [98.6 mm, -119.8 mm, -27 mm], [110.2 mm, -105.3 mm, -2.7 mm]], d: [6.7 mm, 9.5 mm, 9.5 mm, 9 mm, 6.7 mm, 2.8 mm]),
+      limb([[2.2 mm, -170.2 mm, -39.4 mm], [24.6 mm, -181.7 mm, -46.8 mm], [51.5 mm, -166.1 mm, -53.5 mm], [77.3 mm, -142.8 mm, -48.7 mm], [98.6 mm, -119.8 mm, -29.1 mm], [109.5 mm, -105.3 mm, -5.4 mm]], d: [6.7 mm, 9.5 mm, 9.5 mm, 9 mm, 6.7 mm, 2.8 mm]),
+      limb([[2.2 mm, -170.2 mm, -41.2 mm], [24.6 mm, -179.9 mm, -51.7 mm], [51.5 mm, -164.5 mm, -58.5 mm], [77.3 mm, -141.7 mm, -52.1 mm], [98.6 mm, -119.8 mm, -31.4 mm], [108.9 mm, -105.3 mm, -8.1 mm]], d: [6.7 mm, 9.5 mm, 9.5 mm, 9 mm, 6.7 mm, 2.8 mm]),
+      limb([[2.2 mm, -168 mm, -43.1 mm], [24.6 mm, -176.3 mm, -56.6 mm], [51.5 mm, -161.4 mm, -63.3 mm], [77.3 mm, -139.4 mm, -55.4 mm], [98.6 mm, -119.8 mm, -33.5 mm], [108.2 mm, -105.3 mm, -10.8 mm]], d: [6.7 mm, 9.5 mm, 9.5 mm, 9 mm, 6.7 mm, 2.8 mm]),
+      limb([[2.2 mm, -165.8 mm, -45 mm], [24.6 mm, -172.7 mm, -61.4 mm], [51.5 mm, -158.3 mm, -68.1 mm], [77.3 mm, -137.2 mm, -58.7 mm], [98.6 mm, -119.8 mm, -35.6 mm], [107.5 mm, -105.3 mm, -13.4 mm]], d: [6.7 mm, 9.5 mm, 9.5 mm, 9 mm, 6.7 mm, 2.8 mm]),
+      limb([[-2.2 mm, -165.8 mm, -35.6 mm], [-24.6 mm, -174.5 mm, -37.2 mm], [-51.5 mm, -159.8 mm, -43.9 mm], [-77.3 mm, -138.3 mm, -42.1 mm], [-98.6 mm, -119.8 mm, -24.9 mm], [-110.9 mm, -105.3 mm, 0]], d: [6.7 mm, 9.5 mm, 9.5 mm, 9 mm, 6.7 mm, 2.8 mm]),
+      limb([[-2.2 mm, -168 mm, -37.5 mm], [-24.6 mm, -178.1 mm, -42 mm], [-51.5 mm, -163 mm, -48.7 mm], [-77.3 mm, -140.6 mm, -45.4 mm], [-98.6 mm, -119.8 mm, -27 mm], [-110.2 mm, -105.3 mm, -2.7 mm]], d: [6.7 mm, 9.5 mm, 9.5 mm, 9 mm, 6.7 mm, 2.8 mm]),
+      limb([[-2.2 mm, -170.2 mm, -39.4 mm], [-24.6 mm, -181.7 mm, -46.8 mm], [-51.5 mm, -166.1 mm, -53.5 mm], [-77.3 mm, -142.8 mm, -48.7 mm], [-98.6 mm, -119.8 mm, -29.1 mm], [-109.5 mm, -105.3 mm, -5.4 mm]], d: [6.7 mm, 9.5 mm, 9.5 mm, 9 mm, 6.7 mm, 2.8 mm]),
+      limb([[-2.2 mm, -170.2 mm, -41.2 mm], [-24.6 mm, -179.9 mm, -51.7 mm], [-51.5 mm, -164.5 mm, -58.5 mm], [-77.3 mm, -141.7 mm, -52.1 mm], [-98.6 mm, -119.8 mm, -31.4 mm], [-108.9 mm, -105.3 mm, -8.1 mm]], d: [6.7 mm, 9.5 mm, 9.5 mm, 9 mm, 6.7 mm, 2.8 mm]),
+      limb([[-2.2 mm, -168 mm, -43.1 mm], [-24.6 mm, -176.3 mm, -56.6 mm], [-51.5 mm, -161.4 mm, -63.3 mm], [-77.3 mm, -139.4 mm, -55.4 mm], [-98.6 mm, -119.8 mm, -33.5 mm], [-108.2 mm, -105.3 mm, -10.8 mm]], d: [6.7 mm, 9.5 mm, 9.5 mm, 9 mm, 6.7 mm, 2.8 mm]),
+      limb([[-2.2 mm, -165.8 mm, -45 mm], [-24.6 mm, -172.7 mm, -61.4 mm], [-51.5 mm, -158.3 mm, -68.1 mm], [-77.3 mm, -137.2 mm, -58.7 mm], [-98.6 mm, -119.8 mm, -35.6 mm], [-107.5 mm, -105.3 mm, -13.4 mm]], d: [6.7 mm, 9.5 mm, 9.5 mm, 9 mm, 6.7 mm, 2.8 mm])
+    ], blend: 1.1 mm)
+  ], blend: 2.2 mm, detail: 1.1 mm)
+  fit_beard = cut(import: "santa_beard.part")
+  fit_blush = cut(import: "santa_blush.part")
+  fit_face = cut(import: "santa_face.part")
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

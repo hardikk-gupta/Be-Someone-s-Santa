@@ -1,0 +1,19 @@
+partdown 3
+part "Sleigh gold trim" {
+  material "360 brass"
+  color "#d9a83c"
+  made by cast then grind
+  or made by bend then braze
+
+  // A gold bead runs along both top edges, and scrolls decorate the sides.
+  bead_1 = tube(along: spline([[437 mm, -1018 mm, 896 mm], [437 mm, -955 mm, 800 mm], [437 mm, -860 mm, 680 mm], [437 mm, -700 mm, 606 mm], [437 mm, -450 mm, 582 mm], [437 mm, -150 mm, 584 mm], [437 mm, 120 mm, 612 mm], [437 mm, 330 mm, 700 mm], [437 mm, 500 mm, 850 mm], [437 mm, 660 mm, 1010 mm], [437 mm, 820 mm, 1100 mm], [437 mm, 920 mm, 1120 mm], [437 mm, 968 mm, 1102 mm]]), d: 40 mm)
+  bead_1_left = tube(along: spline([[-437 mm, -1018 mm, 896 mm], [-437 mm, -955 mm, 800 mm], [-437 mm, -860 mm, 680 mm], [-437 mm, -700 mm, 606 mm], [-437 mm, -450 mm, 582 mm], [-437 mm, -150 mm, 584 mm], [-437 mm, 120 mm, 612 mm], [-437 mm, 330 mm, 700 mm], [-437 mm, 500 mm, 850 mm], [-437 mm, 660 mm, 1010 mm], [-437 mm, 820 mm, 1100 mm], [-437 mm, 920 mm, 1120 mm], [-437 mm, 968 mm, 1102 mm]]), d: 40 mm)
+  scroll_1 = tube(along: spline([[456 mm, -640 mm, 470 mm], [456 mm, -420 mm, 430 mm], [456 mm, -150 mm, 440 mm], [456 mm, 60 mm, 500 mm], [456 mm, 95.4 mm, 533.5 mm], [456 mm, 168.9 mm, 553.6 mm], [456 mm, 231.9 mm, 522.4 mm], [456 mm, 256 mm, 462.6 mm], [456 mm, 236 mm, 407.4 mm], [456 mm, 189.4 mm, 382.5 mm], [456 mm, 143.8 mm, 394 mm], [456 mm, 121.1 mm, 428.5 mm], [456 mm, 127 mm, 463.5 mm], [456 mm, 150.8 mm, 481.3 mm], [456 mm, 174.8 mm, 478 mm], [456 mm, 185.5 mm, 462.6 mm]]), d: 15 mm)
+  scroll_1_left = tube(along: spline([[-456 mm, -640 mm, 470 mm], [-456 mm, -420 mm, 430 mm], [-456 mm, -150 mm, 440 mm], [-456 mm, 60 mm, 500 mm], [-456 mm, 95.4 mm, 533.5 mm], [-456 mm, 168.9 mm, 553.6 mm], [-456 mm, 231.9 mm, 522.4 mm], [-456 mm, 256 mm, 462.6 mm], [-456 mm, 236 mm, 407.4 mm], [-456 mm, 189.4 mm, 382.5 mm], [-456 mm, 143.8 mm, 394 mm], [-456 mm, 121.1 mm, 428.5 mm], [-456 mm, 127 mm, 463.5 mm], [-456 mm, 150.8 mm, 481.3 mm], [-456 mm, 174.8 mm, 478 mm], [-456 mm, 185.5 mm, 462.6 mm]]), d: 15 mm)
+  scroll_2 = tube(along: spline([[456 mm, 620 mm, 640 mm], [456 mm, 560 mm, 560 mm], [456 mm, 470 mm, 520 mm], [456 mm, 430.2 mm, 529.1 mm], [456 mm, 393.9 mm, 518.3 mm], [456 mm, 374.3 mm, 489.8 mm], [456 mm, 376.8 mm, 458.6 mm], [456 mm, 396.2 mm, 438.4 mm], [456 mm, 420.7 mm, 435.6 mm], [456 mm, 438.6 mm, 447.3 mm], [456 mm, 443.7 mm, 464.8 mm], [456 mm, 437.2 mm, 478.3 mm], [456 mm, 426.1 mm, 482.6 mm]]), d: 15 mm)
+  scroll_2_left = tube(along: spline([[-456 mm, 620 mm, 640 mm], [-456 mm, 560 mm, 560 mm], [-456 mm, 470 mm, 520 mm], [-456 mm, 430.2 mm, 529.1 mm], [-456 mm, 393.9 mm, 518.3 mm], [-456 mm, 374.3 mm, 489.8 mm], [-456 mm, 376.8 mm, 458.6 mm], [-456 mm, 396.2 mm, 438.4 mm], [-456 mm, 420.7 mm, 435.6 mm], [-456 mm, 438.6 mm, 447.3 mm], [-456 mm, 443.7 mm, 464.8 mm], [-456 mm, 437.2 mm, 478.3 mm], [-456 mm, 426.1 mm, 482.6 mm]]), d: 15 mm)
+  fit_body = cut(import: "sleigh_body.part")
+
+  // Everything on the sleigh shares one origin, on the ground under its middle, with the front toward -Y.
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,28 @@
+partdown 3
+part "Storm lantern frame" {
+  material "360 brass"
+  color "#b8842f"
+  made by spin then solder
+  or made by cast then machine
+
+  // A round tank and base.
+  sketch tank_plan on xz { half = polygon([[0, 0], [92 mm, 0], [96 mm, 8 mm], [96 mm, 18 mm], [84 mm, 26 mm], [84 mm, 66 mm], [70 mm, 84 mm], [46 mm, 92 mm], [46 mm, 108 mm], [0, 108 mm]], corner: 3 mm) }
+  tank = revolve(tank_plan, axis: y)
+  // The chimney cap has a wide rain rim.
+  sketch cap_plan on xz { half = polygon([[0, 268 mm], [50 mm, 268 mm], [50 mm, 278 mm], [78 mm, 284 mm], [80 mm, 290 mm], [50 mm, 302 mm], [44 mm, 330 mm], [54 mm, 336 mm], [54 mm, 342 mm], [30 mm, 356 mm], [0, 360 mm]]) }
+  cap = revolve(cap_plan, axis: y)
+  // Two side tubes carry the cap.
+  right_tube = tube(along: [[80 mm, 0, 46 mm], [112 mm, 0, 60 mm], [112 mm, 0, 300 mm], [40 mm, 0, 318 mm]], d: 14 mm, bend: 18 mm)
+  left_tube = tube(along: [[-80 mm, 0, 46 mm], [-112 mm, 0, 60 mm], [-112 mm, 0, 300 mm], [-40 mm, 0, 318 mm]], d: 14 mm, bend: 18 mm)
+  // Guard hoops round the glass.
+  low_hoop = tube(along: spline(plot(a, from: 0, to: 360, count: 17, at: [76 mm * cos(a * 1 deg), 76 mm * sin(a * 1 deg), 160 mm])), d: 4 mm)
+  high_hoop = tube(along: spline(plot(a, from: 0, to: 360, count: 17, at: [66 mm * cos(a * 1 deg), 66 mm * sin(a * 1 deg), 236 mm])), d: 4 mm)
+  hoop_stays = tube(along: [[112 mm, 0, 160 mm], [75 mm, 0, 160 mm]], d: 4 mm)
+  hoop_stays_left = tube(along: [[-112 mm, 0, 160 mm], [-75 mm, 0, 160 mm]], d: 4 mm)
+  high_stays = tube(along: [[112 mm, 0, 236 mm], [65 mm, 0, 236 mm]], d: 4 mm)
+  high_stays_left = tube(along: [[-112 mm, 0, 236 mm], [-65 mm, 0, 236 mm]], d: 4 mm)
+  // The carrying handle.
+  handle = tube(along: spline([[112 mm, 0, 250 mm], [118 mm, 4 mm, 330 mm], [70 mm, 8 mm, 418 mm], [0, 10 mm, 438 mm], [-70 mm, 8 mm, 418 mm], [-118 mm, 4 mm, 330 mm], [-112 mm, 0, 250 mm]]), d: 6 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

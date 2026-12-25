@@ -1,0 +1,16 @@
+partdown 3
+part "Santa lower lip and tongue" {
+  material "Painted resin" (density: 1200 kg/m3)
+  color "#d27a72"
+  made by "3D sculpting" then coat
+  or made by cast then coat
+
+  // The smiling lower lip, with the tongue behind it.
+  lip = sculpt([
+    limb([[-45.9 mm, -123.2 mm, -67.2 mm], [-25.8 mm, -138.9 mm, -89.6 mm], [0, -145.6 mm, -98.6 mm], [25.8 mm, -138.9 mm, -89.6 mm], [45.9 mm, -123.2 mm, -67.2 mm]], d: [4.5 mm, 11.2 mm, 14.6 mm, 11.2 mm, 4.5 mm]),
+    ball([0, -125.4 mm, -91.8 mm], d: [40.3 mm, 24.6 mm, 13.4 mm])
+  ], blend: 3.4 mm, detail: 1 mm)
+  fit_face = cut(import: "santa_face.part")
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

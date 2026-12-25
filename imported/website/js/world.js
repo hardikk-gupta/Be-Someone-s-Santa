@@ -1,6 +1,5 @@
 // One renderer, one persistent winter scene. Owns the camera, the time-based sequences and all 3D input.
 import * as T from 'three';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
@@ -10,6 +9,7 @@ import { makeGround, makeTracks, makeTree, makeBackdrop, makeLantern, makeLog, m
 import { fontsReady } from './cardart.js';
 import { tex } from './tex.js';
 import { Santa } from './santa.js';
+import { fetchModel, parts, group, deerSkins, deer, santaHead, dress } from './build.js';
 
 const { lerp, clamp, smoothstep, smootherstep } = T.MathUtils, V = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z);
 const GIFT_AT = V(-.1, 0, 3.7), SEAT = V(1.3, 0, 3.0), LAND = V(-2.55, 0, 3.05), D = 4, BOX = .5; // BOX: gift size against its drawn size
@@ -45,13 +45,7 @@ function studio(renderer) { // softboxes that give foil and glass something to r
   const t = new T.PMREMGenerator(renderer).fromScene(s, .03).texture; return t;
 }
 
-/** The Blender cast (GLB). Shipped as text because public visitors aren't served binary model files. */
-async function castFile(progress) {
- const res=await fetch('/models/cast.glb'); if (!res.ok) throw new Error('cast '+res.status);
- const total=Number(res.headers.get('content-length'))||7243028, reader=res.body.getReader(), chunks=[]; let got=0;
- for (;;) {const {done,value}=await reader.read();if(done)break;chunks.push(value);got+=value.length;progress?.(got,total);}
- const out=new Uint8Array(got);let offset=0;for(const x of chunks){out.set(x,offset);offset+=x.length;}return out.buffer;
-}
+const SIZE = { set: 3895580, cast: 2881816, santa: 1921024 }; // bytes, for the progress line
 
 export class World {
   constructor(canvas, { still, on }) {
@@ -61,16 +55,15 @@ export class World {
     this.dpr = Math.min(devicePixelRatio || 1, this.low ? 1.6 : 2); this.slow = 0;
     const s = this.scene = new T.Scene(), haze = new T.Color(HAZE).multiplyScalar(.62); s.background = haze; s.fog = new T.FogExp2(haze, .02); this.cam = new T.PerspectiveCamera(36, 1, .2, 260);
     const env = studio(r); s.environment = env; s.environmentIntensity = .11;
-    s.add(new T.HemisphereLight('#4d78b8', '#101b30', .55));
+    s.add(new T.HemisphereLight('#5580bf', '#17243c', .75));
     const moon = new T.DirectionalLight('#8db6f0', .78); moon.position.set(-7.5, 10, 5.5); moon.target.position.set(0, 1.5, 1.5); moon.castShadow = true; moon.shadow.mapSize.setScalar(this.low ? 1024 : 2048); Object.assign(moon.shadow.camera, { left: -6.5, right: 6.5, top: 7.5, bottom: -5, near: 1, far: 26 }); moon.shadow.bias = -.0006; moon.shadow.normalBias = .035; moon.shadow.radius = 5; s.add(moon, moon.target);
-    for (const [c, k, x, y, z, d] of [['#ff9a48', 2.6, 1.0, .62, 4.35, 7], ['#ffa050', 5, .5, 2.3, 5.0, 6], ['#ffa65a', 6, 0, 4.2, 4.1, 6], ['#ff8a35', 9, 7.2, 1.3, -8.2, 8]]) { const l = new T.PointLight(c, k, d, 1.9); l.position.set(x, y, z); s.add(l); (this.warm ??= []).push(l); }
-    this.back = makeBackdrop(this.low); this.tracks = makeTracks(); s.add(makeGround(), this.back.group, this.tracks); const lan = makeLantern(); lan.position.set(.80, 0, 3.98); lan.rotation.y = .4; s.add(lan);
+    for (const [c, k, x, y, z, d] of [['#ff9a48', 2.6, 1.0, .62, 4.35, 7], ['#ffa050', 5, .5, 2.3, 5.0, 6], ['#ffa65a', 6, 0, 4.2, 4.1, 6], ['#ff8f3c', 11, 3.55, 1.9, -1.15, 7.5], ['#ffb070', 5, -4.6, 2.3, 6.2, 7]]) { const l = new T.PointLight(c, k, d, 1.9); l.position.set(x, y, z); s.add(l); (this.warm ??= []).push(l); }
+    this.back = makeBackdrop(this.low); this.tracks = makeTracks(); s.add(makeGround(), this.back.group, this.tracks);
     Object.assign(this, makeTree(this.low)); s.add(this.tree); this.ornaments = new Map(); this.hung = new T.Group(); s.add(this.hung);
     this.gift = new Gift(); this.gift.root.position.copy(GIFT_AT); this.gift.root.rotation.y = -.32; this.gift.root.visible = false; s.add(this.gift.root);
     this.flakes = new Flakes(this.low ? 700 : 1500, 420); s.add(this.flakes.points);
-    const log = makeLog(); log.position.copy(SEAT); s.add(log);
     // Free branch markers, shown only while placing
-    this.marks = new T.Points(new T.BufferGeometry(), new T.PointsMaterial({ map: softDot(), color: '#ffe9bf', size: .5, transparent: true, depthWrite: false, blending: T.AdditiveBlending, toneMapped: false })); this.marks.visible = false; s.add(this.marks);
+    this.marks = new T.Points(new T.BufferGeometry(), new T.PointsMaterial({ map: softDot(), color: '#a9dcff', size: .5, transparent: true, depthWrite: false, blending: T.AdditiveBlending, toneMapped: false })); this.marks.visible = false; s.add(this.marks);
     this.halo = new T.Mesh(new T.TorusGeometry(.2, .012, 8, 40), new T.MeshBasicMaterial({ color: '#fff0cf', toneMapped: false })); this.halo.visible = false; s.add(this.halo);
 
     // Second pass: whatever is held up to the visitor (card or ornament), lit on its own
@@ -85,20 +78,22 @@ export class World {
     canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); this.dead = true; on.lost(); });
   }
 
+  /** The place first, then the people. */
   async load(progress) {
-    const g = (await new GLTFLoader().parseAsync(await castFile(progress), '')).scene, n = k => g.getObjectByName(k);
-    g.traverse(o => { if (o.isMesh) { o.castShadow = o.receiveShadow = true; const k = o.material.name; if (/Hair|Fur/.test(o.name) || /^(fur|hair|mane)$/.test(k)) { o.castShadow = false; if (!o.material.userData.key) { o.material = o.material.clone(); o.material.userData.key = 'hair'; if (k === 'hide') o.material.color.multiplyScalar(1.9); if (k === 'hair' || k === 'fur') { o.material.emissive.set('#8a94a6'); o.material.emissiveIntensity = .13; } twoSided(o.material); } } else this._surface(o.material, k); } });
-    const cast = n('santa'); g.updateMatrixWorld(true);
-    this.sleigh = new T.Group(); const hull = n('sleigh'); hull.scale.setScalar(1.22); this.sleigh.add(hull); const sack = n('sack'); sack.position.set(0, .62, -.72); sack.scale.setScalar(1.08); this.sleigh.add(sack);
-    const d1 = n('deer'); this.deer = [d1, d1.clone()].map((d, i) => { d.position.set(i ? -.46 : .46, 0, 2.85); this.sleigh.add(d); return { d, body: d.getObjectByName('deerBody'), head: d.getObjectByName('deerHead'), legs: ['FL', 'BR', 'FR', 'BL'].map(k => [d.getObjectByName('deerLeg' + k), d.getObjectByName('deerShin' + k)]) }; });
-    const rein = new T.MeshStandardMaterial({ color: '#7a2415', roughness: .7 }); for (const x of [-.46, .46]) for (const s of [-.17, .17]) this.sleigh.add(new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3([V(x + s, .98, 2.75), V(x * .8 + s * .8, .95, 1.9), V(x * .5 + s * .6, 1.56, 1.13)]), 24, .011, 5), rein));
-    this.scene.add(cast, this.sleigh); this.santa = new Santa(cast);
+    const all = SIZE.set + SIZE.cast + SIZE.santa; let got = 0; const tick = n => progress?.(got += n, all), files = ['set', 'cast', 'santa'].map(n => fetchModel(`/models/${n}.glb`, tick)); files.forEach(f => f.catch(() => {}));
+    const set = await files[0]; this.grow(set); this.back.settle(set); const lan = makeLantern(set); lan.position.set(.80, 0, 3.98); lan.rotation.y = .4; const log = makeLog(set); log.position.set(SEAT.x + .10, 0, SEAT.z); log.rotation.y = -.10; this.scene.add(lan, log); this.on.scene?.();
+    const cast = await files[1], body = await files[2], root = body.getObjectByName('santa');
+    body.traverse(o => { if (o.isMesh) { o.castShadow = o.receiveShadow = true; const k = o.material.name; if (/Hair|Fur/.test(o.name) || /^(fur|hair|mane)$/.test(k)) { o.castShadow = false; if (!o.material.userData.key) { o.material = o.material.clone(); o.material.userData.key = 'hair'; o.material.emissive.set('#8a94a6'); o.material.emissiveIntensity = .13; twoSided(o.material); } } else this._surface(o.material, k); } }); body.updateMatrixWorld(true);
+    const K = 1.12, rig = new T.Group(); rig.scale.setScalar(K); rig.add(group(parts(cast, 'sleigh')), group(parts(cast, 'harness'))); const sack = group(parts(cast, 'sack')); sack.position.set(0, .02, .32); sack.scale.setScalar(.88); const gifts = group(parts(cast, 'presents')); gifts.position.z = .24; rig.add(sack, gifts); this.sleigh = new T.Group(); this.sleigh.add(rig);
+    const skins = deerSkins(parts(cast, 'deer')); this.deer = [[.489, 2.90], [-.491, 2.81]].map(([x, z]) => { const d = deer(skins); d.d.position.set(x, 0, z); rig.add(d.d); return d; });
+    const rein = new T.MeshStandardMaterial({ color: '#5a1a16', roughness: .7 }); for (const [x, z] of [[.49, 3.42], [-.49, 3.33]]) for (const s of [-.17, .17]) this.sleigh.add(new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3([V(x * K + s, 1.18, z * K), V(x + s * .8, 1.13, 2.5), V(x * .5 + s * .6, 1.05, 1.22), V(x * .48 + s * .6, .80, 1.02)]), 28, .010, 5), rein));
+    this.gift.tie(parts(cast, 'giftbow')); const { g: face, eyes } = santaHead(parts(cast, 'santahead')); root.getObjectByName('head').add(face); this.scene.add(root, this.sleigh); this.santa = new Santa(root, eyes);
     this._fly(9); this.sleigh.updateMatrixWorld(true); this.santa.plan(this.sleigh.matrixWorld.clone(), GIFT_AT, SEAT); this._prints(); this.act = 0; this._perform(0); await fontsReady(); this.ready = true;
   }
 
   /** Real cloth, leather and hide over the Blender materials. */
   _surface(m, k) {
-    if (m.userData.done) return; m.userData.done = true; const t = { coat: ['wool', 2, 1.1], trouser: ['wool', 2, 1.1], mitten: ['wool', 3, 1.4], cushion: ['wool', 2, 1], boot: ['leather', 2, .8], belt: ['leather', 2, .6], glove: ['leather', 3, .5], strap: ['leather', 3, .6], hide: ['hide', 2, .7], sack: ['burlap', 2, 1.2], antler: ['bark', 2, .7] }[k];
+    if (m.userData.done) return; m.userData.done = true; const t = { coat: ['wool', 2, 1.1], trouser: ['wool', 2, 1.1], mitten: ['wool', 3, 1.4], cushion: ['wool', 2, 1], boot: ['leather', 2, .8], belt: ['leather', 2, .6], glove: ['leather', 3, .5], strap: ['leather', 3, .6] }[k];
     if (t) { m.normalMap = tex(t[0], false, 64 * t[1]); m.normalScale.setScalar(t[2]); } if (k === 'brass') m.envMapIntensity = 5; if (k === 'hide') m.color.multiplyScalar(1.7); if (k === 'antler' || k === 'pale') m.color.multiplyScalar(1.35); if (k === 'skin') { m.emissive.set('#7a3420'); m.emissiveIntensity = .3; } if (k === 'glint') m.emissive.set('#ffffff'); if (k === 'coat') m.side = T.DoubleSide; if (k === 'wire') m.envMapIntensity = 5; if (k === 'eye') m.envMapIntensity = 2; if (k === 'lacquer') { m.side = T.DoubleSide; m.envMapIntensity = 2.4; } if (k === 'boot' || k === 'belt') m.envMapIntensity = 2;
   }
 
@@ -241,12 +236,12 @@ settle() { this.seq = null; this.trackT = 1; this.act = Math.max(this.act, 40); 
     const c = this.card.root; if (c.visible) { const L = this.launch ?? 1; if (L >= 1) c.position.set(0, this.still ? 0 : Math.sin(this.time * .9) * .008, -D); if (!this.cardOn) { this.cardOut = (this.cardOut ?? 1) - dt * 4; if (this.cardOut <= 0) c.visible = false; } else this.cardOut = 1; const f = this.fit * (L < 1 ? this.launchScale : 1) * (1 + (this.kick || 0)) * ease(this.cardOut); c.scale.setScalar(Math.max(.001, f)); c.rotation.set(this.pitch + this.hy * .2 + (this.still || this.ptrs.size ? 0 : Math.sin(this.time * .8) * .035), this.yaw + this.hx * .32 + (this.still || this.ptrs.size ? 0 : Math.sin(this.time * .55) * .07) + (L < 1 ? this.launchYaw : 0), 0, 'XYZ'); this.card.look(V(-c.position.x, -c.position.y, -c.position.z).normalize().applyQuaternion(c.quaternion.clone().invert())); }
     // Ornament in hand
     const H = this.held; if (H.visible) { const u = this.unit, [fw, fh] = this.free2, small = this.stage === 'place', want = V(0, 0, -D); let sc = Math.min(fh * .74, fw * .8) * u / (this.heldH || .4); if (small) { sc = Math.min(150, fh * .24) * u / .4; want.y = -fh * .5 * u + sc * .24; if (this.pullTo) { const [t, r, b, l] = this.inset; want.x = (this.pullTo.x - (l + fw / 2)) * u; want.y = -(this.pullTo.y - 26 - (t + fh / 2)) * u; sc *= .7; } } if (this.fresh) { this.fresh = false; H.position.copy(want); H.scale.setScalar(sc); } const g = 1 - Math.exp(-dt * (this.pullTo ? 26 : 9)); H.position.lerp(want, g); H.scale.setScalar(lerp(H.scale.x, sc, g)); H.rotation.y = this.still ? .25 : Math.sin(this.time * .8) * .55; H.rotation.z = this.hx * -.12; }
-    if (this.marks.visible) { this.marks.material.size = .46 + (this.still ? 0 : Math.sin(this.time * 3.4) * .1); this.halo.visible = !!this.hover; if (this.hover) { this.halo.position.copy(this.hover.pos).add(V(Math.sin(this.hover.a) * .12, -.12, Math.cos(this.hover.a) * .12)); this.halo.lookAt(this.cam.position); } }
+    if (this.marks.visible) { this.marks.material.size = .62 + (this.still ? 0 : Math.sin(this.time * 3.4) * .1); this.halo.visible = !!this.hover; if (this.hover) { this.halo.position.copy(this.hover.pos).add(V(Math.sin(this.hover.a) * .12, -.12, Math.cos(this.hover.a) * .12)); this.halo.lookAt(this.cam.position); } }
     for (const w of this.swing) { w.t += dt; w.g.rotation.x = Math.exp(-w.t * 1.7) * Math.sin(w.t * 8) * .55; w.g.scale.setScalar(springOut(w.t / .4, 1.4) || .001); } this.swing = this.swing.filter(w => w.t < 4);
-    let dirty = false; for (const k of this.caps) { if (k.want === 0 && this.time > k.back) k.want = 1; if (Math.abs(k.want - k.amount) > .002) { k.amount += clamp(k.want - k.amount, -dt * 9, dt * .25); this.setCap(k); dirty = true; } } if (dirty) this.snowAttr.needsUpdate = true; this.back.smoke.material.uniforms.t.value = this.still ? 3 : this.time; const vis = (this.cam.position.x * 7.4 - this.cam.position.z * 10) < 40; this.back.lamp.visible = this.back.smoke.visible = vis; this.warm[3].intensity = vis ? 9 : 0; this.back.smoke.rotation.y = Math.atan2(this.cam.position.x - 8.7, this.cam.position.z + 10); const nr = this.back.near, tree = this.stage === 'tree' || this.stage === 'place' || this.stage === 'ornament'; nr.value = lerp(nr.value, tree ? 0 : 1, 1 - Math.exp(-dt * 6)); const tm = this.tracks.material; tm.opacity = lerp(tm.opacity, this.trackT ?? 0, 1 - Math.exp(-dt * 5)); this.warm[0].intensity = 2.5 + (this.still ? 0 : .3 * Math.sin(this.time * 9.1) * Math.sin(this.time * 5.3));
-    this.flakes.step(dt, this.time, { x: this.look.x, z: this.look.z + 1 }, this.still); if (!this.still) this.glow.material.opacity = .46 + .07 * Math.sin(this.time * 1.7);
+    let dirty = false; for (const k of this.caps) { if (k.want === 0 && this.time > k.back) k.want = 1; if (Math.abs(k.want - k.amount) > .002) { k.amount += clamp(k.want - k.amount, -dt * 9, dt * .25); this.setCap(k); dirty = true; } } if (dirty) this.snowAttr.needsUpdate = true; this.back.smoke.material.uniforms.t.value = this.still ? 3 : this.time; const vis = Math.hypot(this.cam.position.x - 4.7, this.cam.position.z + 4.3) > Math.hypot(this.cam.position.x, this.cam.position.z) - 1.4; this.back.lamp.visible = this.back.smoke.visible = vis; this.warm[3].intensity = vis ? 11 : 0; this.back.smoke.rotation.y = Math.atan2(this.cam.position.x - 6.28, this.cam.position.z + 4.68); const tm = this.tracks.material; tm.opacity = lerp(tm.opacity, this.trackT ?? 0, 1 - Math.exp(-dt * 5)); this.warm[0].intensity = 2.5 + (this.still ? 0 : .3 * Math.sin(this.time * 9.1) * Math.sin(this.time * 5.3));
+    this.flakes.step(dt, this.time, { x: this.look.x, z: this.look.z + 1 }, this.still); if (!this.still) this.glow.material.opacity = this.stage === 'place' ? .1 : .46 + .07 * Math.sin(this.time * 1.7);
     const a = this.dim.material.uniforms.a; a.value = lerp(a.value, this.dimT, 1 - Math.exp(-dt * 7)); this.dim.visible = a.value > .01;
-    this.r.toneMapping = T.ACESFilmicToneMapping; this.r.toneMappingExposure = 1.05; this.comp.render(dt); this.r.toneMapping = T.NeutralToneMapping; this.r.toneMappingExposure = 1.05; if (this.dim.visible) this.r.render(this.veil, this.cam); if (c.visible || H.visible) { if ((this.launch ?? 1) > .3 || !c.visible) this.r.clearDepth(); this.r.render(this.over, this.cam); }
+    this.n = (this.n || 0) + 1; this.r.shadowMap.autoUpdate = false; if (this.act < 9.5 || this.opening || this.n % (this.low ? 4 : 2) === 0) this.r.shadowMap.needsUpdate = true; this.r.toneMapping = T.ACESFilmicToneMapping; this.r.toneMappingExposure = 1.05; this.comp.render(dt); this.r.toneMapping = T.NeutralToneMapping; this.r.toneMappingExposure = 1.05; if (this.dim.visible) this.r.render(this.veil, this.cam); if (c.visible || H.visible) { if ((this.launch ?? 1) > .3 || !c.visible) this.r.clearDepth(); this.r.render(this.over, this.cam); }
     this.on.frame();
   }
   /** Render loop with an adaptive resolution. */

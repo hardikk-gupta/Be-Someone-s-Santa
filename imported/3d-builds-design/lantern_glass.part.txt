@@ -1,0 +1,13 @@
+partdown 3
+part "Storm lantern glass" {
+  material "Glass" (density: 2400 kg/m3)
+  color "#ffe3a0"
+  made by "Glass blowing"
+  or made by mold
+
+  // The bulged glass chimney glows with the flame.
+  sketch glass_plan on xz { half = path([38 mm, 108 mm], spline([[60 mm, 140 mm], [69 mm, 182 mm], [58 mm, 236 mm], [42 mm, 268 mm]]), line([39 mm, 268 mm]), spline([[55 mm, 235 mm], [66 mm, 182 mm], [57 mm, 141 mm], [35 mm, 108 mm]])) }
+  glass = revolve(glass_plan, axis: y)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

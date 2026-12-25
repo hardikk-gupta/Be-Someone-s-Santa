@@ -1,0 +1,17 @@
+partdown 3
+part "Tall spruce trunk" {
+  material "Spruce" (density: 450 kg/m3)
+  color "#5a4030"
+  made by "Growing on a tree farm"
+  or made by mold then glue
+
+  // The trunk flares into its roots.
+  trunk = sculpt([
+    limb([[0, 0, -81.6 mm], [0, 0, 204 mm], [0, 0, 1088 mm]], d: [510 mm, 319.6 mm, 285.6 mm]),
+    limb([[0, 0, 204 mm], [306 mm, 0, -81.6 mm]], d: [204 mm, 81.6 mm], spin: 6),
+    raise(ball([0, 0, 476 mm], d: [1360 mm, 1360 mm, 2040 mm]), by: 8.2 mm, rough: 54.4 mm)
+  ], blend: 81.6 mm, detail: 15 mm)
+  ground = cut(below: xy(0 mm))
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

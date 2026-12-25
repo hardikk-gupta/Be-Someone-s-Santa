@@ -1,0 +1,28 @@
+partdown 3
+part "Sleigh body" {
+  material "Birch" (density: 670 kg/m3)
+  color "#b4121d"
+  made by "steam bending" then glue then coat
+  or made by cnc_router then coat
+
+  param side_t = 34 mm in 20..50 mm "Side thickness"
+  // Each side sweeps from the curled dash, down to the low doorway, and up over the seat back.
+  let outline_points = [[-1010 mm, 905 mm], [-955 mm, 800 mm], [-860 mm, 680 mm], [-700 mm, 606 mm], [-450 mm, 582 mm], [-150 mm, 584 mm], [120 mm, 612 mm], [330 mm, 700 mm], [500 mm, 850 mm], [660 mm, 1010 mm], [820 mm, 1100 mm], [920 mm, 1120 mm], [985 mm, 1060 mm], [960 mm, 930 mm], [900 mm, 760 mm], [850 mm, 560 mm], [770 mm, 390 mm], [640 mm, 332 mm], [0, 322 mm], [-560 mm, 332 mm], [-790 mm, 390 mm], [-930 mm, 520 mm], [-1010 mm, 680 mm], [-1055 mm, 820 mm]]
+  sketch right_plan on yz(420 mm) { side_shape = spline(outline_points) }
+  right_side = extrude(right_plan, side_t)
+  left_side = mirror(right_side, across: yz)
+  // Curved dash, floor and seat back join the sides.
+  sketch shell_plan on yz {
+    dash = stroke([-560 mm, 352 mm], spline([[-775 mm, 408 mm], [-908 mm, 530 mm], [-985 mm, 686 mm], [-1030 mm, 830 mm]]), width: 26 mm)
+    floor_line = rect(1290 mm, 26 mm, center: [60 mm, 352 mm])
+    back = stroke([690 mm, 352 mm], spline([[776 mm, 420 mm], [826 mm, 570 mm], [874 mm, 760 mm], [932 mm, 930 mm], [956 mm, 1050 mm]]), width: 26 mm)
+    bench = rect(400 mm, 210 mm, center: [560 mm, 455 mm])
+    tub = dash + floor_line + back + bench
+  }
+  tub = extrude(shell_plan, 860 mm, both: true)
+
+  // Everything on the sleigh shares one origin, on the ground under its middle, with the front toward -Y.
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+  // The way the sleigh travels: straight ahead.
+  frame travel = place(origin: [0, 0, 0], z: [0, -1, 0], x: [0, 0, 1])
+}

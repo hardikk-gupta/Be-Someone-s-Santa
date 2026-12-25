@@ -1,0 +1,14 @@
+partdown 3
+part "Cabin porch step" {
+  material "Pine" (density: 480 kg/m3)
+  color "#7a5233"
+  made by saw
+
+  // A broad plank step at the door.
+  sketch step_plan on xy { step = rect(1500 mm, 620 mm, center: [0, -2220 mm], corner: 20 mm) }
+  step = extrude(step_plan, 130 mm)
+  top_edge = fillet(edges(step.top, step.sides), 12 mm)
+
+  // Every piece of the cabin shares one origin, on the ground under its middle, with the front toward -Y.
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

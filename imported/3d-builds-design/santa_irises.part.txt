@@ -1,0 +1,13 @@
+partdown 3
+part "Santa blue irises" {
+  material "Painted resin" (density: 1200 kg/m3)
+  color "#3b82c4"
+  made by "3D sculpting" then coat
+  or made by cast then coat
+
+  // Bright blue irises.
+  irises = sculpt([ball([45.9 mm, -136.9 mm, 16.2 mm], d: [24.6 mm, 12.3 mm, 24.6 mm], pair: true), cut(ball([45.9 mm, -141.3 mm, 16.2 mm], d: [13.4 mm, 6.7 mm, 13.4 mm], pair: true)), cut(ball([50.4 mm, -143.4 mm, 20.7 mm], d: 5.6 mm)), cut(ball([-41.4 mm, -143.4 mm, 20.7 mm], d: 5.6 mm))], blend: 0, detail: 0.7 mm)
+  fit_face = cut(import: "santa_face.part")
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

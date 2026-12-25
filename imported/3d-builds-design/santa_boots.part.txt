@@ -1,0 +1,21 @@
+partdown 3
+part "Santa boots" {
+  material "Leather" (density: 900 kg/m3)
+  color "#241d1b"
+  made by cut then sew
+  or made by "3D sculpting" then coat
+
+  // Tall leather boots with round toes, creased at the ankle.
+  boots = sculpt([
+    limb([[204 mm, -432 mm, 330 mm], [207 mm, -436 mm, 220 mm], [210 mm, -438 mm, 120 mm]], d: [176 mm, 158 mm, 140 mm], pair: true),
+    limb([[210 mm, -420 mm, 74 mm], [218 mm, -520 mm, 72 mm], [227 mm, -608 mm, 66 mm]], d: [[128 mm, 130 mm, 126 mm], [124 mm, 130 mm, 112 mm], [138 mm, 128 mm, 100 mm]], pair: true, blend: 40 mm),
+    raise(limb([[150 mm, -500 mm, 146 mm], [212 mm, -522 mm, 132 mm], [276 mm, -500 mm, 146 mm]], d: [3 mm, 6 mm, 3 mm], pair: true), by: -6 mm, blend: 14 mm),
+    raise(limb([[142 mm, -480 mm, 178 mm], [210 mm, -512 mm, 164 mm], [278 mm, -480 mm, 178 mm]], d: [3 mm, 6 mm, 3 mm], pair: true), by: -5 mm, blend: 14 mm),
+    raise(limb([[136 mm, -470 mm, 216 mm], [208 mm, -514 mm, 206 mm], [280 mm, -470 mm, 216 mm]], d: [3 mm, 6 mm, 3 mm], pair: true), by: 4 mm, blend: 16 mm)
+  ], blend: 20 mm, detail: 3 mm)
+  top_edge = cut(above: xy(322 mm))
+  ground_edge = cut(below: xy(24 mm))
+
+  // Every piece of Santa shares one origin, on the ground under the middle of his seat.
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

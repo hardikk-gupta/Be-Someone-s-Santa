@@ -1,0 +1,12 @@
+partdown 3
+part "Reindeer eye glints" {
+  material "Painted resin" (density: 1200 kg/m3)
+  color "#ffffff"
+  made by "3D sculpting" then coat
+
+  // A spark in each eye.
+  glints = sculpt([ball([80 mm, -849 mm, 1425 mm], d: 10 mm, pair: true)], detail: 1 mm)
+
+  // Every piece of the reindeer shares one origin, on the ground under its middle, facing -Y.
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,14 @@
+partdown 3
+part "Lantern flame" {
+  material "Wax" (density: 900 kg/m3)
+  color "#ff9d2e"
+  made by mold
+
+  // A bright flame on a short wick.
+  flame = sculpt([
+    limb([[0, 0, 114 mm], [0, 0, 124 mm]], d: 12 mm),
+    limb([[0, 0, 134 mm], [1 mm, 0, 158 mm], [-2 mm, 0, 186 mm], [1 mm, 0, 212 mm]], d: [20 mm, 34 mm, 22 mm, 3 mm])
+  ], blend: 6 mm, detail: 1 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

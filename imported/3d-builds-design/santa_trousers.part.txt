@@ -1,0 +1,22 @@
+partdown 3
+part "Santa trousers" {
+  material "Wool" (density: 300 kg/m3)
+  color "#a81019"
+  made by cut then sew
+  or made by "3D sculpting" then coat
+
+  // Two sturdy legs, bent at the knee, with soft folds behind it.
+  legs = sculpt([
+    ball([0, 20 mm, 562 mm], d: [400 mm, 340 mm, 232 mm]),
+    limb([[100 mm, -20 mm, 552 mm], [150 mm, -230 mm, 560 mm], [186 mm, -400 mm, 556 mm]], d: [216 mm, 204 mm, 176 mm], pair: true),
+    limb([[187 mm, -404 mm, 548 mm], [196 mm, -424 mm, 420 mm], [204 mm, -432 mm, 270 mm]], d: [172 mm, 160 mm, 146 mm], pair: true, blend: 40 mm),
+    raise(limb([[250 mm, -330 mm, 600 mm], [262 mm, -372 mm, 540 mm], [236 mm, -372 mm, 470 mm]], d: [3 mm, 8 mm, 3 mm], pair: true), by: -9 mm, blend: 22 mm),
+    raise(limb([[130 mm, -480 mm, 470 mm], [200 mm, -500 mm, 440 mm], [270 mm, -470 mm, 460 mm]], d: [3 mm, 8 mm, 3 mm], pair: true), by: 6 mm, blend: 20 mm),
+    raise(limb([[140 mm, -490 mm, 396 mm], [200 mm, -505 mm, 372 mm], [270 mm, -470 mm, 400 mm]], d: [3 mm, 8 mm, 3 mm], pair: true), by: 7 mm, blend: 20 mm)
+  ], blend: 40 mm, detail: 4 mm)
+  // They end inside the boots.
+  tuck = cut(below: xy(322 mm))
+
+  // Every piece of Santa shares one origin, on the ground under the middle of his seat.
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

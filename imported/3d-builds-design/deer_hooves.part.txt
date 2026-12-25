@@ -1,0 +1,20 @@
+partdown 3
+part "Reindeer hooves" {
+  material "Horn" (density: 1300 kg/m3)
+  color "#2b221c"
+  made by "3D sculpting" then coat
+
+  // Split hooves, three on the ground and one in the air.
+  hooves = sculpt([
+    limb([[128 mm, 520 mm, 74 mm], [128 mm, 504 mm, 26 mm]], d: [[78 mm, 84 mm, 60 mm], [96 mm, 122 mm, 56 mm]], pair: true),
+    limb([[-114 mm, -416 mm, 74 mm], [-114 mm, -432 mm, 26 mm]], d: [[78 mm, 84 mm, 60 mm], [96 mm, 122 mm, 56 mm]]),
+    limb([[114 mm, -484 mm, 262 mm], [114 mm, -470 mm, 214 mm]], d: [[76 mm, 82 mm, 60 mm], [92 mm, 112 mm, 58 mm]]),
+    cut(limb([[128 mm, 430 mm, 6 mm], [128 mm, 446 mm, 60 mm]], d: 10 mm, pair: true)),
+    cut(limb([[-114 mm, -506 mm, 6 mm], [-114 mm, -490 mm, 60 mm]], d: 10 mm))
+  ], blend: 8 mm, detail: 3 mm)
+  ground = cut(below: xy(0 mm))
+  fit_coat = cut(import: "deer_coat.part")
+
+  // Every piece of the reindeer shares one origin, on the ground under its middle, facing -Y.
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

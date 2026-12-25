@@ -1,0 +1,17 @@
+partdown 3
+part "Cabin glowing windows" {
+  material "Glass" (density: 2400 kg/m3)
+  color "#ffc65c"
+  made by cut
+  or made by laser
+
+  // Warm light fills every pane.
+  sketch front_panes on xz(1690 mm) { panes = rect(712 mm, 752 mm, center: [-1230 mm, 1290 mm]) + rect(712 mm, 752 mm, center: [1230 mm, 1290 mm]) + circle(d: 552 mm, center: [0, 2830 mm]) }
+  front_glass = extrude(front_panes, 30 mm)
+  sketch side_panes on yz(-1990 mm) { panes = rect(892 mm, 752 mm, center: [0, 1290 mm]) }
+  side_glass = extrude(side_panes, 30 mm, down: true)
+  frames = cut(import: "cabin_trim.part")
+
+  // Every piece of the cabin shares one origin, on the ground under its middle, with the front toward -Y.
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

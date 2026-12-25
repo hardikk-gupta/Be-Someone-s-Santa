@@ -1,0 +1,46 @@
+partdown 3
+part "Snowy ground" {
+  material "Snow" (density: 200 kg/m3)
+  color "#eef4ff"
+  made by "Falling as snow"
+  or made by "3D sculpting" then coat
+
+  // An oval clearing of snow, level where things stand, with soft drifts round the edge.
+  snow = sculpt([
+    slab(ellipse(25600 mm, 20800 mm, center: [0, 3900 mm]), 700 mm, on: xy, round: 500 mm, at: [0, 0, -350 mm]),
+    ball([-8300 mm, 2600 mm, -120 mm], d: [2600 mm, 3000 mm, 760 mm]),
+    ball([-6000 mm, 5600 mm, -120 mm], d: [3600 mm, 2600 mm, 840 mm]),
+    ball([-1500 mm, 8600 mm, -120 mm], d: [5200 mm, 2600 mm, 1080 mm]),
+    ball([6600 mm, 9300 mm, -120 mm], d: [5200 mm, 2600 mm, 1000 mm]),
+    ball([8600 mm, 3400 mm, -120 mm], d: [2600 mm, 4200 mm, 880 mm]),
+    ball([7600 mm, -1700 mm, -120 mm], d: [3000 mm, 2600 mm, 640 mm]),
+    ball([-8600 mm, -600 mm, -120 mm], d: [2200 mm, 2600 mm, 620 mm]),
+    ball([3700 mm, -3700 mm, -120 mm], d: [2200 mm, 1500 mm, 540 mm]),
+    ball([-600 mm, 5000 mm, -120 mm], d: [3600 mm, 2200 mm, 580 mm]),
+    ball([3400 mm, -900 mm, -120 mm], d: [1700 mm, 1300 mm, 460 mm]),
+    ball([-4700 mm, 1200 mm, -120 mm], d: [2600 mm, 2000 mm, 560 mm])
+  ], blend: 900 mm, detail: 90 mm)
+  // Runner tracks behind the sleigh, and Santa's footprints from it to the log.
+  sketch track_plan on xy(400 mm) { tracks = stroke([-1347.7 mm, -2967.9 mm], spline([[-313.6 mm, -2845.6 mm], [720.4 mm, -2863.3 mm]]), width: 58 mm) + stroke([-1479.7 mm, -2219.5 mm], spline([[-445.6 mm, -2097.2 mm], [588.4 mm, -2114.8 mm]]), width: 58 mm) }
+  tracks = cut(track_plan, depth: 432 mm)
+  sketch foot_plan on xy(400 mm) { prints = slot(from: [-1851.9 mm, -3534.6 mm], to: [-1648.1 mm, -3585.4 mm], width: 100 mm, end_width: 128 mm) + slot(from: [-1434.9 mm, -3303.7 mm], to: [-1225.1 mm, -3296.3 mm], width: 100 mm, end_width: 128 mm) + slot(from: [-1001.9 mm, -3394.6 mm], to: [-798.1 mm, -3445.4 mm], width: 100 mm, end_width: 128 mm) + slot(from: [-584.9 mm, -3183.7 mm], to: [-375.1 mm, -3176.3 mm], width: 100 mm, end_width: 128 mm) + slot(from: [-161.9 mm, -3234.6 mm], to: [41.9 mm, -3285.4 mm], width: 100 mm, end_width: 128 mm) + slot(from: [225.1 mm, -3023.7 mm], to: [434.9 mm, -3016.3 mm], width: 100 mm, end_width: 128 mm) }
+  footprints = cut(foot_plan, depth: 440 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+  // Where each thing stands.
+  frame tree_spot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1.0000, 0.0000, 0])
+  frame santa_spot = place(origin: [1350 mm, -3000 mm, 0], z: [0, 0, 1], x: [0.9925, -0.1219, 0])
+  frame gift_spot = place(origin: [50 mm, -3780 mm, 0], z: [0, 0, 1], x: [0.9848, 0.1736, 0])
+  frame lantern_spot = place(origin: [700 mm, -4050 mm, 0], z: [0, 0, 1], x: [0.9063, 0.4226, 0])
+  frame cabin_spot = place(origin: [4700 mm, 4300 mm, 0], z: [0, 0, 1], x: [0.9397, -0.3420, 0])
+  frame tall_spruce_1_spot = place(origin: [-4600 mm, 5900 mm, 0], z: [0, 0, 1], x: [1.0000, 0.0000, 0])
+  frame tall_spruce_2_spot = place(origin: [800 mm, 7700 mm, 0], z: [0, 0, 1], x: [-0.7660, 0.6428, 0])
+  frame broad_spruce_1_spot = place(origin: [-1900 mm, 7500 mm, 0], z: [0, 0, 1], x: [0.5000, 0.8660, 0])
+  frame broad_spruce_2_spot = place(origin: [-6900 mm, 3300 mm, 0], z: [0, 0, 1], x: [-0.9397, -0.3420, 0])
+  frame broad_spruce_3_spot = place(origin: [7600 mm, 0, 0], z: [0, 0, 1], x: [0.5000, -0.8660, 0])
+  frame young_spruce_1_spot = place(origin: [-7900 mm, 700 mm, 0], z: [0, 0, 1], x: [0.9397, 0.3420, 0])
+  frame young_spruce_2_spot = place(origin: [-3300 mm, 3300 mm, 0], z: [0, 0, 1], x: [-0.3420, 0.9397, 0])
+  frame young_spruce_3_spot = place(origin: [5600 mm, -2300 mm, 0], z: [0, 0, 1], x: [-0.3420, -0.9397, 0])
+  // The sleigh glides along this direction, heading left.
+  frame glide = place(origin: [-2300 mm, -2750 mm, 0], z: [-0.9848, -0.1736, 0], x: [0, 0, 1])
+}

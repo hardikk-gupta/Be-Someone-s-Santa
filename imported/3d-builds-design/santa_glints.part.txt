@@ -1,0 +1,13 @@
+partdown 3
+part "Santa eye glints" {
+  material "Painted resin" (density: 1200 kg/m3)
+  color "#ffffff"
+  made by "3D sculpting" then coat
+  or made by cast then coat
+
+  // A spark of light in each eye.
+  glints = sculpt([ball([50.4 mm, -143.4 mm, 20.7 mm], d: 5.6 mm), ball([-41.4 mm, -143.4 mm, 20.7 mm], d: 5.6 mm)], blend: 0, detail: 0.4 mm)
+  fit_face = cut(import: "santa_face.part")
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

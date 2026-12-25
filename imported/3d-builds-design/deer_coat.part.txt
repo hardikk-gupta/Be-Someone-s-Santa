@@ -1,0 +1,32 @@
+partdown 3
+part "Reindeer coat" {
+  material "Fur" (density: 400 kg/m3)
+  color "#8a5f3e"
+  made by "3D sculpting" then coat
+  or made by cut then sew
+
+  // Body, neck, head, ears and four legs in one brown coat. One front leg is lifted.
+  coat = sculpt([
+    limb([[0, 470 mm, 925 mm], [0, 100 mm, 890 mm], [0, -330 mm, 925 mm]], d: [[340 mm, 360 mm, 400 mm], [390 mm, 420 mm, 440 mm], [350 mm, 360 mm, 460 mm]]),
+    ball([0, -430 mm, 900 mm], d: [310 mm, 300 mm, 400 mm]),
+    limb([[0, -430 mm, 980 mm], [0, -590 mm, 1170 mm], [0, -690 mm, 1360 mm]], d: [[260 mm, 300 mm, 340 mm], [190 mm, 230 mm, 260 mm], [160 mm, 180 mm, 190 mm]]),
+    limb([[0, -690 mm, 1412 mm], [0, -820 mm, 1382 mm], [0, -960 mm, 1310 mm]], d: [[178 mm, 200 mm, 182 mm], [150 mm, 160 mm, 150 mm], [112 mm, 116 mm, 104 mm]], blend: 40 mm),
+    raise(ball([72 mm, -836 mm, 1416 mm], d: [40 mm, 60 mm, 40 mm], pair: true), by: -6 mm, blend: 26 mm),
+    limb([[70 mm, -650 mm, 1470 mm], [150 mm, -632 mm, 1510 mm], [232 mm, -640 mm, 1506 mm]], d: [[44 mm, 40 mm, 56 mm], [40 mm, 34 mm, 92 mm], 14 mm], pair: true, blend: 14 mm),
+    raise(limb([[104 mm, -660 mm, 1492 mm], [200 mm, -668 mm, 1508 mm]], d: [16 mm, 24 mm], pair: true), by: -8 mm, blend: 14 mm),
+    // Hind legs, with a strong thigh and a sharp hock.
+    limb([[112 mm, 450 mm, 860 mm], [128 mm, 440 mm, 690 mm], [128 mm, 520 mm, 560 mm]], d: [[190 mm, 320 mm, 320 mm], [140 mm, 210 mm, 180 mm], 92 mm], pair: true, blend: 40 mm),
+    limb([[128 mm, 575 mm, 500 mm], [128 mm, 566 mm, 330 mm], [128 mm, 552 mm, 150 mm], [128 mm, 534 mm, 96 mm]], d: [92 mm, 62 mm, 60 mm, 72 mm], pair: true, blend: 26 mm),
+    // His right foreleg stands, and the left one is lifted to step.
+    limb([[-108 mm, -370 mm, 830 mm], [-114 mm, -380 mm, 660 mm], [-114 mm, -392 mm, 500 mm]], d: [[170 mm, 210 mm, 260 mm], 118 mm, 88 mm], blend: 36 mm),
+    limb([[-114 mm, -394 mm, 490 mm], [-114 mm, -384 mm, 320 mm], [-114 mm, -386 mm, 150 mm], [-114 mm, -402 mm, 96 mm]], d: [88 mm, 60 mm, 58 mm, 70 mm], blend: 20 mm),
+    limb([[108 mm, -370 mm, 830 mm], [114 mm, -460 mm, 700 mm], [114 mm, -560 mm, 610 mm]], d: [[170 mm, 210 mm, 260 mm], 118 mm, 88 mm], blend: 36 mm),
+    limb([[114 mm, -566 mm, 604 mm], [114 mm, -528 mm, 470 mm], [114 mm, -486 mm, 340 mm], [114 mm, -486 mm, 290 mm]], d: [88 mm, 60 mm, 58 mm, 68 mm], blend: 20 mm),
+    // A gentle smile.
+    raise(limb([[60 mm, -930 mm, 1290 mm], [46 mm, -985 mm, 1272 mm], [0, -1016 mm, 1268 mm]], d: [4 mm, 5 mm, 4 mm], pair: true), by: -5 mm, blend: 9 mm),
+    raise(ball([0, 0, 950 mm], d: [900 mm, 1500 mm, 1200 mm]), by: 3 mm, rough: 26 mm)
+  ], blend: 60 mm, detail: 5 mm)
+
+  // Every piece of the reindeer shares one origin, on the ground under its middle, facing -Y.
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

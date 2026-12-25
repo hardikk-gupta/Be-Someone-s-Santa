@@ -1,0 +1,18 @@
+partdown 3
+part "Leather traces" {
+  material "Leather" (density: 900 kg/m3)
+  color "#6b1f1c"
+  made by cut then sew
+
+  // Leather straps join the cross bar to each girth.
+  traces = sculpt([
+    limb([[708 mm, -2070 mm, 700 mm], [708 mm, -2400 mm, 760 mm], [706 mm, -2960 mm, 840 mm]], d: [[14 mm, 40 mm, 40 mm], [14 mm, 40 mm, 40 mm], [14 mm, 40 mm, 40 mm]]),
+    limb([[272 mm, -2070 mm, 700 mm], [272 mm, -2400 mm, 760 mm], [274 mm, -2960 mm, 840 mm]], d: [[14 mm, 40 mm, 40 mm], [14 mm, 40 mm, 40 mm], [14 mm, 40 mm, 40 mm]]),
+    limb([[-272 mm, -2070 mm, 700 mm], [-272 mm, -2400 mm, 760 mm], [-274 mm, -2960 mm, 840 mm]], d: [[14 mm, 40 mm, 40 mm], [14 mm, 40 mm, 40 mm], [14 mm, 40 mm, 40 mm]]),
+    limb([[-708 mm, -2070 mm, 700 mm], [-708 mm, -2400 mm, 760 mm], [-706 mm, -2960 mm, 840 mm]], d: [[14 mm, 40 mm, 40 mm], [14 mm, 40 mm, 40 mm], [14 mm, 40 mm, 40 mm]])
+  ], blend: 0, detail: 5 mm)
+  bar = cut(import: "sleigh_pole.part")
+
+  // Everything on the sleigh shares one origin, on the ground under its middle, with the front toward -Y.
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

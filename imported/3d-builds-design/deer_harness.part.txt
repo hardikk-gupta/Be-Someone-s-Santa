@@ -1,0 +1,18 @@
+partdown 3
+part "Reindeer harness" {
+  material "Leather" (density: 900 kg/m3)
+  color "#b3121d"
+  made by cut then sew
+
+  // A red girth round the body, a padded collar and a strap along the back.
+  harness = sculpt([
+    limb([[192 mm, -60 mm, 902 mm], [182.6 mm, -60 mm, 835.3 mm], [155.3 mm, -60 mm, 775 mm], [112.9 mm, -60 mm, 727.3 mm], [59.3 mm, -60 mm, 696.6 mm], [0, -60 mm, 686 mm], [-59.3 mm, -60 mm, 696.6 mm], [-112.9 mm, -60 mm, 727.3 mm], [-155.3 mm, -60 mm, 775 mm], [-182.6 mm, -60 mm, 835.3 mm], [-192 mm, -60 mm, 902 mm], [-182.6 mm, -60 mm, 968.7 mm], [-155.3 mm, -60 mm, 1029 mm], [-112.9 mm, -60 mm, 1076.7 mm], [-59.3 mm, -60 mm, 1107.4 mm], [0, -60 mm, 1118 mm], [59.3 mm, -60 mm, 1107.4 mm], [112.9 mm, -60 mm, 1076.7 mm], [155.3 mm, -60 mm, 1029 mm], [182.6 mm, -60 mm, 968.7 mm], [192 mm, -60 mm, 902 mm]], d: [[24 mm, 74 mm, 24 mm], [24 mm, 74 mm, 24 mm], [24 mm, 74 mm, 24 mm], [24 mm, 74 mm, 24 mm], [24 mm, 74 mm, 24 mm], [24 mm, 74 mm, 24 mm], [24 mm, 74 mm, 24 mm], [24 mm, 74 mm, 24 mm], [24 mm, 74 mm, 24 mm], [24 mm, 74 mm, 24 mm], [24 mm, 74 mm, 24 mm], [24 mm, 74 mm, 24 mm], [24 mm, 74 mm, 24 mm], [24 mm, 74 mm, 24 mm], [24 mm, 74 mm, 24 mm], [24 mm, 74 mm, 24 mm], [24 mm, 74 mm, 24 mm], [24 mm, 74 mm, 24 mm], [24 mm, 74 mm, 24 mm], [24 mm, 74 mm, 24 mm], [24 mm, 74 mm, 24 mm]]),
+    limb([[136 mm, -548 mm, 1078 mm], [129.3 mm, -506.9 mm, 1110.7 mm], [110 mm, -469.8 mm, 1140.2 mm], [79.9 mm, -440.3 mm, 1163.6 mm], [42 mm, -421.4 mm, 1178.6 mm], [0, -414.9 mm, 1183.8 mm], [-42 mm, -421.4 mm, 1178.6 mm], [-79.9 mm, -440.3 mm, 1163.6 mm], [-110 mm, -469.8 mm, 1140.2 mm], [-129.3 mm, -506.9 mm, 1110.7 mm], [-136 mm, -548 mm, 1078 mm], [-129.3 mm, -589.1 mm, 1045.3 mm], [-110 mm, -626.2 mm, 1015.8 mm], [-79.9 mm, -655.7 mm, 992.4 mm], [-42 mm, -674.6 mm, 977.4 mm], [0, -681.1 mm, 972.2 mm], [42 mm, -674.6 mm, 977.4 mm], [79.9 mm, -655.7 mm, 992.4 mm], [110 mm, -626.2 mm, 1015.8 mm], [129.3 mm, -589.1 mm, 1045.3 mm], [136 mm, -548 mm, 1078 mm]], d: 54 mm),
+    limb([[0, -60 mm, 1112 mm], [0, -240 mm, 1140 mm], [0, -420 mm, 1185 mm]], d: [[60 mm, 30 mm, 20 mm], [60 mm, 30 mm, 20 mm], [60 mm, 30 mm, 24 mm]])
+  ], blend: 6 mm, detail: 4 mm)
+  fit_mane = cut(import: "deer_mane.part")
+  fit_coat = cut(import: "deer_coat.part")
+
+  // Every piece of the reindeer shares one origin, on the ground under its middle, facing -Y.
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

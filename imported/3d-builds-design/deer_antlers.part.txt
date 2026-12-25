@@ -1,0 +1,20 @@
+partdown 3
+part "Reindeer antlers" {
+  material "Antler" (density: 1700 kg/m3)
+  color "#cbab80"
+  made by "3D sculpting" then coat
+  or made by cast
+
+  // Wide branching antlers.
+  antlers = sculpt([
+    limb([[44 mm, -668 mm, 1488 mm], [120 mm, -590 mm, 1620 mm], [270 mm, -540 mm, 1790 mm], [360 mm, -600 mm, 1990 mm], [330 mm, -700 mm, 2150 mm]], d: [46 mm, 40 mm, 38 mm, 32 mm, 10 mm], pair: true),
+    limb([[72 mm, -640 mm, 1540 mm], [84 mm, -760 mm, 1610 mm], [70 mm, -840 mm, 1720 mm]], d: [36 mm, 30 mm, 9 mm], pair: true),
+    limb([[215 mm, -555 mm, 1730 mm], [260 mm, -680 mm, 1790 mm], [258 mm, -770 mm, 1890 mm]], d: [34 mm, 28 mm, 9 mm], pair: true),
+    limb([[320 mm, -555 mm, 1870 mm], [410 mm, -470 mm, 1960 mm], [430 mm, -450 mm, 2070 mm]], d: [32 mm, 26 mm, 9 mm], pair: true),
+    limb([[360 mm, -610 mm, 2000 mm], [430 mm, -640 mm, 2090 mm], [440 mm, -650 mm, 2160 mm]], d: [28 mm, 22 mm, 8 mm], pair: true)
+  ], blend: 16 mm, detail: 4 mm)
+  fit_coat = cut(import: "deer_coat.part")
+
+  // Every piece of the reindeer shares one origin, on the ground under its middle, facing -Y.
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

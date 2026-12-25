@@ -1,0 +1,20 @@
+partdown 3
+part "Santa boot soles" {
+  material "Rubber" (density: 1150 kg/m3)
+  color "#3a2a20"
+  made by mold
+  or made by cut then glue
+
+  // Thick soles with a stepped heel.
+  sketch sole_plan on xy {
+    right = slot(from: [207 mm, -416 mm], to: [228 mm, -606 mm], width: 134 mm, end_width: 146 mm)
+    both = right + mirror(right, across: y)
+  }
+  soles = extrude(sole_plan, 24 mm)
+  sketch arch_plan on yz { arch = rect(52 mm, 9 mm, center: [-506 mm, 4.5 mm]) }
+  arch = cut(arch_plan)
+  sole_edges = fillet(edges(soles.bottom, soles.sides), 4 mm)
+
+  // Every piece of Santa shares one origin, on the ground under the middle of his seat.
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

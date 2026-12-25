@@ -1,0 +1,255 @@
+partdown 3
+part "Christmas tree boughs" {
+  material "Spruce" (density: 450 kg/m3)
+  color "#2c5e3f"
+  made by "Growing on a tree farm"
+  or made by mold then glue
+
+  // Each group is a ring of boughs: one drooping main stem that lifts at the tip, and four side twigs.
+  boughs = sculpt([
+    // The dense heart of the tree.
+    limb([[0, 0, 1079.5 mm], [0, 0, 3175 mm], [0, 0, 5461 mm], [0, 0, 6254.8 mm]], d: [945 mm, 945 mm, 225 mm, 67.5 mm]),
+    group([
+      limb([[0, 0, 1436 mm], [846 mm, 0, 1025 mm], [1691 mm, 0, 542 mm], [2416 mm, 0, 348 mm]], d: [[483 mm, 387 mm, 387 mm], [483 mm, 580 mm, 411 mm], [387 mm, 411 mm, 290 mm], [109 mm, 72 mm, 72 mm]]),
+      limb([[725 mm, 48 mm, 1049 mm], [1256 mm, 411 mm, 687 mm], [1595 mm, 652 mm, 373 mm]], d: [[242 mm, 242 mm, 242 mm], [242 mm, 242 mm, 242 mm], 60 mm]),
+      limb([[725 mm, -48 mm, 1049 mm], [1208 mm, -435 mm, 687 mm], [1522 mm, -701 mm, 397 mm]], d: [[242 mm, 242 mm, 242 mm], [242 mm, 242 mm, 242 mm], 60 mm]),
+      limb([[1329 mm, 48 mm, 735 mm], [1788 mm, 266 mm, 445 mm], [2078 mm, 435 mm, 252 mm]], d: [[193 mm, 193 mm, 205 mm], [193 mm, 193 mm, 193 mm], 48 mm]),
+      limb([[1329 mm, -48 mm, 735 mm], [1764 mm, -290 mm, 445 mm], [2030 mm, -483 mm, 228 mm]], d: [[193 mm, 193 mm, 205 mm], [193 mm, 193 mm, 193 mm], 48 mm])
+    ], turn: [0, 0, 54.3 deg], spin: 7, blend: 72 mm),
+    group([
+      limb([[0, 0, 1540 mm], [710 mm, 0, 1195 mm], [1421 mm, 0, 789 mm], [2030 mm, 0, 626 mm]], d: [[406 mm, 325 mm, 325 mm], [406 mm, 487 mm, 345 mm], [325 mm, 345 mm, 244 mm], [91 mm, 61 mm, 61 mm]]),
+      limb([[609 mm, 41 mm, 1215 mm], [1055 mm, 345 mm, 910 mm], [1339 mm, 548 mm, 647 mm]], d: [[203 mm, 203 mm, 203 mm], [203 mm, 203 mm, 203 mm], 51 mm]),
+      limb([[609 mm, -41 mm, 1215 mm], [1015 mm, -365 mm, 910 mm], [1279 mm, -589 mm, 667 mm]], d: [[203 mm, 203 mm, 203 mm], [203 mm, 203 mm, 203 mm], 51 mm]),
+      limb([[1116 mm, 41 mm, 951 mm], [1502 mm, 223 mm, 708 mm], [1745 mm, 365 mm, 545 mm]], d: [[162 mm, 162 mm, 173 mm], [162 mm, 162 mm, 162 mm], 41 mm]),
+      limb([[1116 mm, -41 mm, 951 mm], [1482 mm, -244 mm, 708 mm], [1705 mm, -406 mm, 525 mm]], d: [[162 mm, 162 mm, 173 mm], [162 mm, 162 mm, 162 mm], 41 mm])
+    ], turn: [0, 0, 80 deg], spin: 7, blend: 61 mm),
+    group([
+      limb([[0, 0, 1871 mm], [802 mm, 0, 1482 mm], [1604 mm, 0, 1023 mm], [2291 mm, 0, 840 mm]], d: [[458 mm, 367 mm, 367 mm], [458 mm, 550 mm, 389 mm], [367 mm, 389 mm, 275 mm], [103 mm, 69 mm, 69 mm]]),
+      limb([[687 mm, 46 mm, 1505 mm], [1191 mm, 389 mm, 1161 mm], [1512 mm, 619 mm, 863 mm]], d: [[229 mm, 229 mm, 229 mm], [229 mm, 229 mm, 229 mm], 57 mm]),
+      limb([[687 mm, -46 mm, 1505 mm], [1145 mm, -412 mm, 1161 mm], [1443 mm, -664 mm, 886 mm]], d: [[229 mm, 229 mm, 229 mm], [229 mm, 229 mm, 229 mm], 57 mm]),
+      limb([[1260 mm, 46 mm, 1207 mm], [1695 mm, 252 mm, 932 mm], [1970 mm, 412 mm, 749 mm]], d: [[183 mm, 183 mm, 195 mm], [183 mm, 183 mm, 183 mm], 46 mm]),
+      limb([[1260 mm, -46 mm, 1207 mm], [1672 mm, -275 mm, 932 mm], [1924 mm, -458 mm, 726 mm]], d: [[183 mm, 183 mm, 195 mm], [183 mm, 183 mm, 183 mm], 46 mm])
+    ], turn: [0, 0, 26.1 deg], spin: 7, blend: 69 mm),
+    group([
+      limb([[0, 0, 1970 mm], [673 mm, 0, 1642 mm], [1347 mm, 0, 1258 mm], [1924 mm, 0, 1104 mm]], d: [[385 mm, 308 mm, 308 mm], [385 mm, 462 mm, 327 mm], [308 mm, 327 mm, 231 mm], [87 mm, 58 mm, 58 mm]]),
+      limb([[577 mm, 38 mm, 1662 mm], [1001 mm, 327 mm, 1373 mm], [1270 mm, 520 mm, 1123 mm]], d: [[192 mm, 192 mm, 192 mm], [192 mm, 192 mm, 192 mm], 48 mm]),
+      limb([[577 mm, -38 mm, 1662 mm], [962 mm, -346 mm, 1373 mm], [1212 mm, -558 mm, 1142 mm]], d: [[192 mm, 192 mm, 192 mm], [192 mm, 192 mm, 192 mm], 48 mm]),
+      limb([[1058 mm, 38 mm, 1412 mm], [1424 mm, 212 mm, 1181 mm], [1655 mm, 346 mm, 1027 mm]], d: [[154 mm, 154 mm, 164 mm], [154 mm, 154 mm, 154 mm], 38 mm]),
+      limb([[1058 mm, -38 mm, 1412 mm], [1405 mm, -231 mm, 1181 mm], [1616 mm, -385 mm, 1007 mm]], d: [[154 mm, 154 mm, 164 mm], [154 mm, 154 mm, 154 mm], 38 mm])
+    ], turn: [0, 0, 51.8 deg], spin: 7, blend: 58 mm),
+    group([
+      limb([[0, 0, 2269 mm], [727 mm, 0, 1916 mm], [1454 mm, 0, 1501 mm], [2077 mm, 0, 1335 mm]], d: [[415 mm, 332 mm, 332 mm], [415 mm, 499 mm, 353 mm], [332 mm, 353 mm, 249 mm], [93 mm, 62 mm, 62 mm]]),
+      limb([[623 mm, 42 mm, 1937 mm], [1080 mm, 353 mm, 1625 mm], [1371 mm, 561 mm, 1355 mm]], d: [[208 mm, 208 mm, 208 mm], [208 mm, 208 mm, 208 mm], 52 mm]),
+      limb([[623 mm, -42 mm, 1937 mm], [1039 mm, -374 mm, 1625 mm], [1309 mm, -602 mm, 1376 mm]], d: [[208 mm, 208 mm, 208 mm], [208 mm, 208 mm, 208 mm], 52 mm]),
+      limb([[1142 mm, 42 mm, 1667 mm], [1537 mm, 228 mm, 1418 mm], [1786 mm, 374 mm, 1251 mm]], d: [[166 mm, 166 mm, 177 mm], [166 mm, 166 mm, 166 mm], 42 mm]),
+      limb([[1142 mm, -42 mm, 1667 mm], [1516 mm, -249 mm, 1418 mm], [1745 mm, -415 mm, 1231 mm]], d: [[166 mm, 166 mm, 177 mm], [166 mm, 166 mm, 166 mm], 42 mm])
+    ], turn: [0, 0, 131.6 deg], spin: 7, blend: 62 mm),
+    group([
+      limb([[0, 0, 2359 mm], [611 mm, 0, 2062 mm], [1221 mm, 0, 1713 mm], [1745 mm, 0, 1573 mm]], d: [[349 mm, 279 mm, 279 mm], [349 mm, 419 mm, 297 mm], [279 mm, 297 mm, 209 mm], [79 mm, 52 mm, 52 mm]]),
+      limb([[523 mm, 35 mm, 2079 mm], [907 mm, 297 mm, 1818 mm], [1152 mm, 471 mm, 1591 mm]], d: [[174 mm, 174 mm, 174 mm], [174 mm, 174 mm, 174 mm], 44 mm]),
+      limb([[523 mm, -35 mm, 2079 mm], [872 mm, -314 mm, 1818 mm], [1099 mm, -506 mm, 1608 mm]], d: [[174 mm, 174 mm, 174 mm], [174 mm, 174 mm, 174 mm], 44 mm]),
+      limb([[960 mm, 35 mm, 1853 mm], [1291 mm, 192 mm, 1643 mm], [1501 mm, 314 mm, 1504 mm]], d: [[140 mm, 140 mm, 148 mm], [140 mm, 140 mm, 140 mm], 35 mm]),
+      limb([[960 mm, -35 mm, 1853 mm], [1274 mm, -209 mm, 1643 mm], [1466 mm, -349 mm, 1486 mm]], d: [[140 mm, 140 mm, 148 mm], [140 mm, 140 mm, 140 mm], 35 mm])
+    ], turn: [0, 0, 157.4 deg], spin: 7, blend: 52 mm),
+    group([
+      limb([[0, 0, 2638 mm], [634 mm, 0, 2330 mm], [1269 mm, 0, 1967 mm], [1812 mm, 0, 1822 mm]], d: [[362 mm, 290 mm, 290 mm], [362 mm, 435 mm, 308 mm], [290 mm, 308 mm, 217 mm], [82 mm, 54 mm, 54 mm]]),
+      limb([[544 mm, 36 mm, 2348 mm], [942 mm, 308 mm, 2076 mm], [1196 mm, 489 mm, 1840 mm]], d: [[181 mm, 181 mm, 181 mm], [181 mm, 181 mm, 181 mm], 45 mm]),
+      limb([[544 mm, -36 mm, 2348 mm], [906 mm, -326 mm, 2076 mm], [1142 mm, -526 mm, 1858 mm]], d: [[181 mm, 181 mm, 181 mm], [181 mm, 181 mm, 181 mm], 45 mm]),
+      limb([[997 mm, 36 mm, 2112 mm], [1341 mm, 199 mm, 1895 mm], [1559 mm, 326 mm, 1750 mm]], d: [[145 mm, 145 mm, 154 mm], [145 mm, 145 mm, 145 mm], 36 mm]),
+      limb([[997 mm, -36 mm, 2112 mm], [1323 mm, -217 mm, 1895 mm], [1522 mm, -362 mm, 1732 mm]], d: [[145 mm, 145 mm, 154 mm], [145 mm, 145 mm, 145 mm], 36 mm])
+    ], turn: [0, 0, 182.7 deg], spin: 6, blend: 54 mm),
+    group([
+      limb([[0, 0, 2716 mm], [533 mm, 0, 2457 mm], [1066 mm, 0, 2152 mm], [1522 mm, 0, 2031 mm]], d: [[304 mm, 244 mm, 244 mm], [304 mm, 365 mm, 259 mm], [244 mm, 259 mm, 183 mm], [69 mm, 46 mm, 46 mm]]),
+      limb([[457 mm, 30 mm, 2472 mm], [792 mm, 259 mm, 2244 mm], [1005 mm, 411 mm, 2046 mm]], d: [[152 mm, 152 mm, 152 mm], [152 mm, 152 mm, 152 mm], 38 mm]),
+      limb([[457 mm, -30 mm, 2472 mm], [761 mm, -274 mm, 2244 mm], [959 mm, -442 mm, 2061 mm]], d: [[152 mm, 152 mm, 152 mm], [152 mm, 152 mm, 152 mm], 38 mm]),
+      limb([[837 mm, 30 mm, 2274 mm], [1127 mm, 167 mm, 2092 mm], [1309 mm, 274 mm, 1970 mm]], d: [[122 mm, 122 mm, 129 mm], [122 mm, 122 mm, 122 mm], 30 mm]),
+      limb([[837 mm, -30 mm, 2274 mm], [1111 mm, -183 mm, 2092 mm], [1279 mm, -304 mm, 1954 mm]], d: [[122 mm, 122 mm, 129 mm], [122 mm, 122 mm, 122 mm], 30 mm])
+    ], turn: [0, 0, 212.7 deg], spin: 6, blend: 46 mm),
+    group([
+      limb([[0, 0, 3005 mm], [574 mm, 0, 2726 mm], [1149 mm, 0, 2398 mm], [1641 mm, 0, 2267 mm]], d: [[328 mm, 263 mm, 263 mm], [328 mm, 394 mm, 279 mm], [263 mm, 279 mm, 197 mm], [74 mm, 49 mm, 49 mm]]),
+      limb([[492 mm, 33 mm, 2743 mm], [854 mm, 279 mm, 2497 mm], [1083 mm, 443 mm, 2283 mm]], d: [[164 mm, 164 mm, 164 mm], [164 mm, 164 mm, 164 mm], 41 mm]),
+      limb([[492 mm, -33 mm, 2743 mm], [821 mm, -295 mm, 2497 mm], [1034 mm, -476 mm, 2300 mm]], d: [[164 mm, 164 mm, 164 mm], [164 mm, 164 mm, 164 mm], 41 mm]),
+      limb([[903 mm, 33 mm, 2529 mm], [1215 mm, 181 mm, 2333 mm], [1412 mm, 295 mm, 2201 mm]], d: [[131 mm, 131 mm, 140 mm], [131 mm, 131 mm, 131 mm], 33 mm]),
+      limb([[903 mm, -33 mm, 2529 mm], [1198 mm, -197 mm, 2333 mm], [1379 mm, -328 mm, 2185 mm]], d: [[131 mm, 131 mm, 140 mm], [131 mm, 131 mm, 131 mm], 33 mm])
+    ], turn: [0, 0, 156.1 deg], spin: 6, blend: 49 mm),
+    group([
+      limb([[0, 0, 3076 mm], [483 mm, 0, 2842 mm], [965 mm, 0, 2566 mm], [1379 mm, 0, 2456 mm]], d: [[276 mm, 221 mm, 221 mm], [276 mm, 331 mm, 234 mm], [221 mm, 234 mm, 165 mm], [62 mm, 41 mm, 41 mm]]),
+      limb([[414 mm, 28 mm, 2855 mm], [717 mm, 234 mm, 2649 mm], [910 mm, 372 mm, 2469 mm]], d: [[138 mm, 138 mm, 138 mm], [138 mm, 138 mm, 138 mm], 34 mm]),
+      limb([[414 mm, -28 mm, 2855 mm], [689 mm, -248 mm, 2649 mm], [869 mm, -400 mm, 2483 mm]], d: [[138 mm, 138 mm, 138 mm], [138 mm, 138 mm, 138 mm], 34 mm]),
+      limb([[758 mm, 28 mm, 2676 mm], [1020 mm, 152 mm, 2511 mm], [1186 mm, 248 mm, 2400 mm]], d: [[110 mm, 110 mm, 117 mm], [110 mm, 110 mm, 110 mm], 28 mm]),
+      limb([[758 mm, -28 mm, 2676 mm], [1006 mm, -165 mm, 2511 mm], [1158 mm, -276 mm, 2387 mm]], d: [[110 mm, 110 mm, 117 mm], [110 mm, 110 mm, 110 mm], 28 mm])
+    ], turn: [0, 0, 186.1 deg], spin: 6, blend: 41 mm),
+    group([
+      limb([[0, 0, 3357 mm], [520 mm, 0, 3104 mm], [1040 mm, 0, 2807 mm], [1485 mm, 0, 2688 mm]], d: [[297 mm, 238 mm, 238 mm], [297 mm, 356 mm, 252 mm], [238 mm, 252 mm, 178 mm], [67 mm, 45 mm, 45 mm]]),
+      limb([[446 mm, 30 mm, 3119 mm], [772 mm, 252 mm, 2896 mm], [980 mm, 401 mm, 2703 mm]], d: [[149 mm, 149 mm, 149 mm], [149 mm, 149 mm, 149 mm], 37 mm]),
+      limb([[446 mm, -30 mm, 3119 mm], [743 mm, -267 mm, 2896 mm], [936 mm, -431 mm, 2718 mm]], d: [[149 mm, 149 mm, 149 mm], [149 mm, 149 mm, 149 mm], 37 mm]),
+      limb([[817 mm, 30 mm, 2926 mm], [1099 mm, 163 mm, 2748 mm], [1277 mm, 267 mm, 2629 mm]], d: [[119 mm, 119 mm, 126 mm], [119 mm, 119 mm, 119 mm], 30 mm]),
+      limb([[817 mm, -30 mm, 2926 mm], [1084 mm, -178 mm, 2748 mm], [1247 mm, -297 mm, 2614 mm]], d: [[119 mm, 119 mm, 126 mm], [119 mm, 119 mm, 119 mm], 30 mm])
+    ], turn: [0, 0, 32.7 deg], spin: 6, blend: 45 mm),
+    group([
+      limb([[0, 0, 3421 mm], [437 mm, 0, 3208 mm], [873 mm, 0, 2959 mm], [1247 mm, 0, 2859 mm]], d: [[249 mm, 200 mm, 200 mm], [249 mm, 299 mm, 212 mm], [200 mm, 212 mm, 150 mm], [56 mm, 37 mm, 37 mm]]),
+      limb([[374 mm, 25 mm, 3221 mm], [649 mm, 212 mm, 3034 mm], [823 mm, 337 mm, 2872 mm]], d: [[125 mm, 125 mm, 125 mm], [125 mm, 125 mm, 125 mm], 31 mm]),
+      limb([[374 mm, -25 mm, 3221 mm], [624 mm, -225 mm, 3034 mm], [786 mm, -362 mm, 2884 mm]], d: [[125 mm, 125 mm, 125 mm], [125 mm, 125 mm, 125 mm], 31 mm]),
+      limb([[686 mm, 25 mm, 3059 mm], [923 mm, 137 mm, 2909 mm], [1073 mm, 225 mm, 2809 mm]], d: [[100 mm, 100 mm, 106 mm], [100 mm, 100 mm, 100 mm], 25 mm]),
+      limb([[686 mm, -25 mm, 3059 mm], [911 mm, -150 mm, 2909 mm], [1048 mm, -249 mm, 2797 mm]], d: [[100 mm, 100 mm, 106 mm], [100 mm, 100 mm, 100 mm], 25 mm])
+    ], turn: [0, 0, 62.7 deg], spin: 6, blend: 37 mm),
+    group([
+      limb([[0, 0, 3697 mm], [481 mm, 0, 3464 mm], [962 mm, 0, 3189 mm], [1375 mm, 0, 3079 mm]], d: [[275 mm, 220 mm, 220 mm], [275 mm, 330 mm, 234 mm], [220 mm, 234 mm, 165 mm], [62 mm, 41 mm, 41 mm]]),
+      limb([[412 mm, 27 mm, 3478 mm], [715 mm, 234 mm, 3271 mm], [907 mm, 371 mm, 3093 mm]], d: [[137 mm, 137 mm, 137 mm], [137 mm, 137 mm, 137 mm], 34 mm]),
+      limb([[412 mm, -27 mm, 3478 mm], [687 mm, -247 mm, 3271 mm], [866 mm, -399 mm, 3106 mm]], d: [[137 mm, 137 mm, 137 mm], [137 mm, 137 mm, 137 mm], 34 mm]),
+      limb([[756 mm, 27 mm, 3299 mm], [1017 mm, 151 mm, 3134 mm], [1182 mm, 247 mm, 3024 mm]], d: [[110 mm, 110 mm, 117 mm], [110 mm, 110 mm, 110 mm], 27 mm]),
+      limb([[756 mm, -27 mm, 3299 mm], [1003 mm, -165 mm, 3134 mm], [1155 mm, -275 mm, 3010 mm]], d: [[110 mm, 110 mm, 117 mm], [110 mm, 110 mm, 110 mm], 27 mm])
+    ], turn: [0, 0, 297.7 deg], spin: 6, blend: 41 mm),
+    group([
+      limb([[0, 0, 3757 mm], [404 mm, 0, 3560 mm], [808 mm, 0, 3329 mm], [1155 mm, 0, 3237 mm]], d: [[231 mm, 185 mm, 185 mm], [231 mm, 277 mm, 196 mm], [185 mm, 196 mm, 139 mm], [52 mm, 35 mm, 35 mm]]),
+      limb([[346 mm, 23 mm, 3572 mm], [600 mm, 196 mm, 3399 mm], [762 mm, 312 mm, 3249 mm]], d: [[115 mm, 115 mm, 115 mm], [115 mm, 115 mm, 115 mm], 29 mm]),
+      limb([[346 mm, -23 mm, 3572 mm], [577 mm, -208 mm, 3399 mm], [727 mm, -335 mm, 3260 mm]], d: [[115 mm, 115 mm, 115 mm], [115 mm, 115 mm, 115 mm], 29 mm]),
+      limb([[635 mm, 23 mm, 3422 mm], [854 mm, 127 mm, 3283 mm], [993 mm, 208 mm, 3191 mm]], d: [[92 mm, 92 mm, 98 mm], [92 mm, 92 mm, 92 mm], 23 mm]),
+      limb([[635 mm, -23 mm, 3422 mm], [843 mm, -139 mm, 3283 mm], [970 mm, -231 mm, 3179 mm]], d: [[92 mm, 92 mm, 98 mm], [92 mm, 92 mm, 92 mm], 23 mm])
+    ], turn: [0, 0, 327.7 deg], spin: 6, blend: 35 mm),
+    group([
+      limb([[0, 0, 4004 mm], [416 mm, 0, 3802 mm], [832 mm, 0, 3564 mm], [1189 mm, 0, 3469 mm]], d: [[238 mm, 190 mm, 190 mm], [238 mm, 285 mm, 202 mm], [190 mm, 202 mm, 143 mm], [53 mm, 36 mm, 36 mm]]),
+      limb([[357 mm, 24 mm, 3814 mm], [618 mm, 202 mm, 3635 mm], [785 mm, 321 mm, 3481 mm]], d: [[119 mm, 119 mm, 119 mm], [119 mm, 119 mm, 119 mm], 30 mm]),
+      limb([[357 mm, -24 mm, 3814 mm], [594 mm, -214 mm, 3635 mm], [749 mm, -345 mm, 3493 mm]], d: [[119 mm, 119 mm, 119 mm], [119 mm, 119 mm, 119 mm], 30 mm]),
+      limb([[654 mm, 24 mm, 3659 mm], [880 mm, 131 mm, 3516 mm], [1022 mm, 214 mm, 3421 mm]], d: [[95 mm, 95 mm, 101 mm], [95 mm, 95 mm, 95 mm], 24 mm]),
+      limb([[654 mm, -24 mm, 3659 mm], [868 mm, -143 mm, 3516 mm], [999 mm, -238 mm, 3409 mm]], d: [[95 mm, 95 mm, 101 mm], [95 mm, 95 mm, 95 mm], 24 mm])
+    ], turn: [0, 0, 80.4 deg], spin: 6, blend: 36 mm),
+    group([
+      limb([[0, 0, 4055 mm], [350 mm, 0, 3885 mm], [699 mm, 0, 3685 mm], [999 mm, 0, 3606 mm]], d: [[200 mm, 160 mm, 160 mm], [200 mm, 240 mm, 170 mm], [160 mm, 170 mm, 120 mm], [45 mm, 30 mm, 30 mm]]),
+      limb([[300 mm, 20 mm, 3895 mm], [519 mm, 170 mm, 3745 mm], [659 mm, 270 mm, 3615 mm]], d: [[100 mm, 100 mm, 100 mm], [100 mm, 100 mm, 100 mm], 25 mm]),
+      limb([[300 mm, -20 mm, 3895 mm], [499 mm, -180 mm, 3745 mm], [629 mm, -290 mm, 3625 mm]], d: [[100 mm, 100 mm, 100 mm], [100 mm, 100 mm, 100 mm], 25 mm]),
+      limb([[549 mm, 20 mm, 3765 mm], [739 mm, 110 mm, 3645 mm], [859 mm, 180 mm, 3566 mm]], d: [[80 mm, 80 mm, 85 mm], [80 mm, 80 mm, 80 mm], 20 mm]),
+      limb([[549 mm, -20 mm, 3765 mm], [729 mm, -120 mm, 3645 mm], [839 mm, -200 mm, 3556 mm]], d: [[80 mm, 80 mm, 85 mm], [80 mm, 80 mm, 80 mm], 20 mm])
+    ], turn: [0, 0, 110.4 deg], spin: 6, blend: 30 mm),
+    group([
+      limb([[0, 0, 4309 mm], [383 mm, 0, 4123 mm], [767 mm, 0, 3904 mm], [1095 mm, 0, 3816 mm]], d: [[219 mm, 175 mm, 175 mm], [219 mm, 263 mm, 186 mm], [175 mm, 186 mm, 131 mm], [49 mm, 33 mm, 33 mm]]),
+      limb([[329 mm, 22 mm, 4134 mm], [570 mm, 186 mm, 3969 mm], [723 mm, 296 mm, 3827 mm]], d: [[110 mm, 110 mm, 110 mm], [110 mm, 110 mm, 110 mm], 27 mm]),
+      limb([[329 mm, -22 mm, 4134 mm], [548 mm, -197 mm, 3969 mm], [690 mm, -318 mm, 3838 mm]], d: [[110 mm, 110 mm, 110 mm], [110 mm, 110 mm, 110 mm], 27 mm]),
+      limb([[603 mm, 22 mm, 3991 mm], [811 mm, 121 mm, 3860 mm], [942 mm, 197 mm, 3772 mm]], d: [[88 mm, 88 mm, 93 mm], [88 mm, 88 mm, 88 mm], 22 mm]),
+      limb([[603 mm, -22 mm, 3991 mm], [800 mm, -131 mm, 3860 mm], [920 mm, -219 mm, 3761 mm]], d: [[88 mm, 88 mm, 93 mm], [88 mm, 88 mm, 88 mm], 22 mm])
+    ], turn: [0, 0, 341.2 deg], spin: 5, blend: 33 mm),
+    group([
+      limb([[0, 0, 4356 mm], [322 mm, 0, 4200 mm], [644 mm, 0, 4016 mm], [920 mm, 0, 3942 mm]], d: [[184 mm, 147 mm, 147 mm], [184 mm, 221 mm, 156 mm], [147 mm, 156 mm, 110 mm], [41 mm, 28 mm, 28 mm]]),
+      limb([[276 mm, 18 mm, 4209 mm], [479 mm, 156 mm, 4071 mm], [607 mm, 248 mm, 3951 mm]], d: [[92 mm, 92 mm, 92 mm], [92 mm, 92 mm, 92 mm], 23 mm]),
+      limb([[276 mm, -18 mm, 4209 mm], [460 mm, -166 mm, 4071 mm], [580 mm, -267 mm, 3960 mm]], d: [[92 mm, 92 mm, 92 mm], [92 mm, 92 mm, 92 mm], 23 mm]),
+      limb([[506 mm, 18 mm, 4089 mm], [681 mm, 101 mm, 3979 mm], [791 mm, 166 mm, 3905 mm]], d: [[74 mm, 74 mm, 78 mm], [74 mm, 74 mm, 74 mm], 18 mm]),
+      limb([[506 mm, -18 mm, 4089 mm], [672 mm, -110 mm, 3979 mm], [773 mm, -184 mm, 3896 mm]], d: [[74 mm, 74 mm, 78 mm], [74 mm, 74 mm, 74 mm], 18 mm])
+    ], turn: [0, 0, 17.2 deg], spin: 5, blend: 28 mm),
+    group([
+      limb([[0, 0, 4584 mm], [333 mm, 0, 4423 mm], [665 mm, 0, 4233 mm], [950 mm, 0, 4157 mm]], d: [[190 mm, 152 mm, 152 mm], [190 mm, 228 mm, 162 mm], [152 mm, 162 mm, 114 mm], [43 mm, 29 mm, 29 mm]]),
+      limb([[285 mm, 19 mm, 4432 mm], [494 mm, 162 mm, 4290 mm], [627 mm, 257 mm, 4166 mm]], d: [[95 mm, 95 mm, 95 mm], [95 mm, 95 mm, 95 mm], 24 mm]),
+      limb([[285 mm, -19 mm, 4432 mm], [475 mm, -171 mm, 4290 mm], [599 mm, -276 mm, 4176 mm]], d: [[95 mm, 95 mm, 95 mm], [95 mm, 95 mm, 95 mm], 24 mm]),
+      limb([[523 mm, 19 mm, 4309 mm], [703 mm, 105 mm, 4195 mm], [817 mm, 171 mm, 4119 mm]], d: [[76 mm, 76 mm, 81 mm], [76 mm, 76 mm, 76 mm], 19 mm]),
+      limb([[523 mm, -19 mm, 4309 mm], [694 mm, -114 mm, 4195 mm], [798 mm, -190 mm, 4109 mm]], d: [[76 mm, 76 mm, 81 mm], [76 mm, 76 mm, 76 mm], 19 mm])
+    ], turn: [0, 0, 142.8 deg], spin: 5, blend: 29 mm),
+    group([
+      limb([[0, 0, 4625 mm], [279 mm, 0, 4490 mm], [559 mm, 0, 4330 mm], [798 mm, 0, 4266 mm]], d: [[160 mm, 128 mm, 128 mm], [160 mm, 192 mm, 136 mm], [128 mm, 136 mm, 96 mm], [36 mm, 24 mm, 24 mm]]),
+      limb([[239 mm, 16 mm, 4498 mm], [415 mm, 136 mm, 4378 mm], [527 mm, 215 mm, 4274 mm]], d: [[80 mm, 80 mm, 80 mm], [80 mm, 80 mm, 80 mm], 20 mm]),
+      limb([[239 mm, -16 mm, 4498 mm], [399 mm, -144 mm, 4378 mm], [503 mm, -231 mm, 4282 mm]], d: [[80 mm, 80 mm, 80 mm], [80 mm, 80 mm, 80 mm], 20 mm]),
+      limb([[439 mm, 16 mm, 4394 mm], [591 mm, 88 mm, 4298 mm], [686 mm, 144 mm, 4234 mm]], d: [[64 mm, 64 mm, 68 mm], [64 mm, 64 mm, 64 mm], 16 mm]),
+      limb([[439 mm, -16 mm, 4394 mm], [583 mm, -96 mm, 4298 mm], [670 mm, -160 mm, 4226 mm]], d: [[64 mm, 64 mm, 68 mm], [64 mm, 64 mm, 64 mm], 16 mm])
+    ], turn: [0, 0, 178.8 deg], spin: 5, blend: 24 mm),
+    group([
+      limb([[0, 0, 4848 mm], [296 mm, 0, 4705 mm], [591 mm, 0, 4536 mm], [845 mm, 0, 4468 mm]], d: [[169 mm, 135 mm, 135 mm], [169 mm, 203 mm, 144 mm], [135 mm, 144 mm, 101 mm], [38 mm, 25 mm, 25 mm]]),
+      limb([[253 mm, 17 mm, 4713 mm], [439 mm, 144 mm, 4586 mm], [558 mm, 228 mm, 4477 mm]], d: [[84 mm, 84 mm, 84 mm], [84 mm, 84 mm, 84 mm], 21 mm]),
+      limb([[253 mm, -17 mm, 4713 mm], [422 mm, -152 mm, 4586 mm], [532 mm, -245 mm, 4485 mm]], d: [[84 mm, 84 mm, 84 mm], [84 mm, 84 mm, 84 mm], 21 mm]),
+      limb([[465 mm, 17 mm, 4603 mm], [625 mm, 93 mm, 4502 mm], [727 mm, 152 mm, 4434 mm]], d: [[68 mm, 68 mm, 72 mm], [68 mm, 68 mm, 68 mm], 17 mm]),
+      limb([[465 mm, -17 mm, 4603 mm], [617 mm, -101 mm, 4502 mm], [710 mm, -169 mm, 4426 mm]], d: [[68 mm, 68 mm, 72 mm], [68 mm, 68 mm, 68 mm], 17 mm])
+    ], turn: [0, 0, 16.8 deg], spin: 5, blend: 25 mm),
+    group([
+      limb([[0, 0, 4885 mm], [248 mm, 0, 4764 mm], [497 mm, 0, 4622 mm], [710 mm, 0, 4565 mm]], d: [[142 mm, 114 mm, 114 mm], [142 mm, 170 mm, 121 mm], [114 mm, 121 mm, 85 mm], [32 mm, 21 mm, 21 mm]]),
+      limb([[213 mm, 14 mm, 4771 mm], [369 mm, 121 mm, 4665 mm], [468 mm, 192 mm, 4572 mm]], d: [[71 mm, 71 mm, 71 mm], [71 mm, 71 mm, 71 mm], 18 mm]),
+      limb([[213 mm, -14 mm, 4771 mm], [355 mm, -128 mm, 4665 mm], [447 mm, -206 mm, 4579 mm]], d: [[71 mm, 71 mm, 71 mm], [71 mm, 71 mm, 71 mm], 18 mm]),
+      limb([[390 mm, 14 mm, 4679 mm], [525 mm, 78 mm, 4594 mm], [610 mm, 128 mm, 4537 mm]], d: [[57 mm, 57 mm, 60 mm], [57 mm, 57 mm, 57 mm], 14 mm]),
+      limb([[390 mm, -14 mm, 4679 mm], [518 mm, -85 mm, 4594 mm], [596 mm, -142 mm, 4530 mm]], d: [[57 mm, 57 mm, 60 mm], [57 mm, 57 mm, 57 mm], 14 mm])
+    ], turn: [0, 0, 52.8 deg], spin: 5, blend: 21 mm),
+    group([
+      limb([[0, 0, 5086 mm], [248 mm, 0, 4966 mm], [495 mm, 0, 4824 mm], [707 mm, 0, 4768 mm]], d: [[141 mm, 113 mm, 113 mm], [141 mm, 170 mm, 120 mm], [113 mm, 120 mm, 85 mm], [32 mm, 21 mm, 21 mm]]),
+      limb([[212 mm, 14 mm, 4973 mm], [368 mm, 120 mm, 4867 mm], [467 mm, 191 mm, 4775 mm]], d: [[71 mm, 71 mm, 71 mm], [71 mm, 71 mm, 71 mm], 18 mm]),
+      limb([[212 mm, -14 mm, 4973 mm], [354 mm, -127 mm, 4867 mm], [446 mm, -205 mm, 4782 mm]], d: [[71 mm, 71 mm, 71 mm], [71 mm, 71 mm, 71 mm], 18 mm]),
+      limb([[389 mm, 14 mm, 4881 mm], [523 mm, 78 mm, 4796 mm], [608 mm, 127 mm, 4740 mm]], d: [[57 mm, 57 mm, 60 mm], [57 mm, 57 mm, 57 mm], 14 mm]),
+      limb([[389 mm, -14 mm, 4881 mm], [516 mm, -85 mm, 4796 mm], [594 mm, -141 mm, 4733 mm]], d: [[57 mm, 57 mm, 60 mm], [57 mm, 57 mm, 57 mm], 14 mm])
+    ], turn: [0, 0, 104.3 deg], spin: 5, blend: 21 mm),
+    group([
+      limb([[0, 0, 5117 mm], [208 mm, 0, 5016 mm], [416 mm, 0, 4897 mm], [594 mm, 0, 4849 mm]], d: [[119 mm, 95 mm, 95 mm], [119 mm, 143 mm, 101 mm], [95 mm, 101 mm, 71 mm], [27 mm, 18 mm, 18 mm]]),
+      limb([[178 mm, 12 mm, 5022 mm], [309 mm, 101 mm, 4932 mm], [392 mm, 160 mm, 4855 mm]], d: [[59 mm, 59 mm, 59 mm], [59 mm, 59 mm, 59 mm], 15 mm]),
+      limb([[178 mm, -12 mm, 5022 mm], [297 mm, -107 mm, 4932 mm], [374 mm, -172 mm, 4861 mm]], d: [[59 mm, 59 mm, 59 mm], [59 mm, 59 mm, 59 mm], 15 mm]),
+      limb([[327 mm, 12 mm, 4944 mm], [440 mm, 65 mm, 4873 mm], [511 mm, 107 mm, 4825 mm]], d: [[48 mm, 48 mm, 51 mm], [48 mm, 48 mm, 48 mm], 12 mm]),
+      limb([[327 mm, -12 mm, 4944 mm], [434 mm, -71 mm, 4873 mm], [499 mm, -119 mm, 4820 mm]], d: [[48 mm, 48 mm, 51 mm], [48 mm, 48 mm, 48 mm], 12 mm])
+    ], turn: [0, 0, 140.3 deg], spin: 5, blend: 18 mm),
+    group([
+      limb([[0, 0, 5301 mm], [193 mm, 0, 5207 mm], [387 mm, 0, 5097 mm], [552 mm, 0, 5053 mm]], d: [[110 mm, 88 mm, 88 mm], [110 mm, 133 mm, 94 mm], [88 mm, 94 mm, 66 mm], [25 mm, 17 mm, 17 mm]]),
+      limb([[166 mm, 11 mm, 5213 mm], [287 mm, 94 mm, 5130 mm], [364 mm, 149 mm, 5058 mm]], d: [[55 mm, 55 mm, 55 mm], [55 mm, 55 mm, 55 mm], 14 mm]),
+      limb([[166 mm, -11 mm, 5213 mm], [276 mm, -99 mm, 5130 mm], [348 mm, -160 mm, 5064 mm]], d: [[55 mm, 55 mm, 55 mm], [55 mm, 55 mm, 55 mm], 14 mm]),
+      limb([[304 mm, 11 mm, 5141 mm], [409 mm, 61 mm, 5075 mm], [475 mm, 99 mm, 5030 mm]], d: [[44 mm, 44 mm, 47 mm], [44 mm, 44 mm, 44 mm], 11 mm]),
+      limb([[304 mm, -11 mm, 5141 mm], [403 mm, -66 mm, 5075 mm], [464 mm, -110 mm, 5025 mm]], d: [[44 mm, 44 mm, 47 mm], [44 mm, 44 mm, 44 mm], 11 mm])
+    ], turn: [0, 0, 42.4 deg], spin: 5, blend: 17 mm),
+    group([
+      limb([[0, 0, 5325 mm], [162 mm, 0, 5246 mm], [325 mm, 0, 5153 mm], [464 mm, 0, 5116 mm]], d: [[93 mm, 74 mm, 74 mm], [93 mm, 111 mm, 79 mm], [74 mm, 79 mm, 56 mm], [21 mm, 14 mm, 14 mm]]),
+      limb([[139 mm, 9 mm, 5251 mm], [241 mm, 79 mm, 5181 mm], [306 mm, 125 mm, 5121 mm]], d: [[46 mm, 46 mm, 46 mm], [46 mm, 46 mm, 46 mm], 12 mm]),
+      limb([[139 mm, -9 mm, 5251 mm], [232 mm, -83 mm, 5181 mm], [292 mm, -135 mm, 5125 mm]], d: [[46 mm, 46 mm, 46 mm], [46 mm, 46 mm, 46 mm], 12 mm]),
+      limb([[255 mm, 9 mm, 5190 mm], [343 mm, 51 mm, 5135 mm], [399 mm, 83 mm, 5098 mm]], d: [[37 mm, 37 mm, 39 mm], [37 mm, 37 mm, 37 mm], 9 mm]),
+      limb([[255 mm, -9 mm, 5190 mm], [339 mm, -56 mm, 5135 mm], [390 mm, -93 mm, 5093 mm]], d: [[37 mm, 37 mm, 39 mm], [37 mm, 37 mm, 37 mm], 9 mm])
+    ], turn: [0, 0, 78.4 deg], spin: 5, blend: 14 mm),
+    group([
+      limb([[0, 0, 5507 mm], [158 mm, 0, 5431 mm], [316 mm, 0, 5340 mm], [451 mm, 0, 5304 mm]], d: [[90 mm, 72 mm, 72 mm], [90 mm, 108 mm, 77 mm], [72 mm, 77 mm, 54 mm], [20 mm, 14 mm, 14 mm]]),
+      limb([[135 mm, 9 mm, 5435 mm], [235 mm, 77 mm, 5367 mm], [298 mm, 122 mm, 5309 mm]], d: [[45 mm, 45 mm, 45 mm], [45 mm, 45 mm, 45 mm], 11 mm]),
+      limb([[135 mm, -9 mm, 5435 mm], [226 mm, -81 mm, 5367 mm], [284 mm, -131 mm, 5313 mm]], d: [[45 mm, 45 mm, 45 mm], [45 mm, 45 mm, 45 mm], 11 mm]),
+      limb([[248 mm, 9 mm, 5376 mm], [334 mm, 50 mm, 5322 mm], [388 mm, 81 mm, 5286 mm]], d: [[36 mm, 36 mm, 38 mm], [36 mm, 36 mm, 36 mm], 9 mm]),
+      limb([[248 mm, -9 mm, 5376 mm], [330 mm, -54 mm, 5322 mm], [379 mm, -90 mm, 5282 mm]], d: [[36 mm, 36 mm, 38 mm], [36 mm, 36 mm, 36 mm], 9 mm])
+    ], turn: [0, 0, 293.8 deg], spin: 5, blend: 14 mm),
+    group([
+      limb([[0, 0, 5527 mm], [133 mm, 0, 5462 mm], [265 mm, 0, 5386 mm], [379 mm, 0, 5356 mm]], d: [[76 mm, 61 mm, 61 mm], [76 mm, 91 mm, 64 mm], [61 mm, 64 mm, 46 mm], [17 mm, 11 mm, 11 mm]]),
+      limb([[114 mm, 8 mm, 5466 mm], [197 mm, 64 mm, 5409 mm], [250 mm, 102 mm, 5360 mm]], d: [[38 mm, 38 mm, 38 mm], [38 mm, 38 mm, 38 mm], 9 mm]),
+      limb([[114 mm, -8 mm, 5466 mm], [190 mm, -68 mm, 5409 mm], [239 mm, -110 mm, 5364 mm]], d: [[38 mm, 38 mm, 38 mm], [38 mm, 38 mm, 38 mm], 9 mm]),
+      limb([[209 mm, 8 mm, 5417 mm], [281 mm, 42 mm, 5371 mm], [326 mm, 68 mm, 5341 mm]], d: [[30 mm, 30 mm, 32 mm], [30 mm, 30 mm, 30 mm], 8 mm]),
+      limb([[209 mm, -8 mm, 5417 mm], [277 mm, -46 mm, 5371 mm], [319 mm, -76 mm, 5337 mm]], d: [[30 mm, 30 mm, 32 mm], [30 mm, 30 mm, 30 mm], 8 mm])
+    ], turn: [0, 0, 329.8 deg], spin: 5, blend: 11 mm),
+    group([
+      limb([[0, 0, 5693 mm], [121 mm, 0, 5634 mm], [243 mm, 0, 5565 mm], [347 mm, 0, 5537 mm]], d: [[69 mm, 55 mm, 55 mm], [69 mm, 83 mm, 59 mm], [55 mm, 59 mm, 42 mm], [16 mm, 10 mm, 10 mm]]),
+      limb([[104 mm, 7 mm, 5638 mm], [180 mm, 59 mm, 5586 mm], [229 mm, 94 mm, 5541 mm]], d: [[35 mm, 35 mm, 35 mm], [35 mm, 35 mm, 35 mm], 9 mm]),
+      limb([[104 mm, -7 mm, 5638 mm], [173 mm, -62 mm, 5586 mm], [218 mm, -101 mm, 5544 mm]], d: [[35 mm, 35 mm, 35 mm], [35 mm, 35 mm, 35 mm], 9 mm]),
+      limb([[191 mm, 7 mm, 5593 mm], [256 mm, 38 mm, 5551 mm], [298 mm, 62 mm, 5523 mm]], d: [[28 mm, 28 mm, 29 mm], [28 mm, 28 mm, 28 mm], 7 mm]),
+      limb([[191 mm, -7 mm, 5593 mm], [253 mm, -42 mm, 5551 mm], [291 mm, -69 mm, 5520 mm]], d: [[28 mm, 28 mm, 29 mm], [28 mm, 28 mm, 28 mm], 7 mm])
+    ], turn: [0, 0, 209.4 deg], spin: 4, blend: 10 mm),
+    group([
+      limb([[0, 0, 5708 mm], [102 mm, 0, 5659 mm], [204 mm, 0, 5600 mm], [291 mm, 0, 5577 mm]], d: [[58 mm, 47 mm, 47 mm], [58 mm, 70 mm, 49 mm], [47 mm, 49 mm, 35 mm], [13 mm, 9 mm, 9 mm]]),
+      limb([[87 mm, 6 mm, 5662 mm], [151 mm, 49 mm, 5618 mm], [192 mm, 79 mm, 5580 mm]], d: [[29 mm, 29 mm, 29 mm], [29 mm, 29 mm, 29 mm], 7 mm]),
+      limb([[87 mm, -6 mm, 5662 mm], [146 mm, -52 mm, 5618 mm], [183 mm, -84 mm, 5583 mm]], d: [[29 mm, 29 mm, 29 mm], [29 mm, 29 mm, 29 mm], 7 mm]),
+      limb([[160 mm, 6 mm, 5624 mm], [215 mm, 32 mm, 5589 mm], [250 mm, 52 mm, 5566 mm]], d: [[23 mm, 23 mm, 25 mm], [23 mm, 23 mm, 23 mm], 6 mm]),
+      limb([[160 mm, -6 mm, 5624 mm], [213 mm, -35 mm, 5589 mm], [245 mm, -58 mm, 5563 mm]], d: [[23 mm, 23 mm, 25 mm], [23 mm, 23 mm, 23 mm], 6 mm])
+    ], turn: [0, 0, 254.4 deg], spin: 4, blend: 9 mm),
+    group([
+      limb([[0, 0, 5864 mm], [91 mm, 0, 5819 mm], [183 mm, 0, 5767 mm], [261 mm, 0, 5746 mm]], d: [[52 mm, 42 mm, 42 mm], [52 mm, 63 mm, 44 mm], [42 mm, 44 mm, 31 mm], [12 mm, 8 mm, 8 mm]]),
+      limb([[78 mm, 5 mm, 5822 mm], [136 mm, 44 mm, 5783 mm], [172 mm, 70 mm, 5749 mm]], d: [[26 mm, 26 mm, 26 mm], [26 mm, 26 mm, 26 mm], 7 mm]),
+      limb([[78 mm, -5 mm, 5822 mm], [130 mm, -47 mm, 5783 mm], [164 mm, -76 mm, 5751 mm]], d: [[26 mm, 26 mm, 26 mm], [26 mm, 26 mm, 26 mm], 7 mm]),
+      limb([[143 mm, 5 mm, 5788 mm], [193 mm, 29 mm, 5757 mm], [224 mm, 47 mm, 5736 mm]], d: [[21 mm, 21 mm, 22 mm], [21 mm, 21 mm, 21 mm], 5 mm]),
+      limb([[143 mm, -5 mm, 5788 mm], [190 mm, -31 mm, 5757 mm], [219 mm, -52 mm, 5733 mm]], d: [[21 mm, 21 mm, 22 mm], [21 mm, 21 mm, 21 mm], 5 mm])
+    ], turn: [0, 0, 134.1 deg], spin: 4, blend: 8 mm),
+    group([
+      limb([[0, 0, 5875 mm], [77 mm, 0, 5838 mm], [153 mm, 0, 5794 mm], [219 mm, 0, 5776 mm]], d: [[44 mm, 35 mm, 35 mm], [44 mm, 53 mm, 37 mm], [35 mm, 37 mm, 26 mm], [10 mm, 7 mm, 7 mm]]),
+      limb([[66 mm, 4 mm, 5840 mm], [114 mm, 37 mm, 5807 mm], [145 mm, 59 mm, 5778 mm]], d: [[22 mm, 22 mm, 22 mm], [22 mm, 22 mm, 22 mm], 5 mm]),
+      limb([[66 mm, -4 mm, 5840 mm], [110 mm, -39 mm, 5807 mm], [138 mm, -64 mm, 5781 mm]], d: [[22 mm, 22 mm, 22 mm], [22 mm, 22 mm, 22 mm], 5 mm]),
+      limb([[121 mm, 4 mm, 5811 mm], [162 mm, 24 mm, 5785 mm], [188 mm, 39 mm, 5767 mm]], d: [[18 mm, 18 mm, 19 mm], [18 mm, 18 mm, 18 mm], 4 mm]),
+      limb([[121 mm, -4 mm, 5811 mm], [160 mm, -26 mm, 5785 mm], [184 mm, -44 mm, 5765 mm]], d: [[18 mm, 18 mm, 19 mm], [18 mm, 18 mm, 18 mm], 4 mm])
+    ], turn: [0, 0, 179.1 deg], spin: 4, blend: 7 mm),
+    group([
+      limb([[0, 0, 6013 mm], [59 mm, 0, 5984 mm], [118 mm, 0, 5951 mm], [169 mm, 0, 5937 mm]], d: [[34 mm, 27 mm, 27 mm], [34 mm, 40 mm, 29 mm], [27 mm, 29 mm, 20 mm], [8 mm, 5 mm, 5 mm]]),
+      limb([[51 mm, 3 mm, 5986 mm], [88 mm, 29 mm, 5961 mm], [111 mm, 46 mm, 5939 mm]], d: [[17 mm, 17 mm, 17 mm], [17 mm, 17 mm, 17 mm], 4 mm]),
+      limb([[51 mm, -3 mm, 5986 mm], [84 mm, -30 mm, 5961 mm], [106 mm, -49 mm, 5941 mm]], d: [[17 mm, 17 mm, 17 mm], [17 mm, 17 mm, 17 mm], 4 mm]),
+      limb([[93 mm, 3 mm, 5964 mm], [125 mm, 19 mm, 5944 mm], [145 mm, 30 mm, 5930 mm]], d: [[13 mm, 13 mm, 14 mm], [13 mm, 13 mm, 13 mm], 3 mm]),
+      limb([[93 mm, -3 mm, 5964 mm], [123 mm, -20 mm, 5944 mm], [142 mm, -34 mm, 5929 mm]], d: [[13 mm, 13 mm, 14 mm], [13 mm, 13 mm, 13 mm], 3 mm])
+    ], turn: [0, 0, 22.6 deg], spin: 4, blend: 5 mm),
+    group([
+      limb([[0, 0, 6020 mm], [50 mm, 0, 5996 mm], [99 mm, 0, 5968 mm], [142 mm, 0, 5957 mm]], d: [[28 mm, 23 mm, 23 mm], [28 mm, 34 mm, 24 mm], [23 mm, 24 mm, 17 mm], [6 mm, 4 mm, 4 mm]]),
+      limb([[42 mm, 3 mm, 5998 mm], [74 mm, 24 mm, 5976 mm], [93 mm, 38 mm, 5958 mm]], d: [[14 mm, 14 mm, 14 mm], [14 mm, 14 mm, 14 mm], 4 mm]),
+      limb([[42 mm, -3 mm, 5998 mm], [71 mm, -25 mm, 5976 mm], [89 mm, -41 mm, 5959 mm]], d: [[14 mm, 14 mm, 14 mm], [14 mm, 14 mm, 14 mm], 4 mm]),
+      limb([[78 mm, 3 mm, 5979 mm], [105 mm, 16 mm, 5962 mm], [122 mm, 25 mm, 5951 mm]], d: [[11 mm, 11 mm, 12 mm], [11 mm, 11 mm, 11 mm], 3 mm]),
+      limb([[78 mm, -3 mm, 5979 mm], [103 mm, -17 mm, 5962 mm], [119 mm, -28 mm, 5949 mm]], d: [[11 mm, 11 mm, 12 mm], [11 mm, 11 mm, 11 mm], 3 mm])
+    ], turn: [0, 0, 67.6 deg], spin: 4, blend: 4 mm),
+    // Room for the trunk.
+    cut(limb([[0, 0, -76.2 mm], [0, 0, 190.5 mm], [0, 0, 1016 mm]], d: [527.1 mm, 342.9 mm, 304.8 mm]))
+  ], blend: 67.5 mm, detail: 31 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

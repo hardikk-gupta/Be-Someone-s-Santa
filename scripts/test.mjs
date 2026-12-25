@@ -6,7 +6,8 @@ const DB=localDb();
 const req=(path,method='GET',body)=>worker.fetch(new Request('https://example.test'+path,{method,headers:{'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined}),{DB});
 let response=await req('/');assert.equal(response.status,200);assert((await response.text()).includes('<base href="/">'));
 for(const p of ['/js/main.js','/js/world.js','/js/store.js','/js/slots.js','/styles.css','/vendor/three/three.module.min.js','/vendor/fonts/fonts.css','/tex/fir1.webp','/thumb.jpg']){response=await req(p);assert.equal(response.status,200,p);assert((await response.arrayBuffer()).byteLength>100,p);}
-response=await req('/models/cast.glb');assert.equal(response.status,200);const glb=Buffer.from(await response.arrayBuffer());assert.equal(glb.subarray(0,4).toString(),'glTF');const json=JSON.parse(glb.subarray(20,20+glb.readUInt32LE(12)).toString());assert(json.nodes.some(n=>n.name==='santa'));assert(json.meshes.length>50);
+for(const [model,groups] of Object.entries({set:['tree','cabin','spruce','mountain','lantern','log','drifts'],cast:['sleigh','deer','sack','presents','giftbow','santahead','harness'],santa:['santa','head','body']})){response=await req('/models/'+model+'.glb');assert.equal(response.status,200);const b=Buffer.from(await response.arrayBuffer());assert.equal(b.subarray(0,4).toString(),'glTF');const g=JSON.parse(b.subarray(20,20+b.readUInt32LE(12)).toString());for(const name of groups)assert(g.nodes.some(n=>n.name===name),model+': '+name);assert(g.meshes.length>20);}
+for(const p of ['/js/build.js','/js/boughs.js'])assert.equal((await req(p)).status,200);
 assert.equal(new Set(branchSlots().map(s=>s.id)).size,120);
 const fortune="Good things are waiting to meet you. Here's to days that feel wildly alive, unexpectedly kind and beautifully yours.";
 const oldid=crypto.randomUUID(),oldtoken=crypto.randomUUID().replaceAll('-','');

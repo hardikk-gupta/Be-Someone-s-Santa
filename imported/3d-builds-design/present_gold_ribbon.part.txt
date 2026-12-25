@@ -1,0 +1,17 @@
+partdown 3
+part "Gold present ribbon" {
+  material "Satin" (density: 900 kg/m3)
+  color "#b3121d"
+  made by cut then sew
+
+  // Crossed bands and a small round bow.
+  sketch bands_plan on xy(522 mm) { bands = turn(rect(186 mm, 34 mm) + rect(34 mm, 166 mm), 14 deg) }
+  bands = extrude(bands_plan, 134 mm)
+  bow = sculpt([
+    group([limb([[0, 0, 658 mm], [50 mm, 0, 698 mm], [84 mm, 0, 682 mm], [50 mm, 0, 660 mm], [0, 0, 658 mm]], d: [[8 mm, 20 mm, 8 mm], [7 mm, 36 mm, 7 mm], [7 mm, 38 mm, 7 mm], [7 mm, 36 mm, 7 mm], [8 mm, 20 mm, 8 mm]])], spin: 5),
+    ball([0, 0, 670 mm], d: 32 mm)
+  ], blend: 3 mm, detail: 1.8 mm)
+  box = cut(import: "present_gold.part")
+
+  frame base = place(origin: [195 mm, 500 mm, 0], z: [0, 0, 1])
+}

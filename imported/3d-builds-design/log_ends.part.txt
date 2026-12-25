@@ -1,0 +1,18 @@
+partdown 3
+part "Log seat cut ends" {
+  material "Oak" (density: 700 kg/m3)
+  color "#d9b483"
+  made by saw
+
+  // Pale sawn ends with growth rings.
+  sketch right_plan on yz(500 mm) { face = circle(r: 196 mm, center: [0, 214 mm]) }
+  right_end = extrude(right_plan, 6 mm)
+  sketch left_plan on yz(-506 mm) { face = circle(r: 196 mm, center: [0, 214 mm]) }
+  left_end = extrude(left_plan, 6 mm)
+  sketch ring_plan on yz(506 mm) { rings = circle(r: 160 mm, center: [2 mm, 216 mm]) - circle(r: 154 mm, center: [2 mm, 216 mm]) + (circle(r: 122 mm, center: [4 mm, 218 mm]) - circle(r: 116 mm, center: [4 mm, 218 mm])) + (circle(r: 82 mm, center: [6 mm, 220 mm]) - circle(r: 76 mm, center: [6 mm, 220 mm])) + (circle(r: 40 mm, center: [8 mm, 222 mm]) - circle(r: 34 mm, center: [8 mm, 222 mm])) }
+  right_rings = cut(ring_plan, depth: 2.5 mm)
+  sketch left_ring_plan on yz(-506 mm) { rings = circle(r: 160 mm, center: [2 mm, 216 mm]) - circle(r: 154 mm, center: [2 mm, 216 mm]) + (circle(r: 122 mm, center: [4 mm, 218 mm]) - circle(r: 116 mm, center: [4 mm, 218 mm])) + (circle(r: 82 mm, center: [6 mm, 220 mm]) - circle(r: 76 mm, center: [6 mm, 220 mm])) + (circle(r: 40 mm, center: [8 mm, 222 mm]) - circle(r: 34 mm, center: [8 mm, 222 mm])) }
+  left_rings = cut(left_ring_plan, depth: 2.5 mm, from: -2.5 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

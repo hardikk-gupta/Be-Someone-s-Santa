@@ -1,0 +1,26 @@
+partdown 3
+part "Santa eyebrows" {
+  material "Wool" (density: 300 kg/m3)
+  color "#fdfcf8"
+  made by "3D sculpting" then coat
+  or made by cast then coat
+
+  // Bushy white brows, lifted in delight.
+  brows = sculpt([
+      limb([[19 mm, -138.9 mm, 56 mm], [38.1 mm, -146.7 mm, 66.1 mm], [60.5 mm, -138.9 mm, 68.3 mm], [82.9 mm, -116.5 mm, 58.2 mm]], d: [5.6 mm, 8.4 mm, 7.8 mm, 2.2 mm]),
+      limb([[19.9 mm, -138.4 mm, 57.1 mm], [39 mm, -145.8 mm, 67.2 mm], [61.6 mm, -137.5 mm, 68.8 mm], [84 mm, -115.1 mm, 57.3 mm]], d: [5.6 mm, 8.4 mm, 7.8 mm, 2.2 mm]),
+      limb([[20.8 mm, -138 mm, 58.2 mm], [39.9 mm, -144.9 mm, 68.3 mm], [62.7 mm, -136.2 mm, 69.2 mm], [85.1 mm, -113.8 mm, 56.4 mm]], d: [5.6 mm, 8.4 mm, 7.8 mm, 2.2 mm]),
+      limb([[21.7 mm, -137.5 mm, 59.4 mm], [40.8 mm, -144 mm, 69.4 mm], [63.8 mm, -134.8 mm, 69.7 mm], [86.2 mm, -112.4 mm, 55.6 mm]], d: [5.6 mm, 8.4 mm, 7.8 mm, 2.2 mm]),
+      limb([[22.6 mm, -137.1 mm, 60.5 mm], [41.7 mm, -143.1 mm, 70.6 mm], [65 mm, -133.5 mm, 70.1 mm], [87.4 mm, -111.1 mm, 54.7 mm]], d: [5.6 mm, 8.4 mm, 7.8 mm, 2.2 mm]),
+      limb([[23.5 mm, -136.6 mm, 61.6 mm], [42.6 mm, -142.2 mm, 71.7 mm], [66.1 mm, -132.2 mm, 70.6 mm], [88.5 mm, -109.8 mm, 53.8 mm]], d: [5.6 mm, 8.4 mm, 7.8 mm, 2.2 mm]),
+      limb([[-19 mm, -138.9 mm, 56 mm], [-38.1 mm, -146.7 mm, 66.1 mm], [-60.5 mm, -138.9 mm, 68.3 mm], [-82.9 mm, -116.5 mm, 58.2 mm]], d: [5.6 mm, 8.4 mm, 7.8 mm, 2.2 mm]),
+      limb([[-19.9 mm, -138.4 mm, 57.1 mm], [-39 mm, -145.8 mm, 67.2 mm], [-61.6 mm, -137.5 mm, 68.8 mm], [-84 mm, -115.1 mm, 57.3 mm]], d: [5.6 mm, 8.4 mm, 7.8 mm, 2.2 mm]),
+      limb([[-20.8 mm, -138 mm, 58.2 mm], [-39.9 mm, -144.9 mm, 68.3 mm], [-62.7 mm, -136.2 mm, 69.2 mm], [-85.1 mm, -113.8 mm, 56.4 mm]], d: [5.6 mm, 8.4 mm, 7.8 mm, 2.2 mm]),
+      limb([[-21.7 mm, -137.5 mm, 59.4 mm], [-40.8 mm, -144 mm, 69.4 mm], [-63.8 mm, -134.8 mm, 69.7 mm], [-86.2 mm, -112.4 mm, 55.6 mm]], d: [5.6 mm, 8.4 mm, 7.8 mm, 2.2 mm]),
+      limb([[-22.6 mm, -137.1 mm, 60.5 mm], [-41.7 mm, -143.1 mm, 70.6 mm], [-65 mm, -133.5 mm, 70.1 mm], [-87.4 mm, -111.1 mm, 54.7 mm]], d: [5.6 mm, 8.4 mm, 7.8 mm, 2.2 mm]),
+      limb([[-23.5 mm, -136.6 mm, 61.6 mm], [-42.6 mm, -142.2 mm, 71.7 mm], [-66.1 mm, -132.2 mm, 70.6 mm], [-88.5 mm, -109.8 mm, 53.8 mm]], d: [5.6 mm, 8.4 mm, 7.8 mm, 2.2 mm])
+  ], blend: 2.2 mm, detail: 1.1 mm)
+  fit_face = cut(import: "santa_face.part")
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

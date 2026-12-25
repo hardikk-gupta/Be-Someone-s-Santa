@@ -1,0 +1,13 @@
+partdown 3
+part "Gift ribbon" {
+  material "Satin" (density: 900 kg/m3)
+  color "#c0141f"
+  made by cut then sew
+
+  // Two bands of red satin cross under the box and climb its four sides.
+  sketch wrap_plan on xy { cross = rect(356 mm, 54 mm) + rect(54 mm, 356 mm) - rect(352 mm, 352 mm, corner: 7 mm) }
+  bands = extrude(wrap_plan, 288 mm)
+
+  // Everything in the gift shares one origin, on the ground under its middle.
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,26 @@
+partdown 3
+part "Sleigh runners" {
+  material "1018 steel"
+  color "#caa04a"
+  made by bend then weld then coat
+  or made by forge
+
+  // Long runners curl up in front.
+  runner_1 = tube(along: spline([[380 mm, 1010 mm, 92 mm], [380 mm, 900 mm, 40 mm], [380 mm, 600 mm, 31 mm], [380 mm, 0, 31 mm], [380 mm, -600 mm, 31 mm], [380 mm, -900 mm, 50 mm], [380 mm, -1140 mm, 130 mm], [380 mm, -1290 mm, 300 mm], [380 mm, -1310 mm, 500 mm], [380 mm, -1220 mm, 630 mm], [380 mm, -1110 mm, 610 mm], [380 mm, -1085 mm, 520 mm], [380 mm, -1140 mm, 470 mm]]), d: 38 mm)
+  runner_1_left = tube(along: spline([[-380 mm, 1010 mm, 92 mm], [-380 mm, 900 mm, 40 mm], [-380 mm, 600 mm, 31 mm], [-380 mm, 0, 31 mm], [-380 mm, -600 mm, 31 mm], [-380 mm, -900 mm, 50 mm], [-380 mm, -1140 mm, 130 mm], [-380 mm, -1290 mm, 300 mm], [-380 mm, -1310 mm, 500 mm], [-380 mm, -1220 mm, 630 mm], [-380 mm, -1110 mm, 610 mm], [-380 mm, -1085 mm, 520 mm], [-380 mm, -1140 mm, 470 mm]]), d: 38 mm)
+  // Curved stanchions and cross bars carry the body.
+  front_leg = tube(along: spline([[380 mm, -560 mm, 26 mm], [380 mm, -590 mm, 180 mm], [380 mm, -540 mm, 336 mm]]), d: 28 mm)
+  front_leg_left = tube(along: spline([[-380 mm, -560 mm, 26 mm], [-380 mm, -590 mm, 180 mm], [-380 mm, -540 mm, 336 mm]]), d: 28 mm)
+  mid_leg = tube(along: spline([[380 mm, 40 mm, 24 mm], [380 mm, 10 mm, 180 mm], [380 mm, 50 mm, 336 mm]]), d: 28 mm)
+  mid_leg_left = tube(along: spline([[-380 mm, 40 mm, 24 mm], [-380 mm, 10 mm, 180 mm], [-380 mm, 50 mm, 336 mm]]), d: 28 mm)
+  rear_leg = tube(along: spline([[380 mm, 620 mm, 24 mm], [380 mm, 590 mm, 180 mm], [380 mm, 620 mm, 336 mm]]), d: 28 mm)
+  rear_leg_left = tube(along: spline([[-380 mm, 620 mm, 24 mm], [-380 mm, 590 mm, 180 mm], [-380 mm, 620 mm, 336 mm]]), d: 28 mm)
+  front_bar = tube(along: [[-380 mm, -588 mm, 190 mm], [380 mm, -588 mm, 190 mm]], d: 24 mm)
+  rear_bar = tube(along: [[-380 mm, 591 mm, 190 mm], [380 mm, 591 mm, 190 mm]], d: 24 mm)
+  // The curled tips are tied by a bar in front.
+  nose_bar = tube(along: [[-380 mm, -1310 mm, 480 mm], [380 mm, -1310 mm, 480 mm]], d: 26 mm)
+  fit_body = cut(import: "sleigh_body.part")
+
+  // Everything on the sleigh shares one origin, on the ground under its middle, with the front toward -Y.
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,24 @@
+partdown 3
+part "Santa right upper sleeve" {
+  material "Wool" (density: 300 kg/m3)
+  color "#c4161f"
+  made by cut then sew
+  or made by "3D sculpting" then coat
+
+  // The upper arm, held out from the shoulder.
+  upper = sculpt([
+    limb([[-205 mm, 16 mm, 1050 mm], [-270 mm, -8 mm, 998 mm], [-340 mm, -40 mm, 956 mm]], d: [176 mm, 160 mm, 150 mm]),
+    raise(limb([[-250 mm, -110 mm, 1040 mm], [-262 mm, -100 mm, 980 mm], [-250 mm, -70 mm, 920 mm]], d: [4 mm, 8 mm, 4 mm]), by: -8 mm, blend: 22 mm),
+    raise(limb([[-310 mm, -110 mm, 1000 mm], [-322 mm, -110 mm, 950 mm], [-310 mm, -70 mm, 890 mm]], d: [4 mm, 8 mm, 4 mm]), by: 6 mm, blend: 20 mm),
+    // The socket for the elbow.
+    cut(ball([-392 mm, -66 mm, 930 mm], d: 152 mm), blend: 4 mm),
+    cut(limb([[-392 mm, -66 mm, 930 mm], [-436 mm, -104 mm, 1040 mm], [-466 mm, -142 mm, 1140 mm]], d: [152 mm, 142 mm, 126 mm]), blend: 4 mm)
+  ], blend: 20 mm, detail: 3 mm)
+
+  // Every piece of Santa shares one origin, on the ground under the middle of his seat.
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+  // The shoulder axis, facing the front.
+  frame shoulder = place(origin: [-205 mm, 16 mm, 1050 mm], z: [0, -1, 0], x: [1, 0, 0])
+  // The elbow axis: his forearm sways about it when he waves.
+  frame elbow = place(origin: [-392 mm, -66 mm, 930 mm], z: [0, -1, 0], x: [1, 0, 0])
+}

@@ -1,0 +1,16 @@
+partdown 3
+part "Star topper" {
+  material "360 brass"
+  color "#ffcf4a"
+  made by cast then coat
+  or made by "3D printing" then coat
+
+  // A big faceted star on a small gold cone.
+  sketch middle on xz { outline = polygon([[0, 6914.8 mm], [82.3 mm, 6698 mm], [313.8 mm, 6686.7 mm], [133.1 mm, 6541.5 mm], [194 mm, 6317.8 mm], [0, 6444.8 mm], [-194 mm, 6317.8 mm], [-133.1 mm, 6541.5 mm], [-313.8 mm, 6686.7 mm], [-82.3 mm, 6698 mm]]) }
+  front_half = extrude(middle, 82 mm, draft: 48 deg)
+  back_half = extrude(middle, 82 mm, draft: 48 deg, down: true)
+  sketch cone_plan on xz { half = polygon([[0, 6296.8 mm], [62 mm, 6296.8 mm], [26 mm, 6484.8 mm], [0, 6484.8 mm]]) }
+  cone = revolve(cone_plan, axis: y)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

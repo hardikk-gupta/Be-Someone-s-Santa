@@ -1,0 +1,22 @@
+partdown 3
+part "Cabin roof snow" {
+  material "Snow" (density: 200 kg/m3)
+  color "#f7faff"
+  made by "Falling as snow"
+  or made by "3D sculpting" then coat
+
+  // A deep soft quilt of snow over both slopes, sagging over the eaves and the front edge.
+  snow = sculpt([
+    slab(rect(3515.6 mm, 4500 mm, corner: 90 mm), 240 mm, on: xy, round: 200 mm, turn: [0, 40.70 deg, 0], at: [1310 mm, -130 mm, 2959.4 mm]),
+    slab(rect(3515.6 mm, 4500 mm, corner: 90 mm), 240 mm, on: xy, round: 200 mm, turn: [0, -40.70 deg, 0], at: [-1310 mm, -130 mm, 2959.4 mm]),
+    limb([[0, -2420 mm, 4076 mm], [0, 0, 4102 mm], [0, 2160 mm, 4076 mm]], d: [330 mm, 380 mm, 330 mm]),
+    ball([[2607.4 mm, -2330 mm, 1826.2 mm], [-2615 mm, -2330 mm, 1833.8 mm], [2612.6 mm, -2015.7 mm, 1833 mm], [-2581.3 mm, -2015.7 mm, 1815.7 mm], [2621.5 mm, -1701.4 mm, 1822.7 mm], [-2619.6 mm, -1701.4 mm, 1802.3 mm], [2600.6 mm, -1387.1 mm, 1807.4 mm], [-2603.9 mm, -1387.1 mm, 1819.8 mm], [2580.6 mm, -1072.9 mm, 1806.2 mm], [-2592.3 mm, -1072.9 mm, 1832.8 mm], [2613.7 mm, -758.6 mm, 1804.1 mm], [-2615.1 mm, -758.6 mm, 1803.3 mm], [2607.2 mm, -444.3 mm, 1802.8 mm], [-2580.1 mm, -444.3 mm, 1831.1 mm], [2589.2 mm, -130 mm, 1806.2 mm], [-2623.2 mm, -130 mm, 1831.2 mm], [2592.7 mm, 184.3 mm, 1834.5 mm], [-2603.7 mm, 184.3 mm, 1823.8 mm], [2589 mm, 498.6 mm, 1833.8 mm], [-2610.4 mm, 498.6 mm, 1834.7 mm], [2619.3 mm, 812.9 mm, 1809.4 mm], [-2595.9 mm, 812.9 mm, 1804.3 mm], [2586.4 mm, 1127.1 mm, 1800.5 mm], [-2593.3 mm, 1127.1 mm, 1820.9 mm], [2580.1 mm, 1441.4 mm, 1823.8 mm], [-2594.9 mm, 1441.4 mm, 1809.8 mm], [2616 mm, 1755.7 mm, 1816.3 mm], [-2593.9 mm, 1755.7 mm, 1816.3 mm], [2611 mm, 2070 mm, 1800.2 mm], [-2622.9 mm, 2070 mm, 1798.9 mm]], d: [280 mm, 340 mm, 230 mm]),
+    ball([[-2500 mm, -2437.5 mm, 1935.7 mm], [-2222.2 mm, -2453.6 mm, 2172.9 mm], [-1944.4 mm, -2445.9 mm, 2406 mm], [-1666.7 mm, -2453.8 mm, 2630 mm], [-1388.9 mm, -2450 mm, 2894.3 mm], [-1111.1 mm, -2449.7 mm, 3127.6 mm], [-833.3 mm, -2433.5 mm, 3371.7 mm], [-555.6 mm, -2446.4 mm, 3594.2 mm], [-277.8 mm, -2442.5 mm, 3844.8 mm], [0, -2451.6 mm, 4083 mm], [277.8 mm, -2436.5 mm, 3847.2 mm], [555.6 mm, -2453.2 mm, 3610.7 mm], [833.3 mm, -2452 mm, 3354.9 mm], [1111.1 mm, -2440.6 mm, 3132.2 mm], [1388.9 mm, -2446.5 mm, 2893.4 mm], [1666.7 mm, -2442 mm, 2637.4 mm], [1944.4 mm, -2447 mm, 2394.7 mm], [2222.2 mm, -2452.3 mm, 2155.1 mm], [2500 mm, -2438.8 mm, 1939.9 mm]], d: [340 mm, 150 mm, 230 mm]),
+    raise(ball([0, 0, 3906 mm], d: [7000 mm, 6000 mm, 6000 mm]), by: 12 mm, rough: 240 mm)
+  ], blend: 130 mm, detail: 28 mm)
+  fit_roof = cut(import: "cabin_roof.part")
+  fit_chimney = cut(import: "cabin_chimney.part")
+
+  // Every piece of the cabin shares one origin, on the ground under its middle, with the front toward -Y.
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

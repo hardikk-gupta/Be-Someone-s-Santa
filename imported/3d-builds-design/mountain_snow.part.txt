@@ -1,0 +1,14 @@
+partdown 3
+part "Mountain snow" {
+  material "Snow" (density: 200 kg/m3)
+  color "#e6eefa"
+  made by "Falling as snow"
+  or made by "3D sculpting" then coat
+
+  // Snow lies in the gullies and on the gentler slopes, and leaves the steep ribs of rock bare.
+  snow = import("mountain_snow.stl")
+  fit_rock = cut(import: "mountain_rock.part")
+  fit_ground = cut(import: "snow_ground.part")
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

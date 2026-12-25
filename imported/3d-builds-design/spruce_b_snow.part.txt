@@ -1,0 +1,13 @@
+partdown 3
+part "Broad spruce snow" {
+  material "Snow" (density: 200 kg/m3)
+  color "#f4f8ff"
+  made by "Falling as snow"
+  or made by "3D sculpting" then coat
+
+  param size: ratio = 0.76 in 0.3..1.2 "Size against the tall spruce"
+  // The tall spruce at a smaller size.
+  copy = import("spruce_a_snow.part", scale: size)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,21 @@
+partdown 3
+part "Cabin roof" {
+  material "Pine" (density: 480 kg/m3)
+  color "#5b3b26"
+  made by saw
+  or made by cnc_router
+
+  // Heavy boards on both slopes, reaching out over the front.
+  sketch roof_plan on xz(-2220 mm) { boards = polygon([[-2620 mm, 1652.8 mm], [0, 3906 mm], [2620 mm, 1652.8 mm], [2620 mm, 1762.8 mm], [0, 4016 mm], [-2620 mm, 1762.8 mm]]) }
+  roof = extrude(roof_plan, 4640 mm)
+  // Carved barge boards along the front edge.
+  sketch barge_plan on xz(2420 mm) { barge = polygon([[-2640 mm, 1515.6 mm], [0, 3786 mm], [2640 mm, 1515.6 mm], [2640 mm, 1785.6 mm], [0, 4056 mm], [-2640 mm, 1785.6 mm]]) }
+  barge = extrude(barge_plan, 60 mm)
+  // Log purlins poke out under the front gable.
+  sketch purlin_plan on xz(1500 mm) { purlins = circle(d: 170 mm, center: [0, 3806 mm]) + circle(d: 170 mm, center: [-1100 mm, 2844 mm]) + circle(d: 170 mm, center: [1100 mm, 2844 mm]) }
+  purlins = extrude(purlin_plan, 960 mm)
+  fit_logs = cut(import: "cabin_logs.part")
+
+  // Every piece of the cabin shares one origin, on the ground under its middle, with the front toward -Y.
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

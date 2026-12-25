@@ -1,0 +1,14 @@
+partdown 3
+part "Gift tag" {
+  material "Cotton paper" (density: 700 kg/m3)
+  color "#fff8e6"
+  made by papercraft
+  or made by laser
+
+  // A small tag for a name leans on the front of the lid's ribbon.
+  sketch tag_plan on xz(176 mm) { tag = rect(92 mm, 54 mm, center: [84 mm, 257 mm], corner: 5 mm, turn: -8 deg) - circle(d: 8 mm, center: [48 mm, 276 mm]) }
+  tag = extrude(tag_plan, 3 mm)
+
+  // Everything in the gift shares one origin, on the ground under its middle.
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,13 @@
+partdown 3
+part "Santa smile" {
+  material "Painted resin" (density: 1200 kg/m3)
+  color "#fffdf6"
+  made by "3D sculpting" then coat
+  or made by cast then coat
+
+  // A clean row of upper teeth.
+  smile = sculpt([limb([[-34.7 mm, -121 mm, -59.4 mm], [0, -133.3 mm, -65 mm], [34.7 mm, -121 mm, -59.4 mm]], d: [[5.6 mm, 10.1 mm, 6.7 mm], [10.1 mm, 11.2 mm, 13.4 mm], [5.6 mm, 10.1 mm, 6.7 mm]])], blend: 0, detail: 0.9 mm)
+  fit_face = cut(import: "santa_face.part")
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

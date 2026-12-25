@@ -1,0 +1,13 @@
+partdown 3
+part "Green present ribbon" {
+  material "Satin" (density: 900 kg/m3)
+  color "#d9a83c"
+  made by cut then sew
+
+  // Crossed bands.
+  sketch bands_plan on xy(368 mm) { bands = turn(rect(286 mm, 34 mm) + rect(34 mm, 196 mm), -5 deg) }
+  bands = extrude(bands_plan, 154 mm)
+  box = cut(import: "present_green.part")
+
+  frame base = place(origin: [195 mm, 500 mm, 0], z: [0, 0, 1])
+}
