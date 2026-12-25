@@ -41,3 +41,7 @@ For persistent gifts and ornaments, create a D1 database under your Cloudflare a
 - CLOUDFLARE_API_TOKEN (scoped to D1 Write for the relevant account)
 
 See https://developers.cloudflare.com/d1/cli-commands/ and https://developers.cloudflare.com/api/d1/methods/query/. Without the environment variables, the visual experience still loads, but saving gifts and ornaments returns a clear database-unavailable error. A Vercel deployment is separate from the private ChatGPT Site's managed D1 database; its records do not automatically migrate.
+
+### Shared ChatGPT Sites database
+
+Instead of making a fresh D1 database, you can connect this Vercel frontend to the existing managed Site. Configure `SANTA_SITES_ORIGIN` and the existing Site service credential in Vercel as server-only sensitive environment variables. The backend forwards only the documented gift, tree, ornament and report endpoints to that fixed Site origin, keeps credentials out of client responses, preserves per-visitor cookies, and checks POST origins. This option takes precedence over the independent D1 REST configuration. The Site remains privately hosted; its public experience endpoints are exposed only through the selected Vercel frontend. Do not add these environment values to Git.
