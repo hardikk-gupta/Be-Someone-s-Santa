@@ -9,7 +9,7 @@ const $ = id => document.getElementById(id), dock = $('dock'), still = matchMedi
 const say = t => { $('live').textContent = ''; setTimeout(() => $('live').textContent = t, 60); };
 const later = (f, ms) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => f(...a), ms); }; };
 
-let world = null, flat = null, stage = 'arrival', cardPreparing = false, wantSkip = false, tagged = null, busy = false, previewing = false;
+let world = null, flat = null, stage = 'arrival', wantSkip = false, tagged = null, busy = false, previewing = false;
 let mine = defaultGift(), shown = mine, made = null;                    // mine = the card this visitor received
 const draft = { to: '', wish: '', from: '', anon: true, style: 'north', fortune: 0, ...keep.get('draft', 'sessionStorage') };
 const orn = { key: crypto.randomUUID(), shape: 'bauble', finish: 'metallic', color: 'gold', name: '', ...keep.get('ornament', 'sessionStorage') };
@@ -34,17 +34,17 @@ new ResizeObserver(frame).observe(dock); addEventListener('resize', () => { powd
 dock.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) go(b.dataset.go); });
 
 // ---- Arrival and unwrapping ----------------------------------------------
-async function open(g, { replay } = {}) {
+function open(g, { replay } = {}) {
   shown = g; const personal = g.to || g.from || g.wish || decodeGift(location.hash);
   $('arriveTitle').textContent = g.to ? `Someone's here for you, ${g.to}.` : "Someone's here for you.";
-  $('giftLine').textContent = personal ? `${signoff(g)}${g.to ? ', for ' + g.to : ''}. Tap the box or pull the ribbon.` : 'Tap the box, pull the ribbon, or use the button.'; $('unwrap').disabled = true;
-  if (!world) { $('unwrap').disabled=false; return; } cardPreparing=true; try{await world.prepareCard(g);} finally {cardPreparing=false;} $('unwrap').disabled=false; world.stage = 'gift';
+  $('giftLine').textContent = personal ? `${signoff(g)}${g.to ? ', for ' + g.to : ''}. Tap the box or pull the ribbon.` : 'Tap the box, pull the ribbon, or use the button.'; $('unwrap').disabled = false;
+  if (!world) return; world.card.print(g); world.stage = 'gift';
   if (replay || (keep.get('arrived', 'sessionStorage') === g.id && !previewing)) { world.settle(); go('gift'); return; }
   keep.set('arrived', g.id, 'sessionStorage'); go('arrival', { quiet: true }); world.arrive(() => { if (stage === 'arrival') go('gift', { quiet: true }); }); if (wantSkip) skip();
 }
-function skip() { if (!world?.ready || cardPreparing || (document.body.classList.contains('scene-loading')&&!flat)) { if (flat) return go('gift'); wantSkip = true; $('skip').textContent = 'Fetching your gift…'; $('skip').disabled = true; return; } wantSkip = false; world.settle(); if (stage === 'arrival') go('gift'); }
+function skip() { if (!world?.ready) { if (flat) return go('gift'); wantSkip = true; $('skip').textContent = 'Fetching your gift…'; $('skip').disabled = true; return; } wantSkip = false; world.settle(); if (stage === 'arrival') go('gift'); }
 function unwrap(pull = 1) {
-  if ($('unwrap').disabled || document.body.classList.contains('scene-loading')) return; $('unwrap').disabled = true; $('giftLine').textContent = 'Here it comes.';
+  if ($('unwrap').disabled) return; $('unwrap').disabled = true; $('giftLine').textContent = 'Here it comes.';
   const done = () => { if (stage !== 'gift') return; keep.set('opened', 1, 'sessionStorage'); go('card'); say(cardWords(shown)); };
   if (world) { $('dock').style.visibility = ''; world.unwrap(pull, done); } else done();
 }
@@ -150,14 +150,14 @@ let giftRoute=0;
 async function route(first) {
  const h=location.hash.slice(1), m=location.pathname.match(/^\/gift\/([a-zA-Z0-9-]{20,80})\/?$/), generation=++giftRoute;
  let g=h.startsWith('gift-')?decodeGift(h):null; previewing=false;
- if(m&&!g){try{const res=await fetch('/api/gifts/'+m[1]);if(!res.ok)throw Error('Gift not found');const x=await res.json();g={id:m[1],to:x.name,from:x.sender,wish:x.wish,anon:x.anonymous,style:STYLES.some(y=>y.id===x.style)?x.style:'north',fortune:Math.max(0,FORTUNES.indexOf(x.fortune))};}catch{if(generation!==giftRoute)return;await open(mine);$('arriveTitle').textContent='This gift could not be opened.';$('giftLine').textContent='Ask the sender to check the link. Here is a gift from us meanwhile.';return;}}
+ if(m&&!g){try{const res=await fetch('/api/gifts/'+m[1]);if(!res.ok)throw Error('Gift not found');const x=await res.json();g={id:m[1],to:x.name,from:x.sender,wish:x.wish,anon:x.anonymous,style:STYLES.some(y=>y.id===x.style)?x.style:'north',fortune:Math.max(0,FORTUNES.indexOf(x.fortune))};}catch{if(generation!==giftRoute)return;open(mine);$('arriveTitle').textContent='This gift could not be opened.';$('giftLine').textContent='Ask the sender to check the link. Here is a gift from us meanwhile.';return;}}
  if(generation!==giftRoute)return;
- if(g){mine=g;await open(g);if(!world&&flat&&stage==='arrival')go('gift');}
+ if(g){mine=g;open(g);if(!world&&flat&&stage==='arrival')go('gift');}
  else if(h==='tree'){shown=mine;go('tree');if(world){world.settle();world.go('tree');world.cut=true;}}
- else if(h.startsWith('gift-')){await open(mine);$('arriveTitle').textContent='That gift link looks cut off.';say('Ask the sender to copy it again. Here is a gift from us meanwhile.');$('giftLine').textContent='Ask the sender to copy it again. Meanwhile, here’s one from us.';}
- else if(first)await open(mine);
+ else if(h.startsWith('gift-')){open(mine);$('arriveTitle').textContent='That gift link looks cut off.';say('Ask the sender to copy it again. Here is a gift from us meanwhile.');$('giftLine').textContent='Ask the sender to copy it again. Meanwhile, here’s one from us.';}
+ else if(first)open(mine);
 }
-async function fallback() { document.body.classList.remove('scene-loading'); if(world)world.paused=true; world = null; $('stage').hidden = $('powder').hidden = true; $('flat').hidden = false; flat = (await import('./flat.js')).start({ gift: () => stage === 'make' ? asGift() : stage === 'shared' ? made : shown, orn, items: () => store.items, face: faceLabel, tag, hang }); $('orbitTools').hidden = true; $('pickBranch').hidden = true; if (stage === 'arrival') { $('skip').disabled = false; await route(true); go(stage === 'tree' ? 'tree' : 'gift'); } else go(stage); }
+async function fallback() { world = null; $('stage').hidden = $('powder').hidden = true; $('flat').hidden = false; flat = (await import('./flat.js')).start({ gift: () => stage === 'make' ? asGift() : stage === 'shared' ? made : shown, orn, items: () => store.items, face: faceLabel, tag, hang }); $('orbitTools').hidden = true; $('pickBranch').hidden = true; if (stage === 'arrival') { $('skip').disabled = false; await route(true); go(stage === 'tree' ? 'tree' : 'gift'); } else go(stage); }
 
 store.open(items => { world?.sync(items); if (stage === 'tree') treeLine(); flat?.(stage); });
 try {
@@ -167,10 +167,10 @@ try {
     grab: (x, y) => powder.grab(x, y), move: (x, y, a, b) => powder.move(x, y, a, b), drop: () => powder.drop(), gust: () => powder.gust(innerWidth / 2, innerHeight * .45, 900),
     frame: () => { if (tagged && world) { const o = world.ornaments.get(tagged.slot); if (!o) return tag(null); const p = world.screen(o.slot.pos), t = $('tag'), x = Math.min(innerWidth - t.offsetWidth - 10, Math.max(10, p.x + 22)), y = Math.max(58, p.y - t.offsetHeight - 14); t.style.transform = `translate(${x}px,${y}px)`; } },
   } });
-  world = w; frame(); w.cut = true; // do not render partially initialized scenes during asset decoding
-  let t = performance.now(); const snow = now => { requestAnimationFrame(snow); if(now-t<30)return; if (!document.hidden && !$('powder').hidden) powder.step(Math.min(.08, (now - t) / 1000)); t = now; }; requestAnimationFrame(snow);
-  await w.load((n, all) => { if(!all)return; $('loadProgress').textContent=`Loading the scene · ${Math.min(100,Math.round(n/Math.max(all,n)*100))}%`; });
-  $('loadProgress').textContent='Getting your gift ready…'; const sceneWarm=w.warmScene(); w.sync(store.items); await route(true); await sceneWarm; w.frame(1/60); document.body.classList.remove('scene-loading'); $('loadProgress').hidden=true; if(wantSkip&&stage==='arrival')skip(); performance.mark('scene:first-frame'); w.run();
+  world = w; frame(); w.cut = true; w.run(); // the forest shows while Santa is on his way
+  let t = performance.now(); const snow = now => { requestAnimationFrame(snow); if (!document.hidden && !$('powder').hidden) powder.step(Math.min(.04, (now - t) / 1000)); t = now; }; requestAnimationFrame(snow);
+  await w.load((n, all) => { if (!wantSkip || !all) return; $('skip').textContent = `Fetching your gift, ${Math.round(n / Math.max(all, n) * 100)}%`; });
+  w.sync(store.items); await route(true);
   if (/^(127\.|localhost)/.test(location.hostname)) Object.assign(self, { world: w, powder, store, go });
 } catch (e) { console.error(e); await fallback(); }
 addEventListener('hashchange', () => route(false));

@@ -1,5 +1,0 @@
-import fs from 'node:fs';
-import assert from 'node:assert/strict';
-const expected={set:['tree','cabin','spruce','mountain','lantern','log','drifts'],cast:['sleigh','deer','sack','presents','giftbow','santahead','harness'],santa:['santa','head','body']};let total=0;
-for(const [key,groups] of Object.entries(expected)){const b=fs.readFileSync(`imported/website/models/${key}.glb`);total+=b.length;assert.equal(b.subarray(0,4).toString(),'glTF');const gltf=JSON.parse(b.subarray(20,20+b.readUInt32LE(12)));assert(gltf.extensionsRequired.includes('EXT_meshopt_compression'));assert(gltf.bufferViews.some(v=>v.extensions?.EXT_meshopt_compression));for(const group of groups)assert(gltf.nodes.some(n=>n.name===group));}
-assert(total<4100000,`Asset budget 4.1 MB exceeded: ${total}`);assert(fs.existsSync('imported/website/vendor/three/meshopt_decoder.js'));const html=fs.readFileSync('imported/website/index.html','utf8');assert(html.includes('scene-loading'));for(const name of Object.keys(expected))assert(html.includes(`href="/models/${name}.glb" as="fetch"`));console.log(`Meshopt compressed GLB payload: ${total} bytes; all named groups and preloads retained.`);

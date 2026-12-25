@@ -1,21 +1,18 @@
 // The 3D Builds scene, brought onto the web: loads its parts, gives them real surfaces, and rigs the reindeer.
 import * as T from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { MeshoptDecoder } from '../vendor/three/meshopt_decoder.js';
-const modelLoader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { tex } from './tex.js';
 
 const V = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z), { smoothstep: ss, lerp } = T.MathUtils;
 
-/** Fetch compressed GLB geometry and decode the meshopt streams losslessly. */
+/** Models travel as gzipped text, because visitors on a public link aren't served binary model files. */
 export async function fetchModel(url, tick) {
  const res=await fetch(url);if(!res.ok)throw new Error(url+' '+res.status);
  const reader=res.body.getReader(), chunks=[];let total=0;
  for(;;){const {done,value}=await reader.read();if(done)break;chunks.push(value);total+=value.length;tick?.(value.length);}
  const raw=new Uint8Array(total);let off=0;for(const b of chunks){raw.set(b,off);off+=b.length;}
- performance.mark('model:download:'+url);
- const scene=(await modelLoader.parseAsync(raw.buffer,'')).scene; performance.mark('model:decoded:'+url); return scene;
+ return (await new GLTFLoader().parseAsync(raw.buffer,'')).scene;
 }
 /** One group of parts, with plain float positions in the group's own metres. */
 export function parts(scene, group) {
@@ -30,15 +27,13 @@ export function parts(scene, group) {
 const NOISE = 'float h1(vec3 p){p=fract(p*.3183+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}float vn(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(h1(i),h1(i+vec3(1,0,0)),f.x),mix(h1(i+vec3(0,1,0)),h1(i+vec3(1,1,0)),f.x),f.y),mix(mix(h1(i+vec3(0,0,1)),h1(i+vec3(1,0,1)),f.x),mix(h1(i+vec3(0,1,1)),h1(i+1.),f.x),f.y),f.z);}';
 /** Grain worked out from the shape itself, so it needs no unwrapping. f: how fine along each axis, a: colour variation, b: relief in metres. */
 export function grain(m, { f = [30, 30, 30], a = .15, b = 0, logs = false, aside = false, extra = '' } = {}) {
-  const key = 'g-v2' + [!!b, logs, aside, extra].join(), prev = m.onBeforeCompile, pk = m.userData.key || '';
+  const key = 'g' + [f, a, b, logs, aside, extra].join(), prev = m.onBeforeCompile, pk = m.userData.key || '';
   m.onBeforeCompile = (s, r) => { prev?.call(m, s, r);
-    // Fine-grain settings are per-material uniforms, not different shader programs.
-    s.uniforms.grainFrequency={value:new T.Vector3(...f)};s.uniforms.grainAmount={value:a*2};s.uniforms.grainRelief={value:b*1000};
     s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>\nvarying vec3 gP,gN;${aside ? 'varying float vF;uniform vec3 asideAt;' : ''}`).replace('#include <begin_vertex>', `#include <begin_vertex>\ngP=position;gN=normal;${aside ? ASIDE : ''}`);
     if (aside) s.uniforms.asideAt = { value: m.userData.at || V() };
-    s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec3 gP,gN;uniform vec3 grainFrequency;uniform float grainAmount,grainRelief;${aside ? 'varying float vF;' : ''}\n${NOISE}`)
-      .replace('#include <map_fragment>', `#include <map_fragment>\n${aside ? DITHER : ''}vec3 gq=gP${logs ? '*(abs(gN.x)>.5&&abs(gP.x)>1.7?vec3(1.,1.,.09):vec3(.09,1.,1.))' : ''}*grainFrequency;float gr=vn(gq)*.65+vn(gq*2.7+3.1)*.35;float gw=1.-smoothstep(.25,1.1,max(length(dFdx(gq)),length(dFdy(gq))));diffuseColor.rgb*=1.+(gr-.5)*grainAmount*mix(.35,1.,gw);${extra}`)
-      .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>\n${b ? `{vec3 sx=dFdx(-vViewPosition)*1e3,sy=dFdy(-vViewPosition)*1e3,r1=cross(sy,normal),r2=cross(normal,sx);float dt=dot(sx,r1),hh=gr*grainRelief*gw;vec3 bn=abs(dt)*normal-sign(dt)*(dFdx(hh)*r1+dFdy(hh)*r2);if(dot(bn,bn)>1e-12)normal=normalize(bn);}` : ''}`); };
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec3 gP,gN;${aside ? 'varying float vF;' : ''}\n${NOISE}`)
+      .replace('#include <map_fragment>', `#include <map_fragment>\n${aside ? DITHER : ''}vec3 gq=gP${logs ? '*(abs(gN.x)>.5&&abs(gP.x)>1.7?vec3(1.,1.,.09):vec3(.09,1.,1.))' : ''}*vec3(${f.map(x => x.toFixed(2)).join()});float gr=vn(gq)*.65+vn(gq*2.7+3.1)*.35;float gw=1.-smoothstep(.25,1.1,max(length(dFdx(gq)),length(dFdy(gq))));diffuseColor.rgb*=1.+(gr-.5)*${(a * 2).toFixed(3)}*mix(.35,1.,gw);${extra}`)
+      .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>\n${b ? `{vec3 sx=dFdx(-vViewPosition)*1e3,sy=dFdy(-vViewPosition)*1e3,r1=cross(sy,normal),r2=cross(normal,sx);float dt=dot(sx,r1),hh=gr*${(b * 1e3).toFixed(3)}*gw;vec3 bn=abs(dt)*normal-sign(dt)*(dFdx(hh)*r1+dFdy(hh)*r2);if(dot(bn,bn)>1e-12)normal=normalize(bn);}` : ''}`); };
   m.customProgramCacheKey = () => pk + key; return m;
 }
 // Whatever stands between the camera and the tree dissolves, so walking round never puts a wall in the way.
@@ -83,7 +78,7 @@ export function fur(geo, { color = '#f3f2ee', len = .016, layers = 14, dense = 2
 // ---- Reindeer: position-based skin, so the design's one-piece coat can gallop ----
 const LEG = { FL: [V(.115, .80, .40), V(.115, .50, .53)], FR: [V(-.115, .80, .40), V(-.115, .43, .39)], BL: [V(.13, .80, -.42), V(.13, .50, -.54)], BR: [V(-.13, .80, -.42), V(-.13, .50, -.54)] }, BODY = V(0, .95, 0), NECK = V(0, 1.10, .50), NAMES = ['body', 'head', ...Object.keys(LEG).flatMap(k => [k, 's' + k])];
 export function deerSkins(list) {
-  const p = V(), layers = 5; list = list.flatMap(q => { if (q.kind !== 'mane') return [q]; const all = [...Array(layers)].map((_, i) => { const g = q.geo.clone(); g.setAttribute('lay', new T.BufferAttribute(new Float32Array(g.attributes.position.count).fill(i / (layers - 1)), 1)); return g; }); return [{ ...q, kind: 'ruff', geo: mergeGeometries(all) }]; });
+  const p = V(), layers = 10; list = list.flatMap(q => { if (q.kind !== 'mane') return [q]; const all = [...Array(layers)].map((_, i) => { const g = q.geo.clone(); g.setAttribute('lay', new T.BufferAttribute(new Float32Array(g.attributes.position.count).fill(i / (layers - 1)), 1)); return g; }); return [{ ...q, kind: 'ruff', geo: mergeGeometries(all) }]; });
   return list.map(({ geo, kind, name }) => { const P = geo.attributes.position, n = P.count, ix = new Uint8Array(n * 4), wt = new Float32Array(n * 4);
     for (let i = 0; i < n; i++) { p.fromBufferAttribute(P, i); const w = [], add = (k, v) => v > .004 && w.push([NAMES.indexOf(k), v]); const nk = /antler|eyes|glints/.test(name) ? 1 : /harness|bells/.test(name) ? 0 : ss((p.y - 1.06) * .72 + (p.z - .46) * .69, .02, .22), low = /harness|bells|mane/.test(name) ? 0 : 1 - ss(p.y, .60, .84), side = ss(p.x, -.03, .03); let left = 1;
       for (const [k, zone] of [['F', ss(p.z, .14, .27)], ['B', 1 - ss(p.z, -.35, -.21)]]) for (const [s, q] of [['L', side], ['R', 1 - side]]) { const a = low * zone * q, kn = LEG[k + s][1].y, sh = a * (1 - ss(p.y, kn - .06, kn + .06)); add('s' + k + s, sh); add(k + s, a - sh); left -= a; }
@@ -102,7 +97,7 @@ export function santaHead(list) {
   for (const s of 'LR') { const e = eyes['eye' + s] = new T.Group(); e.position.copy(C[s]); const l = eyes['lid' + s] = new T.Group(); l.position.copy(C[s]); const cap = new T.Mesh(new T.SphereGeometry(.0262, 24, 12, 0, Math.PI * 2, 0, Math.PI * .5).rotateX(-1.02), dress('skin')); l.add(cap); g.add(e, l); }
   for (const p of list) {
     if (/irises|pupils|glints/.test(p.name)) { const P = p.geo.attributes.position, ix = p.geo.index.array; for (const s of 'LR') { const keep = []; for (let i = 0; i < ix.length; i += 3) if ((P.getX(ix[i]) > 0) === (s === 'L')) keep.push(ix[i], ix[i + 1], ix[i + 2]); const q = p.geo.clone(); q.setIndex(keep); q.translate(-C[s].x, -C[s].y, -C[s].z); eyes['eye' + s].add(new T.Mesh(q, dress(p.kind))); } continue; }
-    const m = new T.Mesh(p.geo, dress(p.kind)); m.name = p.name; m.castShadow = /beard|hat$/.test(p.name); m.receiveShadow = /coat|fur|hair/.test(p.kind); g.add(m); if (p.kind === 'fur') g.add(fur(p.geo, { len: .017, layers: 7 }));
+    const m = new T.Mesh(p.geo, dress(p.kind)); m.name = p.name; m.castShadow = /beard|hat$/.test(p.name); m.receiveShadow = /coat|fur|hair/.test(p.kind); g.add(m); if (p.kind === 'fur') g.add(fur(p.geo, { len: .017, layers: 14 }));
   }
   return { g, eyes };
 }
