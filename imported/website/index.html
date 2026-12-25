@@ -9,6 +9,10 @@
 <meta property="og:title" content="Someone left you a gift">
 <meta name="description" content="Santa brings you a gift. Unwrap it, send one to someone else, and hang your ornament on a shared Christmas tree.">
 <meta name="theme-color" content="#0f1b31">
+<link rel="modulepreload" href="js/app.bundle.js">
+<link rel="preload" as="fetch" href="/models/set.glb" crossorigin fetchpriority="low">
+<link rel="preload" as="fetch" href="/models/cast.glb" crossorigin fetchpriority="low">
+<link rel="preload" as="fetch" href="/models/santa.glb" crossorigin fetchpriority="low">
 <link rel="stylesheet" href="vendor/fonts/fonts.css">
 <link rel="stylesheet" href="styles.css">
 <script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/addons/"}}</script>
@@ -22,10 +26,12 @@
   <strong>Be Someone's Santa</strong>
   <nav aria-label="Go to">
     <button id="goCard" class="quiet" hidden>My card</button>
+    <button id="snowMode" class="quiet" aria-pressed="false" hidden>Play with snow</button>
     <button id="goTree" class="quiet">The tree</button>
   </nav>
 </header>
 
+<div id="snowHint" hidden>Drag across the snow to gather it into piles.</div>
 <div id="tag" hidden role="status">
   <b id="tagName"></b>
   <span id="tagMeta"></span>
@@ -141,6 +147,6 @@
 </main>
 
 <div id="live" class="sr" aria-live="polite"></div>
-<script type="module" src="js/main.js"></script>
+<script type="module" src="js/app.bundle.js"></script>
 </body>
 </html>

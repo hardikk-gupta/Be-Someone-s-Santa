@@ -113,6 +113,6 @@ export function flatten(g, back) {
   for (const n in S) { const l = S[n], s = l.canvas.width / (l.w + l.bleed * 2); let src = l.canvas; if (l.kind === 'foil') { src = document.createElement('canvas'); src.width = l.canvas.width; src.height = l.canvas.height; const q = src.getContext('2d'); q.drawImage(l.canvas, 0, 0); q.globalCompositeOperation = 'source-in'; q.fillStyle = L.foil; q.fillRect(0, 0, src.width, src.height); } x.drawImage(src, l.bleed * s, l.bleed * s, l.w * s, l.h * s, l.x, l.y, l.w, l.h); if (n === 'ring') { x.fillStyle = L.foil; star(x, back ? W / 2 : E.x, back ? 330 : E.y, back ? 105 : 150, back ? 34 : 34, back ? 8 : 4); x.fill(); } }
   return c;
 }
-const loadFirs = () => Promise.all([0, 1, 2].map(i => new Promise(ok => { const im = new Image(); im.onload = () => { firs[i] = im; ok(); }; im.onerror = ok; im.src = `tex/fir${i}.webp`; })));
+let firLoad;const loadFirs = () => firLoad ??= Promise.all([0, 1, 2].map(i => new Promise(ok => { const im = new Image(); im.onload = () => { firs[i] = im; ok(); }; im.onerror = ok; im.src = `tex/fir${i}.webp`; })));
 /** Fonts and pictures the card needs before it can be drawn. */
 export const fontsReady = () => Promise.race([Promise.all([loadFirs(), ...['60px Caprasimo', '600 27px "Hanken Grotesk"'].map(f => document.fonts.load(f, 'Aé’'))]), new Promise(r => setTimeout(r, 4000))]).catch(() => {});

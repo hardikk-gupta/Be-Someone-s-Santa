@@ -15,13 +15,14 @@ export function twoSided(m) { m.side = T.DoubleSide; const prev = m.onBeforeComp
 
 /** Where the design puts the cabin and the spruces: x, z, turn, and size against the tall spruce. */
 export const CABIN = { x: 4.7, z: -4.3, turn: -Math.PI / 9 };
-const SPRUCES = [[-4.6, -5.9, 0, 1], [.8, -7.7, 2.44, 1], [-1.9, -7.5, 1.05, .76], [-6.9, -3.3, 2.1, .76], [7.6, 0, .7, .76], [-7.9, -.7, .35, .47], [-3.3, -3.3, 1.2, .47], [5.6, 2.3, 4.1, .47]];
+// Clear the foreground and retain a layered forest silhouette behind the hero tree.
+const SPRUCES=[[-4.6,-6.8,0,1],[.8,-8.5,2.44,1],[-7.1,-4.4,2.1,.76],[7.6,-2.2,.7,.76]];
 /** Snowfield: flat where the story happens, soft drifts further out. */
 export const groundY = (x, z) => {
   const r = Math.hypot(x, z), k = T.MathUtils.smoothstep(r, 5, 12) * T.MathUtils.smoothstep(Math.hypot(x - CABIN.x, z - CABIN.z), 3.4, 6), far = Math.max(0, r - 20);
   return k * (.17 * Math.sin(x * .42 + 1) * Math.cos(z * .37) + .1 * Math.sin(x * .9 + z * .7)) + far * .06 + far * .03 * Math.sin(x * .13 + 2) * Math.cos(z * .11) + .02 * Math.sin(x * 2.1) * Math.sin(z * 1.7 + 1);
 };
-export function makeGround() {
+export function makeGround(snowFloor) {
   const g = new T.PlaneGeometry(130, 130, 190, 190).rotateX(-Math.PI / 2), p = g.attributes.position, uv = g.attributes.uv;
   for (let i = 0; i < p.count; i++) { const x = p.getX(i) * (.35 + .65 * Math.abs(p.getX(i)) / 65), z = p.getZ(i) * (.35 + .65 * Math.abs(p.getZ(i)) / 65); p.setXYZ(i, x, groundY(x, z), z); uv.setXY(i, x / 2.4, z / 2.4); }
   g.computeVertexNormals();
@@ -30,14 +31,14 @@ export function makeGround() {
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 gW;').replace('#include <begin_vertex>', '#include <begin_vertex>\ngW=(modelMatrix*vec4(position,1.)).xyz;');
     s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 gW;float h3(vec3 p){p=fract(p*.3183+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}')
       .replace('#include <opaque_fragment>', 'vec3 cv=normalize(cameraPosition-gW);float cd=length(cameraPosition-gW);vec3 ce=vec3(floor(gW.xz*85.),1.);float cr=h3(ce+floor(cv*34.));outgoingLight+=vec3(.9,.95,1.)*smoothstep(.9965,1.,cr)*smoothstep(15.,3.,cd)*(.25+dot(outgoingLight,vec3(.8)));\n#include <opaque_fragment>'); };
-  const o = mesh(g, m); o.receiveShadow = true; return o;
+  snowFloor?.attach(m);const o=mesh(g,m);o.receiveShadow=true;return o;
 }
 /** Runner grooves, hoof and boot prints pressed into the snow. Drawn once, faded in after landing. */
 export function makeTracks() {
   const c = document.createElement('canvas'); c.width = 1536; c.height = 512; const x = c.getContext('2d'), S = 128, X = v => (v + 4.6) * S, Z = v => (v - 1.9) * S;
   const dent = (px, pz, a, w, l) => { x.save(); x.translate(X(px), Z(pz)); x.rotate(a); for (const [o, col] of [[-2, '#f4f9ff66'], [2, '#1c335699'], [0, '#46669299']]) { x.fillStyle = col; x.beginPath(); x.ellipse(o, o, w * S, l * S, 0, 0, 7); x.fill(); } x.restore(); };
   for (const o of [-.43, .43]) for (const [d, w, col] of [[-5, 5, '#eef6ff70'], [5, 5, '#1c335680'], [0, 9, '#3f5f8c90']]) { x.strokeStyle = col; x.lineWidth = w; x.lineCap = 'round'; x.beginPath(); for (let i = 0; i <= 40; i++) { const u = i / 40, px = 1.0 - u * 4.4, pz = 3.78 - .95 * u + o * (1 + .05 * u); x.lineTo(X(px), Z(pz) + d); } x.stroke(); }
-  const r = seeded(8); for (let i = 0; i < 26; i++) for (const o of [-.5, .5]) dent(-1.6 - i * .15 + r() * .05, 3.42 - i * .035 + o + (i % 2 ? .1 : -.1), 1.5 + r() * .2, .035, .055);
+  const r = seeded(8); for (let i = 0; i < 18; i++) for (const o of [-.5, .5]) dent(-1.6 - i * .15 + r() * .05, 3.42 - i * .035 + o + (i % 2 ? .1 : -.1), 1.5 + r() * .2, .035, .055);
   const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; const o = mesh(new T.PlaneGeometry(12, 4).rotateX(-Math.PI / 2), new T.MeshStandardMaterial({ map: t, transparent: true, depthWrite: false, roughness: .9, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }), 1.4, .024, 3.9); o.receiveShadow = true; return o;
 }
 
@@ -105,8 +106,8 @@ export function makeBackdrop(low) {
   const sky = new T.Mesh(new T.SphereGeometry(150, 32, 20), new T.ShaderMaterial({ side: T.BackSide, depthWrite: false, fog: false, vertexShader: 'varying vec3 d;void main(){d=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'varying vec3 d;float h(vec3 p){p=fract(p*.3183+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}void main(){float y=max(0.,d.y);vec3 c=mix(vec3(.030,.075,.165),vec3(.006,.0145,.042),smoothstep(0.,.62,y));vec3 q=floor(d*210.);float s=step(.9978,h(q))*smoothstep(.12,.5,y);float f=length(fract(d*210.)-.5);c+=vec3(.7,.82,1.)*s*smoothstep(.42,.0,f)*(.25+h(q+3.)*.9);gl_FragColor=vec4(c,1.);}' })); sky.renderOrder = -5; g.add(sky);
   const put = (a, d, s, b) => { const x = Math.sin(a) * d, z = Math.cos(a) * d; if (d > 20) s *= 1 - .52 * Math.exp(-(((Math.abs(((a % 6.2832) + 6.2832) % 6.2832 - Math.PI)) / .55) ** 2)); firs[r() * 3 | 0].push({ x, z, y: groundY(x, z) - .25, s, flip: r() > .5, b }); };
   for (let i = 0; i < 26; i++) { const a = Math.PI + (r() - .5) * 3.1, d = 10.5 + r() * 6; const x = Math.sin(a) * d, z = Math.cos(a) * d; if (Math.hypot(x - CABIN.x, z - CABIN.z) > 5.2 && SPRUCES.every(s => Math.hypot(x - s[0], z - s[1]) > 2.9)) put(a, d, .6 + r() * .5, 1.05); } // clearing's edge
-  for (let i = 0; i < 74; i++) put(i / 74 * Math.PI * 2 + (r() - .5) * .1, 23 + r() * 9, .95 + r() * .5, .8);
-  for (let i = 0; i < 80; i++) put(i / 80 * Math.PI * 2 + (r() - .5) * .1, 36 + r() * 14, 1.25 + r() * .7, .7);
+  for (let i = 0; i < 52; i++) put(i / 52 * Math.PI * 2 + (r() - .5) * .1, 23 + r() * 9, .95 + r() * .5, .8);
+  for (let i = 0; i < 56; i++) put(i / 56 * Math.PI * 2 + (r() - .5) * .1, 36 + r() * 14, 1.25 + r() * .7, .7);
   firs.forEach((l, i) => g.add(standing(tex('fir' + i, true), 5.96, 10.6, l)));
   // Chimney smoke
   const sm = new T.Mesh(new T.PlaneGeometry(1.7, 5.5).translate(0, 2.75, 0), new T.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { t: { value: 0 }, o: { value: 1 } }, vertexShader: 'varying vec2 u;void main(){u=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'varying vec2 u;uniform float t,o;float h(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*43758.5);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}void main(){float w=.05+.3*u.y;float x=(u.x-.5-(n(vec2(u.y*2.4-t*.32,2.))-.5)*.5*u.y)/w;float a=exp(-x*x*3.)*(.35+.9*n(vec2(u.x*5.,u.y*6.-t*.8)))*smoothstep(0.,.06,u.y)*pow(max(0.,1.-u.y),1.4);gl_FragColor=vec4(.42,.52,.68,a*.5*o);}' })); g.add(sm); sm.position.set(6.28, 4.95, -4.68);

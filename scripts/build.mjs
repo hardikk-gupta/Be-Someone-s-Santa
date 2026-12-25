@@ -1,6 +1,8 @@
 import fs from 'node:fs/promises';
 import {spawnSync} from 'node:child_process';
 import path from 'node:path';
+const client=spawnSync(process.execPath,['scripts/pack-client.mjs'],{stdio:'inherit'});
+if(client.status!==0)process.exit(client.status||1);
 const result=spawnSync(process.execPath,['scripts/bundle.mjs'],{stdio:'inherit'});
 if(result.status!==0)process.exit(result.status||1);
 await fs.mkdir('dist/server',{recursive:true});

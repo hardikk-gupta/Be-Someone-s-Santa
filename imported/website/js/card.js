@@ -62,9 +62,10 @@ export class Card {
   }
   /** Redraw for a gift. */
   print(g) {
+    const key=JSON.stringify([g.style,g.fortune,g.to,g.wish,g.from,g.anon]);if(this.printKey===key)return false;this.printKey=key;
     const same = this.style === g.style, hadWish = this.wish; this.style = g.style; this.wish = !!g.wish; this.foil = new T.Color(foilColor(g.style)); if (g.style === 'post') this.foil.set('#d8dee2');
     this._lay(0, frontLayers(g, same ? ['text'] : null)); this._lay(1, backLayers(g, same ? (hadWish === this.wish ? ['text'] : ['text', 'panels', 'frame']) : null));
-    for (const k in this.emblems) this.emblems[k].visible = k === g.style; this.look(this.last || new T.Vector3(0, 0, 1));
+    for (const k in this.emblems) this.emblems[k].visible = k === g.style; this.look(this.last || new T.Vector3(0, 0, 1));return true;
   }
   /** v: direction to the viewer in card space. Deeper layers slide further, each at its own rate. */
   look(v) {

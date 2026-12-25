@@ -1,6 +1,10 @@
 // The 3D Builds scene, brought onto the web: loads its parts, gives them real surfaces, and rigs the reindeer.
 import * as T from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from '../vendor/three/meshopt_decoder.js';
+// Decode the lossless compressed meshes in dedicated workers, not the interaction loop.
+try { if(typeof Worker!=='undefined'&&!location.hostname.endsWith('.chatgpt.site')) MeshoptDecoder.useWorkers(Math.min(2,Math.max(1,(navigator.hardwareConcurrency||4)>>2))); } catch {}
+const modelLoader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { tex } from './tex.js';
 
@@ -12,7 +16,7 @@ export async function fetchModel(url, tick) {
  const reader=res.body.getReader(), chunks=[];let total=0;
  for(;;){const {done,value}=await reader.read();if(done)break;chunks.push(value);total+=value.length;tick?.(value.length);}
  const raw=new Uint8Array(total);let off=0;for(const b of chunks){raw.set(b,off);off+=b.length;}
- return (await new GLTFLoader().parseAsync(raw.buffer,'')).scene;
+ performance.mark('model:download:'+url); const scene=(await modelLoader.parseAsync(raw.buffer,'')).scene;performance.mark('model:decoded:'+url);return scene;
 }
 /** One group of parts, with plain float positions in the group's own metres. */
 export function parts(scene, group) {

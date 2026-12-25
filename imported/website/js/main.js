@@ -18,7 +18,7 @@ const powder = new Powder($('powder'), () => stage === 'tree' ? $('treeSanta') :
 // ---- Stages -------------------------------------------------------------
 function go(next, { quiet } = {}) {
   const had = dock.contains(document.activeElement) || document.activeElement === document.body;
-  stage = next; document.body.dataset.stage = next; for (const s of dock.querySelectorAll('section')) s.hidden = s.dataset.for !== next; dock.scrollTop = 0;
+  if(world?.snowPlay&&next!=='tree'&&next!=='gift'){world.setSnowPlay(false);$('snowMode').setAttribute('aria-pressed','false');$('snowMode').textContent='Play with snow';$('snowHint').hidden=true;}stage=next;document.body.dataset.stage=next;$('snowMode').hidden=!world||!['gift','tree'].includes(next); for (const s of dock.querySelectorAll('section')) s.hidden = s.dataset.for !== next; dock.scrollTop = 0;
   $('goCard').hidden = !['tree', 'place', 'ornament'].includes(next) || !keep.get('opened', 'sessionStorage'); $('goTree').hidden = next === 'tree' || next === 'arrival';
   if (next === 'card') { cardText(shown); $('backToLink').hidden = !previewing; world?.card.print(shown); $('toMake').hidden = previewing; } if (next === 'make') { fillMake(); world?.card.print(asGift()); }
   if (next === 'ornament') { fillOrn(); if (world) { world.hold(orn); world.fresh = true; } } if (next === 'tree') { treeLine(); const done = !!keep.get('hung'); $('treeMake').hidden = done; $('treeSanta').className = done ? 'main' : 'ghost'; $('treeNote').hidden = true; }
@@ -38,7 +38,7 @@ function open(g, { replay } = {}) {
   shown = g; const personal = g.to || g.from || g.wish || decodeGift(location.hash);
   $('arriveTitle').textContent = g.to ? `Someone's here for you, ${g.to}.` : "Someone's here for you.";
   $('giftLine').textContent = personal ? `${signoff(g)}${g.to ? ', for ' + g.to : ''}. Tap the box or pull the ribbon.` : 'Tap the box, pull the ribbon, or use the button.'; $('unwrap').disabled = false;
-  if (!world) return; world.card.print(g); world.stage = 'gift';
+  if (!world) return; world.card.print(g);world.prepareCard(g);world.stage='gift';
   if (replay || (keep.get('arrived', 'sessionStorage') === g.id && !previewing)) { world.settle(); go('gift'); return; }
   keep.set('arrived', g.id, 'sessionStorage'); go('arrival', { quiet: true }); world.arrive(() => { if (stage === 'arrival') go('gift', { quiet: true }); }); if (wantSkip) skip();
 }
@@ -46,7 +46,7 @@ function skip() { if (!world?.ready) { if (flat) return go('gift'); wantSkip = t
 function unwrap(pull = 1) {
   if ($('unwrap').disabled) return; $('unwrap').disabled = true; $('giftLine').textContent = 'Here it comes.';
   const done = () => { if (stage !== 'gift') return; keep.set('opened', 1, 'sessionStorage'); go('card'); say(cardWords(shown)); };
-  if (world) { $('dock').style.visibility = ''; world.unwrap(pull, done); } else done();
+  if(world){$('dock').style.visibility='';Promise.resolve(world.cardPrepared).then(()=>{if(stage==='gift')world?.unwrap(pull,done);});}else done();
 }
 $('skip').onclick = skip; $('unwrap').onclick = () => unwrap(1);
 $('replay').onclick = () => open(shown, { replay: true });
@@ -63,6 +63,7 @@ async function copy(text, btn, field) {
 $('copyMsg').onclick = e => copy(cardWords(shown), e.currentTarget);
 $('toMake').onclick = $('treeSanta').onclick = () => { previewing = false; go('make'); };
 $('toOrnament').onclick = $('sharedNext').onclick = $('treeMake').onclick = () => { ornFrom = stage; go('ornament'); };
+$('snowMode').onclick=()=>{if(!world)return;world.setSnowPlay(!world.snowPlay);$('snowMode').setAttribute('aria-pressed',String(world.snowPlay));$('snowMode').textContent=world.snowPlay?'Done playing':'Play with snow';$('snowHint').hidden=!world.snowPlay;say(world.snowPlay?'Drag the snow on the ground to pile it up.':'Snow play off.');};
 $('goTree').onclick = () => go('tree'); $('goCard').onclick = () => { if (previewing) { previewing = false; } shown = mine; go('card'); };
 $('backToLink').onclick = () => { previewing = false; shown = mine; go('shared'); };
 
@@ -157,7 +158,7 @@ async function route(first) {
  else if(h.startsWith('gift-')){open(mine);$('arriveTitle').textContent='That gift link looks cut off.';say('Ask the sender to copy it again. Here is a gift from us meanwhile.');$('giftLine').textContent='Ask the sender to copy it again. Meanwhile, here’s one from us.';}
  else if(first)open(mine);
 }
-async function fallback() { world = null; $('stage').hidden = $('powder').hidden = true; $('flat').hidden = false; flat = (await import('./flat.js')).start({ gift: () => stage === 'make' ? asGift() : stage === 'shared' ? made : shown, orn, items: () => store.items, face: faceLabel, tag, hang }); $('orbitTools').hidden = true; $('pickBranch').hidden = true; if (stage === 'arrival') { $('skip').disabled = false; await route(true); go(stage === 'tree' ? 'tree' : 'gift'); } else go(stage); }
+async function fallback() {if(world)world.paused=true;world=null;$('snowMode').hidden=true; $('stage').hidden = $('powder').hidden = true; $('flat').hidden = false; flat = (await import('./flat.js')).start({ gift: () => stage === 'make' ? asGift() : stage === 'shared' ? made : shown, orn, items: () => store.items, face: faceLabel, tag, hang }); $('orbitTools').hidden = true; $('pickBranch').hidden = true; if (stage === 'arrival') { $('skip').disabled = false; await route(true); go(stage === 'tree' ? 'tree' : 'gift'); } else go(stage); }
 
 store.open(items => { world?.sync(items); if (stage === 'tree') treeLine(); flat?.(stage); });
 try {
@@ -167,8 +168,8 @@ try {
     grab: (x, y) => powder.grab(x, y), move: (x, y, a, b) => powder.move(x, y, a, b), drop: () => powder.drop(), gust: () => powder.gust(innerWidth / 2, innerHeight * .45, 900),
     frame: () => { if (tagged && world) { const o = world.ornaments.get(tagged.slot); if (!o) return tag(null); const p = world.screen(o.slot.pos), t = $('tag'), x = Math.min(innerWidth - t.offsetWidth - 10, Math.max(10, p.x + 22)), y = Math.max(58, p.y - t.offsetHeight - 14); t.style.transform = `translate(${x}px,${y}px)`; } },
   } });
-  world = w; frame(); w.cut = true; w.run(); // the forest shows while Santa is on his way
-  let t = performance.now(); const snow = now => { requestAnimationFrame(snow); if (!document.hidden && !$('powder').hidden) powder.step(Math.min(.04, (now - t) / 1000)); t = now; }; requestAnimationFrame(snow);
+  world=w;frame();w.cut=true;w.run();if(!location.pathname.startsWith('/gift/')&&!location.hash.startsWith('#gift-'))w.prepareCard(mine); // the forest shows while Santa is on his way
+  let t = performance.now(); const snow = now => { requestAnimationFrame(snow); if(now-t<30)return;if(!document.hidden&&!$('powder').hidden)powder.step(Math.min(.08,(now-t)/1000));t=now; }; requestAnimationFrame(snow);
   await w.load((n, all) => { if (!wantSkip || !all) return; $('skip').textContent = `Fetching your gift, ${Math.round(n / Math.max(all, n) * 100)}%`; });
   w.sync(store.items); await route(true);
   if (/^(127\.|localhost)/.test(location.hostname)) Object.assign(self, { world: w, powder, store, go });
