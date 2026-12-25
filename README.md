@@ -29,3 +29,15 @@ The build generates an ES module Worker at `dist/server/index.js`, including all
 For ChatGPT Sites, connect a Site to the source, set its project ID in `.openai/hosting.json`, and use the supplied build command. The active Site's ID, access configuration, credentials, database contents and production gift tokens are deliberately excluded. New hosting uses a new database unless you explicitly migrate data.
 
 The bundled Three.js and font license files are retained. The editable model, textures, source and current UI are included.
+
+## Vercel deployment
+
+The repository now builds on a clean checkout with `npm run build`. The Vercel configuration serves the generated `dist/public` site and routes the API through a Node.js function. Gift links are rewritten to the experience.
+
+For persistent gifts and ornaments, create a D1 database under your Cloudflare account and apply each SQL migration in `drizzle/` once, in filename order. Then configure these **server-side** environment variables in the Vercel project (not in Git or any browser-exposed file):
+
+- CLOUDFLARE_ACCOUNT_ID
+- CLOUDFLARE_D1_DATABASE_ID
+- CLOUDFLARE_API_TOKEN (scoped to D1 Write for the relevant account)
+
+See https://developers.cloudflare.com/d1/cli-commands/ and https://developers.cloudflare.com/api/d1/methods/query/. Without the environment variables, the visual experience still loads, but saving gifts and ornaments returns a clear database-unavailable error. A Vercel deployment is separate from the private ChatGPT Site's managed D1 database; its records do not automatically migrate.

@@ -19,4 +19,4 @@ const out=response(body,f.type,page||f.text?'no-cache':'public, max-age=3600');
 if(page&&!req.headers.get('Cookie')?.includes('santa_visitor='))out.headers.set('Set-Cookie','santa_visitor='+crypto.randomUUID()+'; Path=/; Max-Age=86400; HttpOnly; SameSite=Lax'+(u.protocol==='https:'?'; Secure':''));
 return out;
 }catch(e){return new Response(JSON.stringify({error:'Something went wrong. Please try again.'}),{status:500,headers:{'Content-Type':'application/json','Cache-Control':'no-store'}}) }}};`;
-await fs.writeFile('worker/index.js',worker);console.log('Worker raw',Buffer.byteLength(worker),'gzip',zlib.gzipSync(worker,{level:9}).length,'files',Object.keys(files).length);
+await fs.mkdir('worker',{recursive:true}); await fs.writeFile('worker/index.js',worker);console.log('Worker raw',Buffer.byteLength(worker),'gzip',zlib.gzipSync(worker,{level:9}).length,'files',Object.keys(files).length);

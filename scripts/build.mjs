@@ -1,0 +1,12 @@
+import fs from 'node:fs/promises';
+import {spawnSync} from 'node:child_process';
+import path from 'node:path';
+const result=spawnSync(process.execPath,['scripts/bundle.mjs'],{stdio:'inherit'});
+if(result.status!==0)process.exit(result.status||1);
+await fs.mkdir('dist/server',{recursive:true});
+await fs.mkdir('dist/.openai',{recursive:true});
+await fs.copyFile('worker/index.js','dist/server/index.js');
+await fs.copyFile('.openai/hosting.json','dist/.openai/hosting.json');
+await fs.cp('drizzle','dist/drizzle',{recursive:true,force:true});
+await fs.cp('imported/website','dist/public',{recursive:true,force:true});
+console.log('Built Worker and Vercel static output.');

@@ -1,0 +1,13 @@
+{
+  "framework": null,
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist/public",
+  "rewrites": [
+    {"source": "/api/tree", "destination": "/api/santa?route=tree"},
+    {"source": "/api/gifts", "destination": "/api/santa?route=gifts"},
+    {"source": "/api/gifts/:token", "destination": "/api/santa?route=gifts/:token"},
+    {"source": "/api/ornaments", "destination": "/api/santa?route=ornaments"},
+    {"source": "/api/report", "destination": "/api/santa?route=report"},
+    {"source": "/gift/:token", "destination": "/index.html"}
+  ]
+}

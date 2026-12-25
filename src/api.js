@@ -26,3 +26,5 @@ async function api(req,env,u){
  if(p==='/api/report'&&req.method==='POST'){let v;try{v=await payload(req)}catch(e){return fail(e.message)}if(!requestId(v.id))return fail('Invalid ornament.');if(await limited(db,req,'report',8))return fail('Too many reports.',429);const row=await db.prepare('SELECT id FROM ornaments WHERE id=?').bind(v.id).first();if(!row)return fail('Ornament not found.',404);await db.prepare('INSERT INTO ornament_reports (id,ornament_id,reason,created_at) VALUES (?,?,?,?)').bind(crypto.randomUUID(),v.id,'Inappropriate name',Date.now()).run();return json({reported:true},201)}
  return fail('Not found.',404)
 }
+
+export { api };
