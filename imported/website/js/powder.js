@@ -5,7 +5,7 @@ export class Powder {
   constructor(canvas, dock) {
     this.c = canvas; this.x = canvas.getContext('2d'); this.dock = dock; this.h = []; this.balls = []; this.bits = []; this.flakes = []; this.ledge = null; this.drag = null; this.quiet = false; this.tick = 0; this.size();
   }
-  size() { const d = Math.min(2, devicePixelRatio || 1); this.W = innerWidth; this.H = innerHeight; this.c.width = this.W * d; this.c.height = this.H * d; this.x.setTransform(d, 0, 0, d, 0, 0); }
+  size() { const d = Math.min(1.25, devicePixelRatio || 1); this.W = innerWidth; this.H = innerHeight; this.c.width = this.W * d; this.c.height = this.H * d; this.x.setTransform(d, 0, 0, d, 0, 0); }
   measure() {
     const el = this.dock(), r = el.getBoundingClientRect(); if (el !== this.on) { this.on = el; this.h = []; this.balls = this.balls.filter(b => b.held); this.thin = r.width < 260; } if (r.width < 40) return;
     const n = Math.round(r.width / STEP) + 1;

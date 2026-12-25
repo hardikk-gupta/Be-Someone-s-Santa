@@ -214,3 +214,8 @@ body[data-stage=tree] #dock{border:0;box-shadow:none;background:none;backdrop-fi
 }
 #pickBranch[hidden]+#hangAuto{background:linear-gradient(180deg,#bc4135,#9d261e);border-color:#db706252}
 #pickBranch[hidden]+#hangAuto:hover{background:linear-gradient(180deg,#d34d3e,#ad2c23)}
+
+/* Instant static first paint; switch to real WebGL as soon as assets and shaders are ready. */
+body.scene-loading{background:#0f1b31 url(thumb.jpg) center center/cover no-repeat}body.scene-loading #stage{opacity:0}#stage{transition:opacity .22s ease}#loadProgress{grid-column:1/-1;color:#e4d9c2;font-size:13px}body:not(.scene-loading) #loadProgress{display:none!important}
+
+body.scene-loading header nav{visibility:hidden}

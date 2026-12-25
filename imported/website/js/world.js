@@ -1,9 +1,5 @@
 // One renderer, one persistent winter scene. Owns the camera, the time-based sequences and all 3D input.
 import * as T from 'three';
-import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
-import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
-import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
-import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { Card, CH } from './card.js';
 import { makeGround, makeTracks, makeTree, makeBackdrop, makeLantern, makeLog, makeOrnament, setSlip, softDot, treeR, twoSided, Gift, HAZE, groundY, springOut } from './scenery.js';
 import { fontsReady } from './cardart.js';
@@ -42,17 +38,17 @@ function studio(renderer) { // softboxes that give foil and glass something to r
   const s = new T.Scene(); s.background = new T.Color('#0b0d0d');
   const b = (w, h, x, y, z, c, k) => { const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color: new T.Color(c).multiplyScalar(k), side: T.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); s.add(m); };
   b(5, 3, -4, 5, 4, '#fff3df', 9); b(1.1, 7, 6, 1, 3, '#ffd9a0', 8); b(1.2, 7, -7, 0, -1, '#cfe2f2', 6); b(9, 1.1, 0, -5, 4, '#ffb46a', 1.6); b(6, 4, 0, 5, -6, '#a9c4d8', 2.2); b(.5, 5, 2.4, 2, 7, '#ffffff', 5); b(30, 30, 0, 0, -14, '#2b302e', 1);
-  const t = new T.PMREMGenerator(renderer).fromScene(s, .03).texture; return t;
+  const pmrem = new T.PMREMGenerator(renderer); const t = pmrem.fromScene(s, .03).texture; pmrem.dispose(); s.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.material.dispose();}}); return t;
 }
 
-const SIZE = { set: 3895580, cast: 2881816, santa: 1921024 }; // bytes, for the progress line
+const SIZE = { set: 1708308, cast: 1230976, santa: 1052336 }; // bytes, for the progress line
 
 export class World {
   constructor(canvas, { still, on }) {
     this.canvas = canvas; this.still = still; this.on = on; this.low = matchMedia('(pointer:coarse)').matches || (navigator.hardwareConcurrency || 8) <= 4;
-    const r = this.r = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+    const r = this.r = new T.WebGLRenderer({ canvas, antialias: !this.low, powerPreference: 'high-performance' });
     r.autoClear = false;  r.shadowMap.enabled = true; r.shadowMap.type = T.PCFSoftShadowMap;
-    this.dpr = Math.min(devicePixelRatio || 1, this.low ? 1.6 : 2); this.slow = 0;
+    this.dpr = Math.min(devicePixelRatio || 1, this.low ? 1.0 : 1.25, Math.sqrt(1400000/(innerWidth*innerHeight))); this.slow = 0; this.fast = 0;
     const s = this.scene = new T.Scene(), haze = new T.Color(HAZE).multiplyScalar(.62); s.background = haze; s.fog = new T.FogExp2(haze, .02); this.cam = new T.PerspectiveCamera(36, 1, .2, 260);
     const env = studio(r); s.environment = env; s.environmentIntensity = .11;
     s.add(new T.HemisphereLight('#5580bf', '#17243c', .75));
@@ -72,7 +68,7 @@ export class World {
     this.card = new Card(r); this.rig.add(this.card.root); this.card.root.visible = false; this.held = new T.Group(); this.rig.add(this.held); this.heldAt = V();
     this.streaks = new T.InstancedMesh(new T.PlaneGeometry(.007, 1), new T.MeshBasicMaterial({ color: '#f6efe0', transparent: true, opacity: .4, blending: T.AdditiveBlending, depthWrite: false, side: T.DoubleSide, toneMapped: false }), 30); this.streaks.visible = false; this.streaks.frustumCulled = false; s.add(this.streaks);
 
-    const rt = new T.WebGLRenderTarget(4, 4, { type: T.HalfFloatType, samples: this.low ? 2 : 4 }), cp = this.comp = new EffectComposer(r, rt); cp.addPass(new RenderPass(s, this.cam)); this.bloom = new UnrealBloomPass(new T.Vector2(4, 4), .38, .8, .9); const hp = this.bloom.materialHighPassFilter; hp.fragmentShader = hp.fragmentShader.replace(/vec4 texel = texture2D\( tDiffuse, vUv \);/, 'vec4 texel = texture2D( tDiffuse, vUv ); if(!(texel.r>=0.&&texel.g>=0.&&texel.b>=0.)) texel=vec4(0.); texel=min(texel,vec4(24.));'); cp.addPass(this.bloom); cp.addPass(new OutputPass());
+    // Lamp, lantern and star glow are authored point sprites. Render straight to screen: no full-frame bloom chain or multisampled HDR targets.
     Object.assign(this, { time: 0, stage: 'arrival', seq: null, yaw: 0, pitch: 0, vy: 0, vp: 0, yawT: 0, pitchT: 0, hx: 0, hy: 0, tx: 0, ty: 0, dimT: 0, inset: [0, 0, 0, 0], insetT: [0, 0, 0, 0], pos: V(0, 3, 16), look: V(0, 2.7, 1), cut: true, orb: { az: 0, el: .1, zoom: 1, y: 3.35 }, orbT: { az: 0, el: .1, zoom: 1, y: 3.35 }, swing: [], ptrs: new Map(), ray: new T.Raycaster(), cardFit: 1, sitBlend: 0, waveAt: -9 });
     this._input(); addEventListener('resize', () => this.size()); this.size();
     canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); this.dead = true; on.lost(); });
@@ -81,14 +77,30 @@ export class World {
   /** The place first, then the people. */
   async load(progress) {
     const all = SIZE.set + SIZE.cast + SIZE.santa; let got = 0; const tick = n => progress?.(got += n, all), files = ['set', 'cast', 'santa'].map(n => fetchModel(`/models/${n}.glb`, tick)); files.forEach(f => f.catch(() => {}));
-    const set = await files[0]; this.grow(set); this.back.settle(set); const lan = makeLantern(set); lan.position.set(.80, 0, 3.98); lan.rotation.y = .4; const log = makeLog(set); log.position.set(SEAT.x + .10, 0, SEAT.z); log.rotation.y = -.10; this.scene.add(lan, log); this.on.scene?.();
-    const cast = await files[1], body = await files[2], root = body.getObjectByName('santa');
+    const fonts = fontsReady(); const set = await files[0]; performance.mark('scene:set:start'); this.grow(set); this.back.settle(set); performance.mark('scene:set:built'); const lan = makeLantern(set); lan.position.set(.80, 0, 3.98); lan.rotation.y = .4; const log = makeLog(set); log.position.set(SEAT.x + .10, 0, SEAT.z); log.rotation.y = -.10; this.scene.add(lan, log); this.on.scene?.();
+    await new Promise(r=>setTimeout(r,0)); const cast = await files[1], body = await files[2], root = body.getObjectByName('santa'); performance.mark('scene:cast:start');
     body.traverse(o => { if (o.isMesh) { o.castShadow = o.receiveShadow = true; const k = o.material.name; if (/Hair|Fur/.test(o.name) || /^(fur|hair|mane)$/.test(k)) { o.castShadow = false; if (!o.material.userData.key) { o.material = o.material.clone(); o.material.userData.key = 'hair'; o.material.emissive.set('#8a94a6'); o.material.emissiveIntensity = .13; twoSided(o.material); } } else this._surface(o.material, k); } }); body.updateMatrixWorld(true);
     const K = 1.12, rig = new T.Group(); rig.scale.setScalar(K); rig.add(group(parts(cast, 'sleigh')), group(parts(cast, 'harness'))); const sack = group(parts(cast, 'sack')); sack.position.set(0, .02, .32); sack.scale.setScalar(.88); const gifts = group(parts(cast, 'presents')); gifts.position.z = .24; rig.add(sack, gifts); this.sleigh = new T.Group(); this.sleigh.add(rig);
     const skins = deerSkins(parts(cast, 'deer')); this.deer = [[.489, 2.90], [-.491, 2.81]].map(([x, z]) => { const d = deer(skins); d.d.position.set(x, 0, z); rig.add(d.d); return d; });
     const rein = new T.MeshStandardMaterial({ color: '#5a1a16', roughness: .7 }); for (const [x, z] of [[.49, 3.42], [-.49, 3.33]]) for (const s of [-.17, .17]) this.sleigh.add(new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3([V(x * K + s, 1.18, z * K), V(x + s * .8, 1.13, 2.5), V(x * .5 + s * .6, 1.05, 1.22), V(x * .48 + s * .6, .80, 1.02)]), 28, .010, 5), rein));
-    this.gift.tie(parts(cast, 'giftbow')); const { g: face, eyes } = santaHead(parts(cast, 'santahead')); root.getObjectByName('head').add(face); this.scene.add(root, this.sleigh); this.santa = new Santa(root, eyes);
-    this._fly(9); this.sleigh.updateMatrixWorld(true); this.santa.plan(this.sleigh.matrixWorld.clone(), GIFT_AT, SEAT); this._prints(); this.act = 0; this._perform(0); await fontsReady(); this.ready = true;
+    this.gift.tie(parts(cast, 'giftbow')); const { g: face, eyes } = santaHead(parts(cast, 'santahead')); root.getObjectByName('head').add(face); this.scene.add(root, this.sleigh); performance.mark('scene:rig:start'); this.santa = new Santa(root, eyes); performance.mark('scene:rig:built');
+    this._fly(9); this.sleigh.updateMatrixWorld(true); this.santa.plan(this.sleigh.matrixWorld.clone(), GIFT_AT, SEAT); this._prints(); this.act = 0; this._perform(0); await fonts; this.ready = true; performance.mark('scene:built');
+  }
+
+  /** Compile shaders before the animated first frame and before the gift becomes clickable. */
+  async warmScene() {
+    const r=this.r, old=r.getRenderTarget(), gift=this.gift.root.visible, streak=this.streaks.visible;
+    this.gift.root.visible=this.streaks.visible=true; this._camera(.016); r.toneMapping=T.ACESFilmicToneMapping; r.toneMappingExposure=1.05; r.setRenderTarget(null);
+    let ready; try {ready=r.compileAsync(this.scene,this.cam);} finally {r.setRenderTarget(old);this.gift.root.visible=gift;this.streaks.visible=streak;}
+    await ready; performance.mark('scene:shaders:ready');
+  }
+  async prepareCard(g) {
+    const changed=this.card.print(g); if(!changed && this.cardWarmed) return;
+    const r=this.r,c=this.card,old=r.getRenderTarget(),tone=r.toneMapping,vis=c.root.visible, sides=c.sides.map(x=>x.visible); c.root.visible=true;c.sides.forEach(x=>x.visible=true);
+    r.setRenderTarget(null);r.toneMapping=T.NeutralToneMapping;r.toneMappingExposure=1.05;
+    let work; try {work=r.compileAsync(this.over,this.cam);r.compile(this.veil,this.cam); for(const layers of c.sheets) for(const {mesh} of Object.values(layers)) if(mesh.material.map) r.initTexture(mesh.material.map); }
+    finally {c.root.visible=vis;c.sides.forEach((s,i)=>s.visible=sides[i]);r.toneMapping=tone;r.setRenderTarget(old);}
+    await work; this.cardWarmed=true; performance.mark('card:ready');
   }
 
   /** Real cloth, leather and hide over the Blender materials. */
@@ -211,7 +223,7 @@ settle() { this.seq = null; this.trackT = 1; this.act = Math.max(this.act, 40); 
   brush(ray, rad) { let n = 0; for (const c of this.caps) if (c.amount > .4 && ray.distanceSqToPoint(c.pos) < rad * rad && c.pos.dot(ray.direction) < 0) { c.want = 0; c.back = this.time + 9 + Math.random() * 6; if (n++ < 4) this.flakes.burst(c.pos, 9, .7, .3); } }
 
   // ---- Framing ----
-  size() { this.w = innerWidth; this.h = innerHeight; this.r.setPixelRatio(this.dpr); this.r.setSize(this.w, this.h, false); this.comp.setPixelRatio(this.dpr); this.comp.setSize(this.w, this.h); this.cam.aspect = this.w / this.h; this.flakes.mat.uniforms.k.value = this.h * this.dpr; }
+  size() { this.w = innerWidth; this.h = innerHeight; this.r.setPixelRatio(this.dpr); this.r.setSize(this.w, this.h, false); this.cam.aspect = this.w / this.h; this.flakes.mat.uniforms.k.value = this.h * this.dpr; }
   /** Space taken by the interface [top, right, bottom, left]; the scene centres in what is left. */
   frameFor(inset) { this.insetT = inset; }
   _camera(dt) {
@@ -241,9 +253,9 @@ settle() { this.seq = null; this.trackT = 1; this.act = Math.max(this.act, 40); 
     let dirty = false; for (const k of this.caps) { if (k.want === 0 && this.time > k.back) k.want = 1; if (Math.abs(k.want - k.amount) > .002) { k.amount += clamp(k.want - k.amount, -dt * 9, dt * .25); this.setCap(k); dirty = true; } } if (dirty) this.snowAttr.needsUpdate = true; this.back.smoke.material.uniforms.t.value = this.still ? 3 : this.time; const vis = Math.hypot(this.cam.position.x - 4.7, this.cam.position.z + 4.3) > Math.hypot(this.cam.position.x, this.cam.position.z) - 1.4; this.back.lamp.visible = this.back.smoke.visible = vis; this.warm[3].intensity = vis ? 11 : 0; this.back.smoke.rotation.y = Math.atan2(this.cam.position.x - 6.28, this.cam.position.z + 4.68); const tm = this.tracks.material; tm.opacity = lerp(tm.opacity, this.trackT ?? 0, 1 - Math.exp(-dt * 5)); this.warm[0].intensity = 2.5 + (this.still ? 0 : .3 * Math.sin(this.time * 9.1) * Math.sin(this.time * 5.3));
     this.flakes.step(dt, this.time, { x: this.look.x, z: this.look.z + 1 }, this.still); if (!this.still) this.glow.material.opacity = this.stage === 'place' ? .1 : .46 + .07 * Math.sin(this.time * 1.7);
     const a = this.dim.material.uniforms.a; a.value = lerp(a.value, this.dimT, 1 - Math.exp(-dt * 7)); this.dim.visible = a.value > .01;
-    this.n = (this.n || 0) + 1; this.r.shadowMap.autoUpdate = false; if (this.act < 9.5 || this.opening || this.n % (this.low ? 4 : 2) === 0) this.r.shadowMap.needsUpdate = true; this.r.toneMapping = T.ACESFilmicToneMapping; this.r.toneMappingExposure = 1.05; this.comp.render(dt); this.r.toneMapping = T.NeutralToneMapping; this.r.toneMappingExposure = 1.05; if (this.dim.visible) this.r.render(this.veil, this.cam); if (c.visible || H.visible) { if ((this.launch ?? 1) > .3 || !c.visible) this.r.clearDepth(); this.r.render(this.over, this.cam); }
+    this.n = (this.n || 0) + 1; this.r.shadowMap.autoUpdate = false; if (this.n===1 || this.n % (this.act<9.5||this.opening ? 3 : 12) === 0) this.r.shadowMap.needsUpdate = true; this.r.toneMapping = T.ACESFilmicToneMapping; this.r.toneMappingExposure = 1.05; this.r.clear(); this.r.render(this.scene,this.cam); this.r.toneMapping = T.NeutralToneMapping; this.r.toneMappingExposure = 1.05; if (this.dim.visible) this.r.render(this.veil, this.cam); if (c.visible || H.visible) { if ((this.launch ?? 1) > .3 || !c.visible) this.r.clearDepth(); this.r.render(this.over, this.cam); }
     this.on.frame();
   }
   /** Render loop with an adaptive resolution. */
-  run() { let last = performance.now(); const tick = now => { requestAnimationFrame(tick); if (document.hidden || this.paused) { last = now; return; } const raw = (now - last) / 1000; last = now; this.frame(Math.min(.05, raw)); if (this.time > 6) { this.slow = raw > .027 ? this.slow + 1 : Math.max(0, this.slow - .5); if (this.slow > 50 && this.dpr > .9) { this.dpr = Math.max(.9, this.dpr * .8); this.slow = 0; this.size(); } } }; requestAnimationFrame(tick); }
+  run() { let last = performance.now(); const tick = now => { requestAnimationFrame(tick); if (document.hidden || this.paused) { last = now; return; } const raw = (now - last) / 1000; last = now; this.frame(Math.min(.10, raw)); if(this.time>1){ this.slow=raw>.032?this.slow+1:Math.max(0,this.slow-.75); if(this.slow>12&&this.dpr>.65){ this.dpr=Math.max(.65,this.dpr*.83);this.slow=0;this.size(); } } }; requestAnimationFrame(tick); }
 }
