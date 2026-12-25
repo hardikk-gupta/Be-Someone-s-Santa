@@ -1,5 +1,5 @@
 // Interface and journey: arrival > gift > card > (make > shared) > ornament > place > tree.
-import { FORTUNES, STYLES, SHAPES, FINISHES, COLORS, encodeGift, decodeGift, defaultGift, signoff, tidy, nameProblem, keep } from './data.js';
+import { FORTUNES, STYLES, SHAPES, FINISHES, COLORS, encodeGift, decodeGift, defaultGift, signoff, tidy, nameProblem, keep, treeCountLabel } from './data.js';
 import { store } from './store.js';
 import { Powder } from './powder.js';
 
@@ -137,6 +137,8 @@ async function hang(want) {
 // ---- The shared tree --------------------------------------------------------
 const notSaved = () => store.mode === 'readonly' ? 'The shared tree is temporarily unavailable. Try again shortly.' : 'The shared tree is temporarily unavailable. Try again shortly.';
 function treeLine() {
+  const label = treeCountLabel(store.items, store.mode), countEl = $('treeCount');
+  if (countEl.textContent !== label) countEl.textContent = label;
   const n = store.items.length; $('treeLine').textContent = store.mode === 'loading' ? 'Finding the ornaments…' : store.mode === 'readonly' && !n ? 'The shared tree can’t be reached from here, but you can still look around.' : n ? `${n} ${n === 1 ? 'ornament' : 'ornaments'} so far. ${world?'Drag to walk around it; ':''}tap one to see who left it.` : 'No ornaments yet. Yours could be the first.';
   $('nameList').replaceChildren(...store.items.map(i => { const li = document.createElement('li'), b = document.createElement('button'); b.className = 'chip'; b.textContent = i.name; b.onclick = () => { world?.focus(i.slot); tag(i); }; li.append(b); return li; })); $('names').hidden = !n;
 }

@@ -80,3 +80,11 @@ export const signoff = g => g.anon || !g.from ? 'From your Secret Santa' : 'From
 
 /** Small seeded generator, so every visitor gets the same tree. */
 export function seeded(a) { return () => { a = a + 0x6d2b79f5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+
+/** Count names people can actually see, without guessing unique identities. */
+export function treeCountLabel(items, mode) {
+  if (mode === 'loading') return 'Counting names…';
+  const count = items.filter(o => !o.hidden && typeof o.name === 'string' && o.name.trim()).length;
+  if (mode === 'readonly' && !items.length) return 'Name count unavailable';
+  return `${count} ${count === 1 ? 'name' : 'names'} on the tree${mode === 'readonly' ? ' · reconnecting' : ''}`;
+}

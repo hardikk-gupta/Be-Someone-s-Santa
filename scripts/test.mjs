@@ -25,3 +25,13 @@ let tree=await(await req('/api/tree')).json();assert.equal(tree.count,2);assert.
 assert.equal((await req('/api/ornaments','POST',{...orn,name:'<script>',requestId:crypto.randomUUID()})).status,400);
 assert.equal((await req('/api/report','POST',{id:a.id})).status,201);tree=await(await req('/api/tree')).json();assert.equal(tree.ornaments.find(x=>x.id===a.id).name,'Name hidden');assert.equal(tree.ornaments.find(x=>x.id===a.id).hidden,true);assert.equal(tree.count,2);
 console.log('Imported website, native GLB, 120 slots, old/new gift links, new card style, D1 persistence, collision handling, validation and reporting passed.');
+
+
+const {treeCountLabel}=await import('../imported/website/js/data.js');
+assert.equal(treeCountLabel([], 'loading'), 'Counting names…');
+assert.equal(treeCountLabel([], 'shared'), '0 names on the tree');
+assert.equal(treeCountLabel([{name:'Ada'}], 'shared'), '1 name on the tree');
+assert.equal(treeCountLabel([{name:'Ada'},{name:'Sam'},{name:''},{name:'   '},{name:'Name hidden',hidden:true}], 'shared'), '2 names on the tree');
+assert.equal(treeCountLabel([], 'readonly'), 'Name count unavailable');
+assert.equal(treeCountLabel([{name:'Ada'}], 'readonly'), '1 name on the tree · reconnecting');
+console.log('Visible named ornament count: live, empty, hidden/cleared, and offline states passed.');
